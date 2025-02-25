@@ -78,41 +78,51 @@ As tabelas que se seguem apresentam os requisitos funcionais e não funcionais q
 <strong>Cada aluno será responsável pela execução completa (back, web e mobile) de pelo menos 2 requisitos que será acompanhado pelo professor</strong>
 ### Requisitos Funcionais
 
-|ID    | Descrição do Requisito  | Prioridade | Responsável |
-|------|-----------------------------------------|----|----|
-|RF-001| Permitir que o usuário cadastre tarefas | ALTA | Pedro |
-|RF-002| Emitir um relatório de tarefas no mês   | MÉDIA | João |
+| ID    | Descrição do Requisito                                                                                                           | Prioridade | Responsável |
+|-------|----------------------------------------------------------------------------------------------------------------------------------|------------|-------------|
+| RF-01 | Permitir cadastro e login de usuários (clientes e chefs).                                                                        | ALTA       | A definir   |
+| RF-02 | Permitir edição de perfis de clientes e chefs, incluindo dados adicionais como descrição pessoal e localização.                  | MEDIA      | A definir   |
+| RF-03 | Permitir que chefs cadastrem, editem e removam marmitas.                                                                         | ALTA       | A definir   |
+| RF-04 | Exibir cardápios dos chefs para os clientes.                                                                                     | ALTA       | A definir   |
+| RF-05 | Permitir busca e uso de filtros para localizar chefs e marmitas.                                                                 | MEDIA      | A definir   |
+| RF-06 | Permitir que o cliente faça pedidos com múltiplos itens e quantidades.                                                           | ALTA       | A definir   |
+| RF-07 | Após realização do pedido deve ser exibido as informações de pagamento do chef e o valor a ser cobrado.                          | MEDIA      | A definir   |
+| RF-08 | Permitir que o chef gerencie seu horário de funcionamento, permitindo a realização de pedidos somente nas datas definidas.       | BAIXA      | A definir   |
+| RF-09 | Manter histórico de pedidos, permitir avaliações e respostas de feedback.                                                        | ALTA       | A definir   |
+| RF-10 | Permitir que o chef defina a estimativa de entrega do pedido, possibilitando ao cliente aceitar ou recusar.                      | ALTA       | A definir   |
+| RF-11 | Permitir que o chef cadastre ofertas de tempo limitado para suas marmitas.                                                       | BAIXA      | A definir   |
+| RF-12 | Notificar o cliente e o chef sobre as atualizações dos pedidos em tempo real.                                                    | ALTA       | A definir   |
+
 
 ### Requisitos não Funcionais
 
-|ID     | Descrição do Requisito  |Prioridade |
-|-------|-------------------------|----|
-|RNF-001| O sistema deve ser responsivo para rodar em um dispositivos móvel | MÉDIA | 
-|RNF-002| Deve processar requisições do usuário em no máximo 3s |  BAIXA | 
+|ID        | Descrição do Requisito                                                                                                                                                          | Prioridade |
+|----------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------|
+| RNF-01.1 | A aplicação deve criptografar as credenciais de acesso e utilizar conexão segura durante o cadastro e login de usuários.                                                        | ALTA       |
+| RNF-01.2 | A autenticação deve exibir um feedback ao usuário (sucesso, erro, etc) em até 3 segundos, garantindo uma boa disponibilidade mesmo em horários de pico.                         | MÉDIA      |
+| RNF-02.1 | As operações de cadastro, edição e remoção de marmitas devem ter tempo de resposta de no máximo 2 segundos para requisições em condições normais de uso.                        | MEDIA      |
+| RNF-03.1 | A listagem de cardápios deve carregar em até 2 segundos para 95% das requisições em condições normais de uso.                                                                   | ALTA       |
+| RNF-03.2 | A exibição dos cardápios deve seguir boas práticas de acessibilidade, facilitando a navegação para usuários com limitações.                                                     | MEDIA      |
+| RNF-04.1 | A funcionalidade de busca deve retornar resultados em até 3 segundos para 95% das requisições em condições normais de uso.                                                      | MEDIA      |
+| RNF-04.2 | A aplicação deve estar disponível 99% do tempo a funcionalidade de pesquisa, reduzindo indisponibilidades que prejudiquem a experiência do usuário                              | ALTA       |
+| RNF-05.1 | A aplicação deve apresentar claramente o valor total a ser cobrado do usuário, com layout simples e sem ambiguidades.                                                           | MEDIA      |
+| RNF-06.1 | A atualização do horário de funcionamento do chef deve ser processado em até no máximo, 2 segundos, evitando que pedidos sejam feitos fora do horário de funcionamento.         | MEDIA      |
+| RNF-07.1 | O histórico de pedidos e avaliações deve ser mantido por pelo menos 1 ano.                                                                                                      | ALTA       |
+| RNF-07.2 | As avaliações devem possuir mecanismos de integridade, impedindo que clientes ou chefs apaguem ou alterem os dados                                                              | MEDIA      |
+| RNF-08.1 | A criação de ofertas de tempo limitado deve incluir um mecanismo automático de expiração, removendo ofertas sem necessidade de intervenção manual                               | BAIXA      |
+| RNF-09.1 | As notificações em tempo real (via WebSockets ou push) devem ter latência máxima de 3 segundos entre o evento que as gerou e a notificação ser exibida ao usuário.              | ALTA       |
+| RNF-09.2 | A aplicaçso deve ser capaz de enviar notificações simultâneas para até X usuários sem queda de performance.                                                                     | ALTA       |
 
-Com base nas Histórias de Usuário, enumere os requisitos da sua solução. Classifique esses requisitos em dois grupos:
-
-- [Requisitos Funcionais
- (RF)](https://pt.wikipedia.org/wiki/Requisito_funcional):
- correspondem a uma funcionalidade que deve estar presente na
-  plataforma (ex: cadastro de usuário).
-- [Requisitos Não Funcionais
-  (RNF)](https://pt.wikipedia.org/wiki/Requisito_n%C3%A3o_funcional):
-  correspondem a uma característica técnica, seja de usabilidade,
-  desempenho, confiabilidade, segurança ou outro (ex: suporte a
-  dispositivos iOS e Android).
-Lembre-se que cada requisito deve corresponder à uma e somente uma
-característica alvo da sua solução. Além disso, certifique-se de que
-todos os aspectos capturados nas Histórias de Usuário foram cobertos.
 
 ## Restrições
 
 O projeto está restrito pelos itens apresentados na tabela a seguir.
 
-|ID| Restrição                                             |
-|--|-------------------------------------------------------|
-|01| O projeto deverá ser entregue até o final do semestre |
-|02| Não pode ser desenvolvido um módulo de backend        |
+|ID| Restrição                                                             |
+|--|-----------------------------------------------------------------------|
+|01| A aplicação deverá ser concluída dentro de um cronograma específico.  |
+|02| O sistema deverá utilizar o MongoDB como banco de dados.              |
+|03| O projeto deverá integrar um API Gateway para gerenciamento das APIs. |
 
 Enumere as restrições à sua solução. Lembre-se de que as restrições geralmente limitam a solução candidata.
 
