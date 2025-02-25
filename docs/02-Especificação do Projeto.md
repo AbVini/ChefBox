@@ -8,7 +8,9 @@ Apresente uma visão geral do que será abordado nesta parte do documento, enume
 
 ## Personas
 
-### 1. Mariana Souza – A Profissional Ocupada  
+### 1. Mariana Souza – A Profissional Ocupada
+<img src="https://github.com/user-attachments/assets/07971aef-9c0c-4dca-a4a2-5fd1077d5b9d" width="250" height="250">
+
 **Idade:** 32 anos  
 **Profissão:** Gerente de Marketing  
 **Estilo de vida:** Agitado, mora sozinha e tem pouco tempo para cozinhar.  
@@ -19,7 +21,9 @@ Apresente uma visão geral do que será abordado nesta parte do documento, enume
 
 ---
 
-### 2. João Mendes – O Personal Chef Empreendedor  
+### 2. João Mendes – O Personal Chef Empreendedor
+<img src="https://github.com/user-attachments/assets/2d539a49-1ba3-4849-b8df-279c928fef95" width="250" height="250">
+
 **Idade:** 27 anos  
 **Profissão:** Chef autônomo  
 **Estilo de vida:** Apaixonado por gastronomia, deseja expandir sua clientela.  
@@ -30,7 +34,8 @@ Apresente uma visão geral do que será abordado nesta parte do documento, enume
 
 ---
 
-### 3. Gabriela Santos – A Dona de Casa Empreendedora  
+### 3. Gabriela Santos – A Dona de Casa Empreendedora
+<img src="https://github.com/user-attachments/assets/2d539a49-1ba3-4849-b8df-279c928fef95" width="250" height="250">
 **Idade:** 49 anos  
 **Profissão:** Dona de casa e cozinheira autônoma  
 **Estilo de vida:** Mãe de dois filhos, administra a casa e adora cozinhar.  
@@ -41,7 +46,8 @@ Apresente uma visão geral do que será abordado nesta parte do documento, enume
 
 ---
 
-### 4. Carlos Lima – O Atleta  
+### 4. Carlos Lima – O Atleta  ![Persona Caio]()
+<img src="https://github.com/user-attachments/assets/2d539a49-1ba3-4849-b8df-279c928fef95" width="250" height="250">
 **Idade:** 42 anos  
 **Profissão:** Atleta de Triatlo  
 **Estilo de vida:** Esportista e defensor de uma alimentação balanceada.  
