@@ -78,41 +78,42 @@ As tabelas que se seguem apresentam os requisitos funcionais e não funcionais q
 <strong>Cada aluno será responsável pela execução completa (back, web e mobile) de pelo menos 2 requisitos que será acompanhado pelo professor</strong>
 ### Requisitos Funcionais
 
-|ID    | Descrição do Requisito  | Prioridade | Responsável |
-|------|-----------------------------------------|----|----|
-|RF-001| Permitir que o usuário cadastre tarefas | ALTA | Pedro |
-|RF-002| Emitir um relatório de tarefas no mês   | MÉDIA | João |
+| ID    | Descrição do Requisito                                                                                           | Prioridade | Responsável |
+|-------|------------------------------------------------------------------------------------------------------------------|------------|-------------|
+| RF-01 | Permitir cadastro e login de usuários (clientes e chefs).                                                        | ALTA       | A definir   |
+| RF-02 | Permitir edição de perfis de clientes e chefs, incluindo dados adicionais como descrição pessoal e localização.  | MEDIA      | A definir   |
+| RF-03 | Permitir que chefs cadastrem, editem e removam marmitas.                                                         | ALTA       | A definir   |
+| RF-04 | Exibir cardápios dos chefs para os clientes.                                                                     | ALTA       | A definir   |
+| RF-05 | Permitir busca e uso de filtros para localizar chefs e marmitas.                                                 | MEDIA      | A definir   |
+| RF-06 | Permitir que o cliente faça pedidos com múltiplos itens e quantidades.                                           | ALTA       | A definir   |
+| RF-07 | Após realização do pedido deve ser exibido as informações de pagamento do chef e o valor a ser cobrado.          | MEDIA      | A definir   |
+| RF-08 | Permitir que o chef gerencie seu horário de funcionamento, aceitando pedidos apenas dentro desse período.        | BAIXA      | A definir   |
+| RF-09 | Manter histórico de pedidos, permitir avaliações e respostas de feedback.                                        | ALTA       | A definir   |
+| RF-10 | Permitir que o chef defina a estimativa de entrega do pedido, possibilitando ao cliente aceitar ou recusar.      | ALTA       | A definir   |
+| RF-11 | Permitir que o chef cadastre ofertas de tempo limitado para suas marmitas.                                       | BAIXA      | A definir   |
+| RF-12 | Notificar o cliente e o chef sobre as atualizações dos pedidos em tempo real.                                    | ALTA       | A definir   |
+
 
 ### Requisitos não Funcionais
 
-|ID     | Descrição do Requisito  |Prioridade |
-|-------|-------------------------|----|
-|RNF-001| O sistema deve ser responsivo para rodar em um dispositivos móvel | MÉDIA | 
-|RNF-002| Deve processar requisições do usuário em no máximo 3s |  BAIXA | 
+|ID      | Descrição do Requisito                                                                                                                        | Prioridade |
+|--------|-----------------------------------------------------------------------------------------------------------------------------------------------|------------|
+| RNF-01 | A interface deverá ser intuitiva e de fácil navegação, permitindo que tanto clientes quanto chefs interajam com a aplicação de forma simples. | MÉDIA      |
+| RNF-02 | A aplicação deverá ser projetada para suportar um aumento de usuários e transações sem comprometer o desempenho.                              | ALTA       |
+| RNF-03 | Os dados de usuários (clientes e chefs) devem ser armazenados e transmitidos de maneira segura.                                               | ALTA       |
+| RNF-04 | A aplicação deverá ser compatível com os principais navegadores e dispositivos móveis.                                                        | BAIXA      |
+| RNF-05 | A aplicação deverá ter uptime mínimo de 99% em 24h, com redução de falhas e mecanismos de recuperação rápida.                                 | ALTA       |
 
-Com base nas Histórias de Usuário, enumere os requisitos da sua solução. Classifique esses requisitos em dois grupos:
-
-- [Requisitos Funcionais
- (RF)](https://pt.wikipedia.org/wiki/Requisito_funcional):
- correspondem a uma funcionalidade que deve estar presente na
-  plataforma (ex: cadastro de usuário).
-- [Requisitos Não Funcionais
-  (RNF)](https://pt.wikipedia.org/wiki/Requisito_n%C3%A3o_funcional):
-  correspondem a uma característica técnica, seja de usabilidade,
-  desempenho, confiabilidade, segurança ou outro (ex: suporte a
-  dispositivos iOS e Android).
-Lembre-se que cada requisito deve corresponder à uma e somente uma
-característica alvo da sua solução. Além disso, certifique-se de que
-todos os aspectos capturados nas Histórias de Usuário foram cobertos.
 
 ## Restrições
 
 O projeto está restrito pelos itens apresentados na tabela a seguir.
 
-|ID| Restrição                                             |
-|--|-------------------------------------------------------|
-|01| O projeto deverá ser entregue até o final do semestre |
-|02| Não pode ser desenvolvido um módulo de backend        |
+|ID| Restrição                                                             |
+|--|-----------------------------------------------------------------------|
+|01| A aplicação deverá ser concluída dentro de um cronograma específico.  |
+|02| O sistema deverá utilizar o MongoDB como banco de dados.              |
+|03| O projeto deverá integrar um API Gateway para gerenciamento das APIs. |
 
 Enumere as restrições à sua solução. Lembre-se de que as restrições geralmente limitam a solução candidata.
 
