@@ -46,7 +46,7 @@ Apresente uma visão geral do que será abordado nesta parte do documento, enume
 
 ---
 
-### 4. Carlos Lima – O Atleta  ![Persona Caio]()
+### 4. Carlos Lima – O Atleta 
 <img src="https://github.com/user-attachments/assets/5cd65d19-126f-4088-a087-a3b3a58ecdd1" width="250" height="250">
 
 **Idade:** 42 anos  
