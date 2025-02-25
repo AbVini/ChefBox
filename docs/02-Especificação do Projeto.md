@@ -8,19 +8,55 @@ Apresente uma visão geral do que será abordado nesta parte do documento, enume
 
 ## Personas
 
-Pedro Paulo tem 26 anos, é arquiteto recém-formado e autônomo. Pensa em se desenvolver profissionalmente através de um mestrado fora do país, pois adora viajar, é solteiro e sempre quis fazer um intercâmbio. Está buscando uma agência que o ajude a encontrar universidades na Europa que aceitem alunos estrangeiros.
+### 1. Mariana Souza – A Profissional Ocupada
+<img src="https://github.com/user-attachments/assets/07971aef-9c0c-4dca-a4a2-5fd1077d5b9d" width="250" height="250">
 
-Enumere e detalhe as personas da sua solução. Para tanto, baseie-se tanto nos documentos disponibilizados na disciplina e/ou nos seguintes links:
+**Idade:** 32 anos  
+**Profissão:** Gerente de Marketing  
+**Estilo de vida:** Agitado, mora sozinha e tem pouco tempo para cozinhar.  
+**Necessidade:** Busca refeições saudáveis e saborosas sem precisar cozinhar diariamente.  
+**Motivação para usar o ChefBox:** Quer praticidade e variedade no cardápio, sem depender de delivery industrializado.  
+**Desafios:** Dietas restritivas e falta de tempo para preparar alimentos saudáveis.  
+**Como o ChefBox ajuda?** Conecta Mariana a chefs especializados em alimentação saudável que oferecem refeições equilibradas sob medida.  
 
-> **Links Úteis**:
-> - [Rock Content](https://rockcontent.com/blog/personas/)
-> - [Hotmart](https://blog.hotmart.com/pt-br/como-criar-persona-negocio/)
-> - [O que é persona?](https://resultadosdigitais.com.br/blog/persona-o-que-e/)
-> - [Persona x Público-alvo](https://flammo.com.br/blog/persona-e-publico-alvo-qual-a-diferenca/)
-> - [Mapa de Empatia](https://resultadosdigitais.com.br/blog/mapa-da-empatia/)
-> - [Mapa de Stalkeholders](https://www.racecomunicacao.com.br/blog/como-fazer-o-mapeamento-de-stakeholders/)
->
-Lembre-se que você deve ser enumerar e descrever precisamente e personalizada todos os clientes ideais que sua solução almeja.
+---
+
+### 2. João Mendes – O Personal Chef Empreendedor
+<img src="https://github.com/user-attachments/assets/2d539a49-1ba3-4849-b8df-279c928fef95" width="250" height="250">
+
+**Idade:** 27 anos  
+**Profissão:** Chef autônomo  
+**Estilo de vida:** Apaixonado por gastronomia, deseja expandir sua clientela.  
+**Necessidade:** Encontrar uma plataforma confiável para divulgar seu trabalho e conseguir mais clientes.  
+**Motivação para usar o ChefBox:** A oportunidade de ser contratado diretamente por clientes interessados em sua culinária.  
+**Desafios:** Concorrer com restaurantes e apps tradicionais de entrega.  
+**Como o ChefBox ajuda?** Permite que João crie um perfil profissional e seja encontrado por clientes que valorizam chefs independentes.  
+
+---
+
+### 3. Gabriela Santos – A Dona de Casa Empreendedora
+<img src="https://github.com/user-attachments/assets/ef9de58b-a20e-45c5-a80f-b8e761f3adb1" width="250" height="250">
+**Idade:** 49 anos  
+**Profissão:** Dona de casa e cozinheira autônoma  
+**Estilo de vida:** Mãe de dois filhos, administra a casa e adora cozinhar.  
+**Necessidade:** Busca uma forma de complementar a renda sem precisar sair de casa.  
+**Motivação para usar o ChefBox:** Quer monetizar seu talento na cozinha e alcançar mais clientes.  
+**Desafios:** Dificuldade em divulgar seu trabalho e encontrar clientes de forma consistente.  
+**Como o ChefBox ajuda?** Permite que Gabriela crie um perfil profissional e venda suas refeições caseiras para clientes da região.  
+
+---
+
+### 4. Carlos Lima – O Atleta  ![Persona Caio]()
+<img src="https://github.com/user-attachments/assets/5cd65d19-126f-4088-a087-a3b3a58ecdd1" width="250" height="250">
+
+**Idade:** 42 anos  
+**Profissão:** Atleta de Triatlo  
+**Estilo de vida:** Esportista e defensor de uma alimentação balanceada.  
+**Necessidade:** Encontrar refeições alinhadas com suas necessidades nutricionais sem precisar cozinhar.  
+**Motivação para usar o ChefBox:** Contratar chefs que possam preparar refeições específicas para sua dieta.  
+**Desafios:** Difícil encontrar opções de delivery que atendam às suas exigências nutricionais.  
+**Como o ChefBox ajuda?** Conecta Carlos a chefs que personalizam refeições de acordo com suas metas fitness.  
+
 
 ## Histórias de Usuários
 
@@ -28,17 +64,10 @@ Com base na análise das personas forma identificadas as seguintes histórias de
 
 |EU COMO... `PERSONA`| QUERO/PRECISO ... `FUNCIONALIDADE` |PARA ... `MOTIVO/VALOR`                 |
 |--------------------|------------------------------------|----------------------------------------|
-|Usuário do sistema  | Registrar minhas tarefas           | Não esquecer de fazê-las               |
-|Administrador       | Alterar permissões                 | Permitir que possam administrar contas |
-
-Apresente aqui as histórias de usuário que são relevantes para o projeto de sua solução. As Histórias de Usuário consistem em uma ferramenta poderosa para a compreensão e elicitação dos requisitos funcionais e não funcionais da sua aplicação. Se possível, agrupe as histórias de usuário por contexto, para facilitar consultas recorrentes à essa parte do documento.
-
-> **Links Úteis**:
-> - [Histórias de usuários com exemplos e template](https://www.atlassian.com/br/agile/project-management/user-stories)
-> - [Como escrever boas histórias de usuário (User Stories)](https://medium.com/vertice/como-escrever-boas-users-stories-hist%C3%B3rias-de-usu%C3%A1rios-b29c75043fac)
-> - [User Stories: requisitos que humanos entendem](https://www.luiztools.com.br/post/user-stories-descricao-de-requisitos-que-humanos-entendem/)
-> - [Histórias de Usuários: mais exemplos](https://www.reqview.com/doc/user-stories-example.html)
-> - [9 Common User Story Mistakes](https://airfocus.com/blog/user-story-mistakes/)
+|Mariana | Encontrar chefs que ofereçam refeições saudáveis e balanceadas | Se alimentar bem sem perder tempo cozinhando |
+|João | Criar um perfil detalhado com fotos, descrição e cardápio | Clientes conhecerem o seu trabalho e contratar seus serviços |
+|Gabriela | Oferecer pratos caseiros a preços acessíveis | Complementar minha renda sem sair de casa |
+|Carlos | Contratar chefs especializados em dietas esportivas | Manter sua alimentação alinhada com seus treinos |
 
 ## Requisitos
 
