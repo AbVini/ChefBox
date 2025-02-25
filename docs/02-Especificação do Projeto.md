@@ -36,6 +36,7 @@ Apresente uma visão geral do que será abordado nesta parte do documento, enume
 
 ### 3. Gabriela Santos – A Dona de Casa Empreendedora
 <img src="https://github.com/user-attachments/assets/ef9de58b-a20e-45c5-a80f-b8e761f3adb1" width="250" height="250">
+
 **Idade:** 49 anos  
 **Profissão:** Dona de casa e cozinheira autônoma  
 **Estilo de vida:** Mãe de dois filhos, administra a casa e adora cozinhar.  
