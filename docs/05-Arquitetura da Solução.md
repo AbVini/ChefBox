@@ -1,10 +1,73 @@
 # Arquitetura da Solução
 
-<span style="color:red">Pré-requisitos: <a href="3-Projeto de Interface.md"> Projeto de Interface</a></span>
+![arquitetura-solucao](https://github.com/user-attachments/assets/da336485-9717-43c0-9ea7-f9b11749b9b8)
 
-Definição de como o software é estruturado em termos dos componentes que fazem parte da solução e do ambiente de hospedagem da aplicação.
+## **Visão Geral**
 
-![Arquitetura da Solução](img/api_web_mobile.png)
+A arquitetura do **ChefBox** foi projetada para garantir escalabilidade, alta disponibilidade e desempenho otimizado, utilizando os serviços gerenciados do **Microsoft Azure**.
+
+## **Componentes e Integração**
+
+### **Frontend Web - Azure Static Web Apps**
+
+O frontend web da aplicação será uma **Single Page Application (SPA)** desenvolvida em **React**, hospedada no **Azure Static Web Apps**. Essa escolha permite:
+
+- **Distribuição global otimizada via Content Delivery Network (CDN)**, reduzindo a latência para usuários em diferentes regiões.
+- **Escalabilidade horizontal automática**, garantindo desempenho mesmo sob alta demanda.
+- **Integração nativa com o GitHub Actions**, permitindo deploys contínuos e automatizados.
+
+### **Aplicação Mobile - React Native**
+
+Para usuários móveis, a aplicação será desenvolvida em **React Native**, consumindo as APIs da aplicação por meio da camada de gerenciamento do **Azure API Management**. Essa abordagem assegura:
+
+- **Experiência unificada entre diferentes sistemas operacionais**.
+- **Acesso simplificado e seguro aos serviços de backend**.
+
+### **Gerenciamento de APIs - Azure API Management**
+
+O **Azure API Management** atua como camada de **API Gateway**, centralizando e gerenciando todas as chamadas da aplicação. Suas funções incluem:
+
+- **Autenticação e autorização**, permitindo controle refinado de acesso às APIs.
+- **Rate limiting e caching**, protegendo contra abusos e melhorando o desempenho.
+- **Monitoramento e logging de chamadas de API**, facilitando análise de uso e depuração.
+
+Todas as requisições originadas do frontend **(web ou mobile)** passam pelo API Management, que as direciona para os serviços apropriados no backend.
+
+### **Backend - Azure App Service**
+
+O backend será desenvolvido em **.NET** e hospedado no **Azure App Service**, um serviço gerenciado que permite:
+
+- **Escalabilidade automática** conforme a carga de trabalho aumenta.
+- **Gerenciamento simplificado de infraestrutura**, sem necessidade de administração direta de servidores.
+- **Integração nativa com o GitHub Actions**, permitindo deploys contínuos e automatizados.
+
+O **Azure App Service** processa as requisições enviadas pelo **API Management**, executa as regras de negócio e consulta os bancos de dados e serviços de armazenamento conforme necessário.
+
+### **Banco de Dados - Azure Cosmos DB for MongoDB**
+
+O **Azure Cosmos DB for MongoDB** será utilizado como principal banco de dados da aplicação, funcionando como um **wrapper compatível com MongoDB**. A utilização de um banco de dados **NoSQL** nos garante:
+
+- **Escalabilidade horizontal**, permitindo acomodar grandes volumes de dados sem perda de desempenho.
+- **Modelo flexível de documentos**, que se adapta bem ao dinamismo das informações manipuladas na plataforma.
+- **Baixa latência**, garantindo rápida resposta mesmo em diferentes localizações.
+
+### **Armazenamento de Arquivos - Azure Blob Storage**
+
+O **Azure Blob Storage** será utilizado para **armazenamento de arquivos estáticos**, como imagens de perfis, comprovantes entre outros. Esse serviço oferece:
+
+- **Hot Storage** para arquivos frequentemente acessados.
+- **Integração direta com o App Service e API Management**, permitindo recuperação eficiente dos arquivos.
+
+## **Fluxo de Integração**
+
+1. **Usuário acessa o frontend (Web ou Mobile)** e interage com a aplicação.
+2. **Frontend se comunica com o Azure API Management**, que valida e encaminha as requisições ao backend.
+3. **Azure App Service recebe a requisição**, processa a lógica de negócio e interage com os serviços necessários:
+   - **Consulta ou gravação de dados no MongoDB**.
+   - **Armazenamento ou recuperação de arquivos no Azure Blob Storage**.
+4. **A resposta é enviada de volta ao frontend** via API Management.
+
+Essa arquitetura modular e desacoplada permite **expansão futura**, como integração com **futuros gateways de pagamento, notificações push e inteligência artificial** para sistema de recomendações.
 
 ## Diagrama de Classes
 
@@ -20,7 +83,9 @@ As referências abaixo irão auxiliá-lo na geração do artefato “Diagrama de
 Este documento descreve a estrutura e o esquema do banco de dados não relacional utilizado por nosso projeto, baseado em MongoDB. O MongoDB é um banco de dados NoSQL que armazena dados em documentos JSON (ou BSON, internamente), permitindo uma estrutura flexível e escalável para armazenar e consultar dados.
 
 ## Esquema do Banco de Dados
+
 ### Coleção: users
+
 Armazena as informações dos usuários do sistema.
 
 Estrutura do Documento
@@ -38,7 +103,8 @@ Estrutura do Documento
 ```
 
 #### Descrição dos Campos
-> - <strong>_id:</strong> Identificador único do usuário gerado automaticamente pelo MongoDB.
+
+> - <strong>\_id:</strong> Identificador único do usuário gerado automaticamente pelo MongoDB.
 > - <strong>name:</strong> Nome completo do usuário.
 > - <strong>email:</strong> Endereço de email do usuário.
 > - <strong>passwordHash:</strong> Hash da senha do usuário.
@@ -47,6 +113,7 @@ Estrutura do Documento
 > - <strong>updatedAt:</strong> Data e hora da última atualização dos dados do usuário.
 
 ### Coleção: products
+
 Armazena as informações dos produtos disponíveis no sistema.
 
 ```Json
@@ -63,7 +130,8 @@ Armazena as informações dos produtos disponíveis no sistema.
 ```
 
 #### Descrição dos Campos
-> - <strong>_id:</strong> Identificador único do usuário gerado automaticamente pelo MongoDB.
+
+> - <strong>\_id:</strong> Identificador único do usuário gerado automaticamente pelo MongoDB.
 > - <strong>name:</strong> Nome completo do usuário.
 > - <strong>email:</strong> Endereço de email do usuário.
 > - <strong>passwordHash:</strong> Hash da senha do usuário.
@@ -72,6 +140,7 @@ Armazena as informações dos produtos disponíveis no sistema.
 > - <strong>updatedAt:</strong> Data e hora da última atualização dos dados do usuário.
 
 ### Coleção: products
+
 Armazena as informações dos produtos disponíveis no sistema.
 
 Estrutura do Documento
@@ -90,7 +159,8 @@ Estrutura do Documento
 ```
 
 #### Descrição dos Campos
-> - <strong>_id:</strong> Identificador único do produto gerado automaticamente pelo MongoDB.
+
+> - <strong>\_id:</strong> Identificador único do produto gerado automaticamente pelo MongoDB.
 > - <strong>name:</strong> Nome do produto.
 > - <strong>description:</strong> Descrição detalhada do produto.
 > - <strong>price:</strong> Preço do produto.
@@ -100,6 +170,7 @@ Estrutura do Documento
 > - <strong>updatedAt:</strong> Data e hora da última atualização dos dados do produto.
 
 ### Coleção: orders
+
 Armazena as informações dos pedidos feitos pelos usuários.
 
 Estrutura do Documento
@@ -123,7 +194,8 @@ Estrutura do Documento
 ```
 
 #### Descrição dos Campos
-> - <strong>_id:</strong> Identificador único do pedido gerado automaticamente pelo MongoDB.
+
+> - <strong>\_id:</strong> Identificador único do pedido gerado automaticamente pelo MongoDB.
 > - <strong>userId:</strong> Referência ao identificador do usuário que fez o pedido.
 > - <strong>products:</strong> Lista de produtos incluídos no pedido, cada um com:
 > - <strong>productId:</strong> Identificador do produto.
@@ -146,7 +218,6 @@ Escalabilidade: Considere estratégias de sharding e replicação para lidar com
 
 Na etapa 2, em máterial de apoio, estão disponíveis vídeos com a configuração do mongo.db e a utilização com Bson no C#
 
-
 ## Modelo ER (Somente se tiver mais de um banco e outro for relacional)
 
 O Modelo ER representa através de um diagrama como as entidades (coisas, objetos) se relacionam entre si na aplicação interativa.
@@ -158,7 +229,7 @@ As referências abaixo irão auxiliá-lo na geração do artefato “Modelo ER�
 ## Esquema Relacional (Somente se tiver mais de um banco e outro for relacional)
 
 O Esquema Relacional corresponde à representação dos dados em tabelas juntamente com as restrições de integridade e chave primária.
- 
+
 As referências abaixo irão auxiliá-lo na geração do artefato “Esquema Relacional”.
 
 > - [Criando um modelo relacional - Documentação da IBM](https://www.ibm.com/docs/pt-br/cognos-analytics/10.2.2?topic=designer-creating-relational-model)
