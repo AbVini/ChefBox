@@ -1,29 +1,25 @@
+cff-version: 1.0.1
 message: Please cite this software using these metadata.
-title:
+title: ChefBox
 authors:
-  - family-names: 
-    given-names: 
-  - family-names: 
-    given-names: 
-  - family-names: 
-    given-names: 
-  - family-names: 
-    given-names: 
-  - family-names: 
-    given-names: 
-  - family-names: 
-    given-names: 
-  - name-suffix: Professor
-    affiliation: PUC Minas
-    family-names: 
-    given-names: 
-  - name-suffix: Professor
-    affiliation: PUC Minas
-    family-names: 
-    given-names: 
+  - family-names: Vicentini
+    given-names: Abraão Vinicius
+  - family-names: Roberto da Silva Júnior
+    given-names: Carlos
+  - family-names: Radicchi Campos Lobato de Almeida
+    given-names: Guilherme
+  - family-names: Lanna Brandão
+    given-names: Laura
+  - family-names: Iannazzo Querino da Silva
+    given-names: Rodolfo
+  - family-names: Pires Alves de Castro
+    given-names: Thiago
 keywords:
-  - 
-  - 
-repository-code: 
+  - Pedidos
+  - Entregas
+  - Chef de cozinha
+  - Comida saudável
+repository-code: https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e4-chefbox-t1
+license: CC-BY-4.0
 version: 1.0.0
-date-released: 2023-10-31
+date-released: 2024-11-22
