@@ -1,31 +1,35 @@
-# TÍTULO DO PROJETO
+![banner-chefbox](https://github.com/user-attachments/assets/32f5b260-1dab-4fa9-bd3f-503fcaa702f2)
 
-`CURSO`
+# ChefBox
 
-`DISCIPLINA`
+`Análise e Desenvolvimento de Sistemas - PUC Minas`
 
-`SEMESTRE`
+`Desenvolvimento de uma Aplicação Distribuída`
 
-Descrever resumidamente, em um ou dois parágrafos, o projeto que está sendo desenvolvido.
+`Eixo 4/2025`
+
+## Descrição do Projeto
+
+O **ChefBox** é uma plataforma que conecta clientes a chefs independentes, oferecendo uma alternativa acessível e personalizada para alimentação saudável e caseira.
 
 ## Integrantes
 
-* Nome completo do aluno 1
-* Nome completo do aluno 2
-* Nome completo do aluno 3
-* Nome completo do aluno 4
-* Nome completo do aluno 5
-* Nome completo do aluno 6
+- Abraão Vinicius Vicentini
+- Carlos Roberto da Silva Júnior
+- Guilherme Radicchi Campos Lobato de Almeida
+- Laura Lanna Brandão
+- Rodolfo Iannazzo Querino da Silva
+- Thiago Pires Alves de Castro
 
 ## Orientador
 
-* Nome completo do professor 1
+- Leonardo Vilela Cardoso
 
-## Instruções de utilização
+## Instruções de Utilização
 
-Assim que a primeira versão do sistema estiver disponível, deverá complementar com as instruções de utilização. Descreva como instalar eventuais dependências e como executar a aplicação.
+Assim que a primeira versão do sistema estiver disponível, as instruções de utilização serão adicionadas. Será detalhado o processo de instalação de dependências e execução da aplicação.
 
-# Documentação
+## Documentação
 
 <ol>
 <li><a href="docs/01-Documentação de Contexto.md"> Documentação de Contexto</a></li>
@@ -43,10 +47,10 @@ Assim que a primeira versão do sistema estiver disponível, deverá complementa
 <li><a href="docs/13-Referências.md"> Referências</a></li>
 </ol>
 
-# Código
+## Código
 
 <li><a href="src/README.md"> Código Fonte</a></li>
 
-# Apresentação
+## Apresentação
 
 <li><a href="presentation/README.md"> Apresentação da solução</a></li>
