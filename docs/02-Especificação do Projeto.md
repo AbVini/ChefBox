@@ -35,7 +35,7 @@ Apresente uma visão geral do que será abordado nesta parte do documento, enume
 ---
 
 ### 3. Gabriela Santos – A Dona de Casa Empreendedora
-<img src="https://github.com/user-attachments/assets/2d539a49-1ba3-4849-b8df-279c928fef95" width="250" height="250">
+<img src="https://github.com/user-attachments/assets/ef9de58b-a20e-45c5-a80f-b8e761f3adb1" width="250" height="250">
 **Idade:** 49 anos  
 **Profissão:** Dona de casa e cozinheira autônoma  
 **Estilo de vida:** Mãe de dois filhos, administra a casa e adora cozinhar.  
@@ -47,7 +47,8 @@ Apresente uma visão geral do que será abordado nesta parte do documento, enume
 ---
 
 ### 4. Carlos Lima – O Atleta  ![Persona Caio]()
-<img src="https://github.com/user-attachments/assets/2d539a49-1ba3-4849-b8df-279c928fef95" width="250" height="250">
+<img src="https://github.com/user-attachments/assets/5cd65d19-126f-4088-a087-a3b3a58ecdd1" width="250" height="250">
+
 **Idade:** 42 anos  
 **Profissão:** Atleta de Triatlo  
 **Estilo de vida:** Esportista e defensor de uma alimentação balanceada.  
