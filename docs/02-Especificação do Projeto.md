@@ -77,19 +77,19 @@ Com base na análise das personas forma identificadas as seguintes histórias de
 
 ### Cadastro/Login de usuários
 
-![Login Chefbox](https://github.com/user-attachments/assets/d28c2b1b-54e6-42b5-8e0d-4a6c84b9f11f)
+![Login Chefbox](https://github.com/user-attachments/assets/28140536-d2ac-4b69-a190-e039d9a94474)
 
 ### Cadastro, edição e remoção de marmitas
 
-![Cadastro de marmitas](https://github.com/user-attachments/assets/457bd2b2-894a-47a4-b48a-d9666f6fce22)
+![Crud marmita Chefbox](https://github.com/user-attachments/assets/31857e4c-d859-43c4-97c6-a8fd68f253a2)
 
 ### Busca e listagem de cardápios
 
-![Busca e listagem](https://github.com/user-attachments/assets/dea940b1-3860-40a5-acf1-9075247f63ac)
+![Cardapios Chefbox](https://github.com/user-attachments/assets/114d0d2c-17fb-44d8-9e6c-3beac2804178)
 
 ### Realização e confirmação de pedidos
 
-![Pedidos Chefbox](https://github.com/user-attachments/assets/86a072da-8b36-4766-827a-6b2b92875f5f)
+![Pedidos Chefbox](https://github.com/user-attachments/assets/94a35a7a-9b4f-49c3-86fe-3329c791a7ac)
 
 ###
 
