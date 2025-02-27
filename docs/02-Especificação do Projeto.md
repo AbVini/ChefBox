@@ -70,6 +70,26 @@ Com base na análise das personas forma identificadas as seguintes histórias de
 |Gabriela | Oferecer pratos caseiros a preços acessíveis | Complementar minha renda sem sair de casa |
 |Carlos | Contratar chefs especializados em dietas esportivas | Manter sua alimentação alinhada com seus treinos |
 
+## Processos BPMNRF
+
+### Cadastro/Login de usuários
+
+![Login Chefbox](https://github.com/user-attachments/assets/d28c2b1b-54e6-42b5-8e0d-4a6c84b9f11f)
+
+### Cadastro, edição e remoção de marmitas
+
+![Cadastro de marmitas](https://github.com/user-attachments/assets/457bd2b2-894a-47a4-b48a-d9666f6fce22)
+
+### Busca e listagem de cardápios
+
+![Busca e listagem](https://github.com/user-attachments/assets/dea940b1-3860-40a5-acf1-9075247f63ac)
+
+### Realização e confirmação de pedidos
+
+![Pedidos Chefbox](https://github.com/user-attachments/assets/86a072da-8b36-4766-827a-6b2b92875f5f)
+
+###
+
 ## Requisitos
 
 As tabelas que se seguem apresentam os requisitos funcionais e não funcionais que detalham o escopo do projeto. Para determinar a prioridade de requisitos, aplicar uma técnica de priorização de requisitos e detalhar como a técnica foi aplicada.
@@ -89,7 +109,7 @@ As tabelas que se seguem apresentam os requisitos funcionais e não funcionais q
 | RF-07 | Após realização do pedido deve ser exibido as informações de pagamento do chef e o valor a ser cobrado.                          | MEDIA      | A definir   |
 | RF-08 | Permitir que o chef gerencie seu horário de funcionamento, permitindo a realização de pedidos somente nas datas definidas.       | BAIXA      | A definir   |
 | RF-09 | Manter histórico de pedidos, permitir avaliações e respostas de feedback.                                                        | ALTA       | A definir   |
-| RF-10 | Permitir que o chef defina a estimativa de entrega do pedido, possibilitando ao cliente aceitar ou recusar.                      | ALTA       | A definir   |
+| RF-10 | Permitir que o chef aceite ou recuse o pedido do cliente.                                                                        | ALTA       | A definir   |
 | RF-11 | Permitir que o chef cadastre ofertas de tempo limitado para suas marmitas.                                                       | BAIXA      | A definir   |
 | RF-12 | Notificar o cliente e o chef sobre as atualizações dos pedidos em tempo real.                                                    | ALTA       | A definir   |
 
@@ -111,7 +131,7 @@ As tabelas que se seguem apresentam os requisitos funcionais e não funcionais q
 | RNF-07.2 | As avaliações devem possuir mecanismos de integridade, impedindo que clientes ou chefs apaguem ou alterem os dados                                                              | MEDIA      |
 | RNF-08.1 | A criação de ofertas de tempo limitado deve incluir um mecanismo automático de expiração, removendo ofertas sem necessidade de intervenção manual                               | BAIXA      |
 | RNF-09.1 | As notificações em tempo real (via WebSockets ou push) devem ter latência máxima de 3 segundos entre o evento que as gerou e a notificação ser exibida ao usuário.              | ALTA       |
-| RNF-09.2 | A aplicaçso deve ser capaz de enviar notificações simultâneas para até X usuários sem queda de performance.                                                                     | ALTA       |
+| RNF-09.2 | A aplicação deve ser capaz de enviar notificações simultâneas para até X usuários sem queda de performance.                                                                     | ALTA       |
 
 
 ## Restrições
