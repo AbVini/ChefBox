@@ -73,6 +73,26 @@ Com base na análise das personas forma identificadas as seguintes histórias de
 | Gabriela             | Oferecer pratos caseiros a preços acessíveis                   | Complementar minha renda sem sair de casa                    |
 | Carlos               | Contratar chefs especializados em dietas esportivas            | Manter sua alimentação alinhada com seus treinos             |
 
+## Processos BPMNRF
+
+### Cadastro/Login de usuários
+
+![Login Chefbox](https://github.com/user-attachments/assets/d28c2b1b-54e6-42b5-8e0d-4a6c84b9f11f)
+
+### Cadastro, edição e remoção de marmitas
+
+![Cadastro de marmitas](https://github.com/user-attachments/assets/457bd2b2-894a-47a4-b48a-d9666f6fce22)
+
+### Busca e listagem de cardápios
+
+![Busca e listagem](https://github.com/user-attachments/assets/dea940b1-3860-40a5-acf1-9075247f63ac)
+
+### Realização e confirmação de pedidos
+
+![Pedidos Chefbox](https://github.com/user-attachments/assets/86a072da-8b36-4766-827a-6b2b92875f5f)
+
+###
+
 ## Requisitos
 
 As tabelas que se seguem apresentam os requisitos funcionais e não funcionais que detalham o escopo do projeto. Para determinar a prioridade de requisitos, aplicar uma técnica de priorização de requisitos e detalhar como a técnica foi aplicada.
@@ -82,39 +102,39 @@ As tabelas que se seguem apresentam os requisitos funcionais e não funcionais q
 
 ### Requisitos Funcionais
 
-| ID    | Descrição do Requisito                                                                                                     | Prioridade | Responsável |
-| ----- | -------------------------------------------------------------------------------------------------------------------------- | ---------- | ----------- |
-| RF-01 | Permitir cadastro e login de usuários (clientes e chefs).                                                                  | ALTA       | A definir   |
-| RF-02 | Permitir edição de perfis de clientes e chefs, incluindo dados adicionais como descrição pessoal e localização.            | MEDIA      | A definir   |
-| RF-03 | Permitir que chefs cadastrem, editem e removam marmitas.                                                                   | ALTA       | A definir   |
-| RF-04 | Exibir cardápios dos chefs para os clientes.                                                                               | ALTA       | A definir   |
-| RF-05 | Permitir busca e uso de filtros para localizar chefs e marmitas.                                                           | MEDIA      | A definir   |
-| RF-06 | Permitir que o cliente faça pedidos com múltiplos itens e quantidades.                                                     | ALTA       | A definir   |
-| RF-07 | Após realização do pedido deve ser exibido as informações de pagamento do chef e o valor a ser cobrado.                    | MEDIA      | A definir   |
-| RF-08 | Permitir que o chef gerencie seu horário de funcionamento, permitindo a realização de pedidos somente nas datas definidas. | BAIXA      | A definir   |
-| RF-09 | Manter histórico de pedidos, permitir avaliações e respostas de feedback.                                                  | ALTA       | A definir   |
-| RF-10 | Permitir que o chef defina a estimativa de entrega do pedido, possibilitando ao cliente aceitar ou recusar.                | ALTA       | A definir   |
-| RF-11 | Permitir que o chef cadastre ofertas de tempo limitado para suas marmitas.                                                 | BAIXA      | A definir   |
-| RF-12 | Notificar o cliente e o chef sobre as atualizações dos pedidos em tempo real.                                              | ALTA       | A definir   |
-
+| ID    | Descrição do Requisito                                                                                                           | Prioridade | Responsável |
+|-------|----------------------------------------------------------------------------------------------------------------------------------|------------|-------------|
+| RF-01 | Permitir cadastro e login de usuários (clientes e chefs).                                                                        | ALTA       | A definir   |
+| RF-02 | Permitir edição de perfis de clientes e chefs, incluindo dados adicionais como descrição pessoal e localização.                  | MEDIA      | A definir   |
+| RF-03 | Permitir que chefs cadastrem, editem e removam marmitas.                                                                         | ALTA       | A definir   |
+| RF-04 | Exibir cardápios dos chefs para os clientes.                                                                                     | ALTA       | A definir   |
+| RF-05 | Permitir busca e uso de filtros para localizar chefs e marmitas.                                                                 | MEDIA      | A definir   |
+| RF-06 | Permitir que o cliente faça pedidos com múltiplos itens e quantidades.                                                           | ALTA       | A definir   |
+| RF-07 | Após realização do pedido deve ser exibido as informações de pagamento do chef e o valor a ser cobrado.                          | MEDIA      | A definir   |
+| RF-08 | Permitir que o chef gerencie seu horário de funcionamento, permitindo a realização de pedidos somente nas datas definidas.       | BAIXA      | A definir   |
+| RF-09 | Manter histórico de pedidos, permitir avaliações e respostas de feedback.                                                        | ALTA       | A definir   |
+| RF-10 | Permitir que o chef aceite ou recuse o pedido do cliente.                                                                        | ALTA       | A definir   |
+| RF-11 | Permitir que o chef cadastre ofertas de tempo limitado para suas marmitas.                                                       | BAIXA      | A definir   |
+| RF-12 | Notificar o cliente e o chef sobre as atualizações dos pedidos em tempo real.                                                    | ALTA       | A definir   |
+                             
 ### Requisitos não Funcionais
 
-| ID       | Descrição do Requisito                                                                                                                                                  | Prioridade |
-| -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- |
-| RNF-01.1 | A aplicação deve criptografar as credenciais de acesso e utilizar conexão segura durante o cadastro e login de usuários.                                                | ALTA       |
-| RNF-01.2 | A autenticação deve exibir um feedback ao usuário (sucesso, erro, etc) em até 3 segundos, garantindo uma boa disponibilidade mesmo em horários de pico.                 | MÉDIA      |
-| RNF-02.1 | As operações de cadastro, edição e remoção de marmitas devem ter tempo de resposta de no máximo 2 segundos para requisições em condições normais de uso.                | MEDIA      |
-| RNF-03.1 | A listagem de cardápios deve carregar em até 2 segundos para 95% das requisições em condições normais de uso.                                                           | ALTA       |
-| RNF-03.2 | A exibição dos cardápios deve seguir boas práticas de acessibilidade, facilitando a navegação para usuários com limitações.                                             | MEDIA      |
-| RNF-04.1 | A funcionalidade de busca deve retornar resultados em até 3 segundos para 95% das requisições em condições normais de uso.                                              | MEDIA      |
-| RNF-04.2 | A aplicação deve estar disponível 99% do tempo a funcionalidade de pesquisa, reduzindo indisponibilidades que prejudiquem a experiência do usuário                      | ALTA       |
-| RNF-05.1 | A aplicação deve apresentar claramente o valor total a ser cobrado do usuário, com layout simples e sem ambiguidades.                                                   | MEDIA      |
-| RNF-06.1 | A atualização do horário de funcionamento do chef deve ser processado em até no máximo, 2 segundos, evitando que pedidos sejam feitos fora do horário de funcionamento. | MEDIA      |
-| RNF-07.1 | O histórico de pedidos e avaliações deve ser mantido por pelo menos 1 ano.                                                                                              | ALTA       |
-| RNF-07.2 | As avaliações devem possuir mecanismos de integridade, impedindo que clientes ou chefs apaguem ou alterem os dados                                                      | MEDIA      |
-| RNF-08.1 | A criação de ofertas de tempo limitado deve incluir um mecanismo automático de expiração, removendo ofertas sem necessidade de intervenção manual                       | BAIXA      |
-| RNF-09.1 | As notificações em tempo real (via WebSockets ou push) devem ter latência máxima de 3 segundos entre o evento que as gerou e a notificação ser exibida ao usuário.      | ALTA       |
-| RNF-09.2 | A aplicaçso deve ser capaz de enviar notificações simultâneas para até X usuários sem queda de performance.                                                             | ALTA       |
+|ID        | Descrição do Requisito                                                                                                                                                          | Prioridade |
+|----------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------|
+| RNF-01.1 | A aplicação deve criptografar as credenciais de acesso e utilizar conexão segura durante o cadastro e login de usuários.                                                        | ALTA       |
+| RNF-01.2 | A autenticação deve exibir um feedback ao usuário (sucesso, erro, etc) em até 3 segundos, garantindo uma boa disponibilidade mesmo em horários de pico.                         | MÉDIA      |
+| RNF-02.1 | As operações de cadastro, edição e remoção de marmitas devem ter tempo de resposta de no máximo 2 segundos para requisições em condições normais de uso.                        | MEDIA      |
+| RNF-03.1 | A listagem de cardápios deve carregar em até 2 segundos para 95% das requisições em condições normais de uso.                                                                   | ALTA       |
+| RNF-03.2 | A exibição dos cardápios deve seguir boas práticas de acessibilidade, facilitando a navegação para usuários com limitações.                                                     | MEDIA      |
+| RNF-04.1 | A funcionalidade de busca deve retornar resultados em até 3 segundos para 95% das requisições em condições normais de uso.                                                      | MEDIA      |
+| RNF-04.2 | A aplicação deve estar disponível 99% do tempo a funcionalidade de pesquisa, reduzindo indisponibilidades que prejudiquem a experiência do usuário                              | ALTA       |
+| RNF-05.1 | A aplicação deve apresentar claramente o valor total a ser cobrado do usuário, com layout simples e sem ambiguidades.                                                           | MEDIA      |
+| RNF-06.1 | A atualização do horário de funcionamento do chef deve ser processado em até no máximo, 2 segundos, evitando que pedidos sejam feitos fora do horário de funcionamento.         | MEDIA      |
+| RNF-07.1 | O histórico de pedidos e avaliações deve ser mantido por pelo menos 1 ano.                                                                                                      | ALTA       |
+| RNF-07.2 | As avaliações devem possuir mecanismos de integridade, impedindo que clientes ou chefs apaguem ou alterem os dados                                                              | MEDIA      |
+| RNF-08.1 | A criação de ofertas de tempo limitado deve incluir um mecanismo automático de expiração, removendo ofertas sem necessidade de intervenção manual                               | BAIXA      |
+| RNF-09.1 | As notificações em tempo real (via WebSockets ou push) devem ter latência máxima de 3 segundos entre o evento que as gerou e a notificação ser exibida ao usuário.              | ALTA       |
+| RNF-09.2 | A aplicação deve ser capaz de enviar notificações simultâneas para até X usuários sem queda de performance.                                                                     | ALTA       |
 
 ## Restrições
 
