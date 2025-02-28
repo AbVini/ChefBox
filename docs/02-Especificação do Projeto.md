@@ -203,3 +203,7 @@ Vou criar a matriz de rastreabilidade para seu projeto ChefBox, com base nos req
 O gerenciamento adequado de tarefas contribuirá para que o projeto alcance altos níveis de produtividade. Por isso, é fundamental que ocorra a gestão de tarefas e de pessoas, de modo que os times envolvidos no projeto possam ser facilmente gerenciados.
 
 ![Simple Project Timeline](img/02-project-timeline.png)
+
+## Gestão de Orçamento
+![Orçamento](https://github.com/user-attachments/assets/99508984-b156-4cfe-a3de-a3149ab705fb)
+
