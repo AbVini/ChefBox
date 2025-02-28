@@ -206,6 +206,4 @@ O gráfico de Gantt ou diagrama de Gantt também é uma ferramenta visual utiliz
 
 ## Gerenciamento de Equipe
 
-O gerenciamento adequado de tarefas contribuirá para que o projeto alcance altos níveis de produtividade. Por isso, é fundamental que ocorra a gestão de tarefas e de pessoas, de modo que os times envolvidos no projeto possam ser facilmente gerenciados.
-
-![Simple Project Timeline](img/02-project-timeline.png)
+![Timeline](https://github.com/user-attachments/assets/159d297d-164d-446b-859f-5ee946dfa128)
