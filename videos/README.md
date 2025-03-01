@@ -2,4 +2,4 @@
 
 Etapa 1
 
-<iframe width="560" height="315" src="https://www.youtube.com/watch?v=oKiyVoFvvzk" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+[![Etapa 1](http://img.youtube.com/vi/oKiyVoFvvzk/0.jpg)](https://www.youtube.com/watch?v=oKiyVoFvvzk "ChefBox - Etapa 1")
