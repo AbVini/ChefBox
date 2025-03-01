@@ -201,3 +201,6 @@ Vou criar a matriz de rastreabilidade para seu projeto ChefBox, com base nos req
 ## Gerenciamento de Equipe
 
 ![Timeline](https://github.com/user-attachments/assets/159d297d-164d-446b-859f-5ee946dfa128)
+
+## Gestão de Orçamento
+![Orçamento](https://github.com/user-attachments/assets/99508984-b156-4cfe-a3de-a3149ab705fb)
