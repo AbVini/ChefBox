@@ -104,18 +104,18 @@ As tabelas que se seguem apresentam os requisitos funcionais e não funcionais q
 
 | ID    | Descrição do Requisito                                                                                                           | Prioridade | Responsável |
 |-------|----------------------------------------------------------------------------------------------------------------------------------|------------|-------------|
-| RF-01 | Permitir cadastro e login de usuários (clientes e chefs).                                                                        | ALTA       | A definir   |
-| RF-02 | Permitir edição de perfis de clientes e chefs, incluindo dados adicionais como descrição pessoal e localização.                  | MEDIA      | A definir   |
-| RF-03 | Permitir que chefs cadastrem, editem e removam marmitas.                                                                         | ALTA       | A definir   |
-| RF-04 | Exibir cardápios dos chefs para os clientes.                                                                                     | ALTA       | A definir   |
-| RF-05 | Permitir busca e uso de filtros para localizar chefs e marmitas.                                                                 | MEDIA      | A definir   |
-| RF-06 | Permitir que o cliente faça pedidos com múltiplos itens e quantidades.                                                           | ALTA       | A definir   |
-| RF-07 | Após realização do pedido deve ser exibido as informações de pagamento do chef e o valor a ser cobrado.                          | MEDIA      | A definir   |
-| RF-08 | Permitir que o chef gerencie seu horário de funcionamento, permitindo a realização de pedidos somente nas datas definidas.       | BAIXA      | A definir   |
-| RF-09 | Manter histórico de pedidos, permitir avaliações e respostas de feedback.                                                        | ALTA       | A definir   |
-| RF-10 | Permitir que o chef aceite ou recuse o pedido do cliente.                                                                        | ALTA       | A definir   |
-| RF-11 | Permitir que o chef cadastre ofertas de tempo limitado para suas marmitas.                                                       | BAIXA      | A definir   |
-| RF-12 | Notificar o cliente e o chef sobre as atualizações dos pedidos em tempo real.                                                    | ALTA       | A definir   |
+| RF-01 | Permitir cadastro e login de usuários (clientes e chefs).                                                                        | ALTA       | Carlos      |
+| RF-02 | Permitir edição de perfis de clientes e chefs, incluindo dados adicionais como descrição pessoal e localização.                  | MEDIA      | Carlos      |
+| RF-03 | Permitir que chefs cadastrem, editem e removam marmitas.                                                                         | ALTA       | Thiago      |
+| RF-04 | Exibir cardápios dos chefs para os clientes.                                                                                     | ALTA       | Thiago      |
+| RF-05 | Permitir busca e uso de filtros para localizar chefs e marmitas.                                                                 | MEDIA      | Guilherme   |
+| RF-06 | Permitir que o cliente faça pedidos com múltiplos itens e quantidades.                                                           | ALTA       | Abraão      |
+| RF-07 | Após realização do pedido deve ser exibido as informações de pagamento do chef e o valor a ser cobrado.                          | MEDIA      | Rodolfo     |
+| RF-08 | Permitir que o chef gerencie seu horário de funcionamento, permitindo a realização de pedidos somente nas datas definidas.       | BAIXA      | Laura       |
+| RF-09 | Manter histórico e permitir avaliações de pedidos.                                                                               | ALTA       | Laura       |
+| RF-10 | Permitir que o chef aceite ou recuse o pedido do cliente.                                                                        | ALTA       | Guilherme   |
+| RF-11 | Permitir que o chef cadastre ofertas de tempo limitado para suas marmitas.                                                       | BAIXA      | Abraão      |
+| RF-12 | Notificar o cliente e o chef sobre as atualizações dos pedidos em tempo real.                                                    | ALTA       | Rodolfo     |
                              
 ### Requisitos não Funcionais
 
