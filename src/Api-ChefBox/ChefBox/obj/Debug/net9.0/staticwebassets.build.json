@@ -1,0 +1,12 @@
+{
+  "Version": 1,
+  "Hash": "VCDzhoykSKBIqWnfCiSulTosdaKKC32G2qulmcFLzV4=",
+  "Source": "ChefBox",
+  "BasePath": "_content/ChefBox",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [],
+  "Assets": [],
+  "Endpoints": []
+}

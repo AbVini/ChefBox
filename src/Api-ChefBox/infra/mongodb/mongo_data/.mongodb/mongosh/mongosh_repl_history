@@ -1,0 +1,6 @@
+db.Versao.find().pretty()
+db.Version.find().pretty()
+db.Version.renameCollection("Versao")
+db.Version.find().pretty()
+db.Version.insertOne({ name: "0.0.1" })
+use ChefBoxMongoLocal
