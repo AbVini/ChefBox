@@ -7,7 +7,9 @@ using Swashbuckle.AspNetCore.SwaggerGen;
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.Configure<MongoDbSettings>(builder.Configuration.GetSection("CosmosDb"));
+
 builder.Services.AddSingleton<VersaoService>();
+builder.Services.AddSingleton<UserService>();
 
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
