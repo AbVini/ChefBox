@@ -52,9 +52,13 @@ public class UserService
         }
 
         await _collection.InsertOneAsync(new User
-            { Name = user.Name, Email = user.Email, Password = user.Password, Type = "Cliente" });
+        {
+            Name = user.Name, Email = user.Email, Password = BCrypt.Net.BCrypt.HashPassword(user.Password),
+            Type = "Cliente"
+        });
 
         var newUser = await _collection.Find(u => u.Email == user.Email).FirstOrDefaultAsync();
+        newUser.Password = "";
 
         return result.SetSuccess(newUser!);
     }

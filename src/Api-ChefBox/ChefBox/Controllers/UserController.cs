@@ -1,5 +1,6 @@
 using ChefBox.Dtos;
 using ChefBox.Services;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace ChefBox.Controllers;
@@ -8,10 +9,11 @@ namespace ChefBox.Controllers;
 [Route("api/user")]
 public class UserController(UserService userService) : ControllerBase
 {
-    [HttpGet]
+    [HttpGet, Authorize]
     public async Task<IActionResult> GetAll()
     {
-        return Ok(await userService.GetAll());
+        var result = await userService.GetAll();
+        return Ok(result.Data);
     }
 
     [HttpGet, Route("/{id}")]
