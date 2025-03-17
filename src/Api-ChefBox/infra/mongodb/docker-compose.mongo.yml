@@ -12,8 +12,6 @@ services:
     environment:
       MONGO_INITDB_ROOT_USERNAME: mongoLocalUser
       MONGO_INITDB_ROOT_PASSWORD: mongoLocalPassword
-    volumes:
-      - ./mongo_data:/data/db
 
 volumes:
   mongo_data:

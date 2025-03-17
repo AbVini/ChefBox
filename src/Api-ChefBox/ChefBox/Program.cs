@@ -1,20 +1,30 @@
 using ChefBox.Configurations;
 using ChefBox.Services;
+using ChefBox.Services.Auth;
 using Microsoft.Extensions.Options;
 using Microsoft.OpenApi.Models;
-using Swashbuckle.AspNetCore.SwaggerGen;
 
 var builder = WebApplication.CreateBuilder(args);
 
+const string customCors = "_customCors";
+CorsBuilderConfig.Apply(builder, customCors);
+
 builder.Services.Configure<MongoDbSettings>(builder.Configuration.GetSection("CosmosDb"));
+builder.Services.Configure<JwtSettings>(builder.Configuration.GetSection("Jwt"));
+builder.Services.AddSingleton(provider => provider.GetRequiredService<IOptions<JwtSettings>>().Value);
+
+JwtBuilderConfig.Apply(builder);
+
 builder.Services.AddSingleton<VersaoService>();
+builder.Services.AddSingleton<UserService>();
+builder.Services.AddSingleton<AuthService>();
+builder.Services.AddSingleton<JwtService>();
 
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
-builder.Services.AddSwaggerGen(c =>
-{
-    c.SwaggerDoc("v1", new OpenApiInfo { Title = "ChefBox API", Version = "v1" });
-});
+builder.Services.AddSwaggerGen(c => { c.SwaggerDoc("v1", new OpenApiInfo { Title = "ChefBox API", Version = "v1" }); });
+
+SwaggerBuilderConfig.Apply(builder);
 
 var app = builder.Build();
 
@@ -24,7 +34,9 @@ if (app.Environment.IsDevelopment())
     app.UseSwaggerUI(c => c.SwaggerEndpoint("/swagger/v1/swagger.json", "ChefBox API v1"));
 }
 
+app.UseCors(customCors);
 app.UseHttpsRedirection();
+app.UseAuthorization();
 app.MapControllers();
 
 app.Run();
