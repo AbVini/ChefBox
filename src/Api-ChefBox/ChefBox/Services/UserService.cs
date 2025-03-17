@@ -1,5 +1,6 @@
 using ChefBox.Models;
 using ChefBox.Configurations;
+using ChefBox.Dtos;
 using Microsoft.Extensions.Options;
 using MongoDB.Driver;
 
@@ -38,10 +39,11 @@ public class UserService
 
         return user;
     }
-    
+
     public async Task<bool> Create(UserDto user)
     {
-        await _collection.InsertOneAsync(new User {Name = user.Name, Email = user.Email, Password = user.Password, Type = "Cliente" });
+        await _collection.InsertOneAsync(new User
+            { Name = user.Name, Email = user.Email, Password = user.Password, Type = "Cliente" });
         return true;
     }
 }
