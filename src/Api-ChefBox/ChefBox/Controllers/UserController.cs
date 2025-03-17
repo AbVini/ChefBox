@@ -1,5 +1,4 @@
 using ChefBox.Dtos;
-using ChefBox.Models;
 using ChefBox.Services;
 using Microsoft.AspNetCore.Mvc;
 
@@ -14,16 +13,23 @@ public class UserController(UserService userService) : ControllerBase
     {
         return Ok(await userService.GetAll());
     }
-    
+
     [HttpGet, Route("/{id}")]
     public async Task<IActionResult> Get(string id)
     {
         return Ok(await userService.Get(id));
     }
-    
+
     [HttpPost]
     public async Task<IActionResult> Create(UserDto dto)
     {
-        return Ok(await userService.Create(dto));
+        var result = await userService.Create(dto);
+
+        if (result.Success)
+        {
+            return Ok(result.Data);
+        }
+
+        return BadRequest(result.GetErroResult());
     }
 }

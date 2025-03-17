@@ -17,16 +17,17 @@ public class UserService
         _collection = db.GetCollection<User>("User");
     }
 
-    public async Task<IEnumerable<User>> GetAll()
+    public async Task<ServiceResult<IEnumerable<User>>> GetAll()
     {
-        return (await _collection.FindAsync(_ => true)).ToList().Select(user =>
-        {
-            user.Password = "";
-            return user;
-        });
+        return new ServiceResult<IEnumerable<User>>(
+            (await _collection.FindAsync(_ => true)).ToList().Select(user =>
+            {
+                user.Password = "";
+                return user;
+            }));
     }
 
-    public async Task<User?> Get(string id)
+    public async Task<ServiceResult<User?>> Get(string id)
     {
         var user = await _collection
             .Find(u => u.Id == id)
@@ -37,13 +38,24 @@ public class UserService
             user.Password = "";
         }
 
-        return user;
+        return new ServiceResult<User?>(user);
     }
 
-    public async Task<bool> Create(UserDto user)
+    public async Task<ServiceResult<User>> Create(UserDto user)
     {
+        var result = new ServiceResult<User>();
+        var emailInUse = await _collection.Find(u => u.Email == user.Email).FirstOrDefaultAsync();
+
+        if (emailInUse != null)
+        {
+            return result.SetError("email_in_user");
+        }
+
         await _collection.InsertOneAsync(new User
             { Name = user.Name, Email = user.Email, Password = user.Password, Type = "Cliente" });
-        return true;
+
+        var newUser = await _collection.Find(u => u.Email == user.Email).FirstOrDefaultAsync();
+
+        return result.SetSuccess(newUser!);
     }
 }
