@@ -11,7 +11,7 @@ public class Notifications
 
     [BsonElement("userId")]
     [BsonRepresentation(BsonType.ObjectId)]
-    public string UserId { get; set; } = string.Empty; // CostumerId or ChefId
+    public string UserId { get; set; } = string.Empty; // CustomerId or ChefId
 
     [BsonElement("message")]
     public string Message { get; set; } = string.Empty;
