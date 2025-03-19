@@ -19,5 +19,17 @@ public class User
     public string Password { get; set; } = string.Empty;
     
     [BsonElement("type")]
-    public string Type { get; set; } = string.Empty;
+    public string Type { get; set; } = string.Empty; // "CUSTOMER", "CHEF"
+    
+    [BsonElement("address")]
+    public string Address { get; set; } = string.Empty;
+    
+    [BsonElement("about")]
+    public string About { get; set; } = string.Empty;
+    
+    [BsonElement("createdAt")]
+    public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
+
+    [BsonElement("updatedAt")]
+    public DateTime UpdatedAt { get; set; } = DateTime.UtcNow;
 }
