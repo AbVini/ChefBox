@@ -2,7 +2,7 @@ using System.ComponentModel.DataAnnotations;
 
 namespace ChefBox.Dtos;
 
-public class UserDto
+public class CreateUserDto
 {
     [Required, MinLength(3), MaxLength(100)]
     public string Name { get; set; } = string.Empty;
