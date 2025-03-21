@@ -7,37 +7,36 @@ public class Order
 {
     [BsonId]
     [BsonRepresentation(BsonType.ObjectId)]
-    public string Id { get; set; }
+    public string Id { get; set; } = string.Empty;
 
     [BsonElement("customerId")]
     [BsonRepresentation(BsonType.ObjectId)]
-    public string CustomerId { get; set; }
+    public string CustomerId { get; set; } = string.Empty;
 
     [BsonElement("chefId")]
     [BsonRepresentation(BsonType.ObjectId)]
-    public string ChefId { get; set; }
+    public string ChefId { get; set; } = string.Empty;
 
     [BsonElement("items")]
-    public List<OrderItem> Items { get; set; }
+    public List<OrderItem> Items { get; set; } = new List<OrderItem>();
 
     [BsonElement("totalPrice")]
     public decimal TotalPrice { get; set; }
 
     [BsonElement("status")]
-    public string Status { get; set; } // "PENDING", "ACCEPTED", "REJECTED", "DELIVERED"
+    public string Status { get; set; } = "PENDING"; // "PENDING", "ACCEPTED", "REJECTED", "DELIVERED"
 
     [BsonElement("createdAt")]
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
 
     [BsonElement("updatedAt")]
     public DateTime UpdatedAt { get; set; } = DateTime.UtcNow;
-    
 }
 
 public class OrderItem
 {
     [BsonRepresentation(BsonType.ObjectId)]
-    public string DishId { get; set; }
+    public string DishId { get; set; } = string.Empty;
 
     [BsonElement("quantity")]
     public int Quantity { get; set; }
