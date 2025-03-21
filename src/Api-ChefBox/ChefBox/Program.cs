@@ -1,6 +1,7 @@
 using ChefBox.Configurations;
 using ChefBox.Services;
 using ChefBox.Services.Auth;
+using ChefBox.Services.Seeders;
 using Microsoft.Extensions.Options;
 using Microsoft.OpenApi.Models;
 
@@ -19,6 +20,8 @@ builder.Services.AddSingleton<VersaoService>();
 builder.Services.AddSingleton<UserService>();
 builder.Services.AddSingleton<AuthService>();
 builder.Services.AddSingleton<JwtService>();
+builder.Services.AddSingleton<DishService>();
+builder.Services.AddSingleton<DataSeeder>();
 
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
