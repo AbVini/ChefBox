@@ -43,12 +43,16 @@ public class UserService
             return result.SetError("email_in_use");
         }
 
+        var now = DateTime.Now.ToUniversalTime();
+        
         _collection.InsertOne(new User
         {
             Name = dto.Name,
             Email = dto.Email,
             Password = BCrypt.Net.BCrypt.HashPassword(dto.Password),
-            Type = "Cliente"
+            Type = "CUSTOMER",
+            CreatedAt = now,
+            UpdatedAt = now
         });
 
         var newUser = _collection.Find(u => u.Email == dto.Email).FirstOrDefault();
@@ -87,6 +91,9 @@ public class UserService
                 .Set(u => u.Password, BCrypt.Net.BCrypt.HashPassword(dto.NewPassword)));
         }
 
+        var now = DateTime.Now.ToUniversalTime();
+        updateDefinitions.Add(Builders<User>.Update.Set(u => u.UpdatedAt, now));
+        
         var updateCombination = Builders<User>.Update.Combine(updateDefinitions);
 
         var updatedUser = _collection.FindOneAndUpdate(userFilter, updateCombination,
