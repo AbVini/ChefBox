@@ -1,0 +1,428 @@
+$schema: "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#"
+contentVersion: "1.0.0.0"
+parameters:
+  projectName:
+    type: "string"
+    defaultValue: "chefbox"
+    metadata:
+      description: "Nome base para os recursos"
+  location:
+    type: "string"
+    defaultValue: "brazilsouth"
+    metadata:
+      description: "Localização dos recursos"
+  cosmosDbAccountName:
+    type: "string"
+    defaultValue: "[concat(parameters('projectName'), '-cosmos')]"
+    metadata:
+      description: "Nome da conta do CosmosDB"
+  cosmosDbDatabaseName:
+    type: "string"
+    defaultValue: "ChefBoxMongoAzure"
+    metadata:
+      description: "Nome do banco de dados do Cosmos DB"
+  appServicePlanName:
+    type: "string"
+    defaultValue: "[concat(parameters('projectName'), '-appplan')]"
+    metadata:
+      description: "Nome do plano de App Service"
+  apiAppName:
+    type: "string"
+    defaultValue: "[concat(parameters('projectName'), '-api')]"
+    metadata:
+      description: "Nome do App Service para a API"
+  webAppName:
+    type: "string"
+    defaultValue: "[concat(parameters('projectName'), '-web')]"
+    metadata:
+      description: "Nome do App Service para o site"
+  apiManagementName:
+    type: "string"
+    defaultValue: "[concat(parameters('projectName'), '-apim')]"
+    metadata:
+      description: "Nome do API Management"
+  storageAccountName:
+    type: "string"
+    defaultValue: "[concat(replace(parameters('projectName'), '-', ''), 'storage')]"
+    metadata:
+      description: "Nome da conta de armazenamento"
+  publisherEmail:
+    type: "string"
+    defaultValue: "thiago.castro@sga.pucminas.br"
+    metadata:
+      description: "Email do publicador da API"
+  publisherName:
+    type: "string"
+    defaultValue: "ChefBox Team"
+    metadata:
+      description: "Nome do publicador da API"
+  jwtSecretKey:
+    type: "securestring"
+    metadata:
+      description: "Chave secreta para JWT"
+
+variables:
+  apiServiceUrl: "[concat('https://', parameters('apiAppName'), '.azurewebsites.net')]"
+
+resources:
+  - type: "Microsoft.DocumentDB/databaseAccounts"
+    apiVersion: "2022-05-15"
+    name: "[parameters('cosmosDbAccountName')]"
+    location: "[parameters('location')]"
+    kind: "MongoDB"
+    properties:
+      databaseAccountOfferType: "Standard"
+      capabilities:
+        - name: "EnableMongo"
+      consistencyPolicy:
+        defaultConsistencyLevel: "Session"
+      locations:
+        - locationName: "[parameters('location')]"
+          failoverPriority: 0
+          isZoneRedundant: false
+
+  - type: "Microsoft.DocumentDB/databaseAccounts/mongodbDatabases"
+    apiVersion: "2022-05-15"
+    name: "[concat(parameters('cosmosDbAccountName'), '/', parameters('cosmosDbDatabaseName'))]"
+    dependsOn:
+      - "[resourceId('Microsoft.DocumentDB/databaseAccounts', parameters('cosmosDbAccountName'))]"
+    properties:
+      resource:
+        id: "[parameters('cosmosDbDatabaseName')]"
+
+  - type: "Microsoft.DocumentDB/databaseAccounts/mongodbDatabases/collections"
+    apiVersion: "2022-05-15"
+    name: "[concat(parameters('cosmosDbAccountName'), '/', parameters('cosmosDbDatabaseName'), '/User')]"
+    dependsOn:
+      - "[resourceId('Microsoft.DocumentDB/databaseAccounts/mongodbDatabases', parameters('cosmosDbAccountName'), parameters('cosmosDbDatabaseName'))]"
+    properties:
+      resource:
+        id: "User"
+        shardKey:
+          _id: "Hash"
+        indexes:
+          - key:
+              keys: ["_id"]
+          - key:
+              keys: ["email"]
+            options:
+              unique: true
+
+  - type: "Microsoft.DocumentDB/databaseAccounts/mongodbDatabases/collections"
+    apiVersion: "2022-05-15"
+    name: "[concat(parameters('cosmosDbAccountName'), '/', parameters('cosmosDbDatabaseName'), '/Dish')]"
+    dependsOn:
+      - "[resourceId('Microsoft.DocumentDB/databaseAccounts/mongodbDatabases', parameters('cosmosDbAccountName'), parameters('cosmosDbDatabaseName'))]"
+    properties:
+      resource:
+        id: "Dish"
+        shardKey:
+          _id: "Hash"
+        indexes:
+          - key:
+              keys: ["_id"]
+          - key:
+              keys: ["chefId"]
+
+  - type: "Microsoft.DocumentDB/databaseAccounts/mongodbDatabases/collections"
+    apiVersion: "2022-05-15"
+    name: "[concat(parameters('cosmosDbAccountName'), '/', parameters('cosmosDbDatabaseName'), '/Order')]"
+    dependsOn:
+      - "[resourceId('Microsoft.DocumentDB/databaseAccounts/mongodbDatabases', parameters('cosmosDbAccountName'), parameters('cosmosDbDatabaseName'))]"
+    properties:
+      resource:
+        id: "Order"
+        shardKey:
+          _id: "Hash"
+        indexes:
+          - key:
+              keys: ["_id"]
+          - key:
+              keys: ["customerId"]
+          - key:
+              keys: ["chefId"]
+
+  - type: "Microsoft.DocumentDB/databaseAccounts/mongodbDatabases/collections"
+    apiVersion: "2022-05-15"
+    name: "[concat(parameters('cosmosDbAccountName'), '/', parameters('cosmosDbDatabaseName'), '/SpecialOffer')]"
+    dependsOn:
+      - "[resourceId('Microsoft.DocumentDB/databaseAccounts/mongodbDatabases', parameters('cosmosDbAccountName'), parameters('cosmosDbDatabaseName'))]"
+    properties:
+      resource:
+        id: "SpecialOffer"
+        shardKey:
+          _id: "Hash"
+        indexes:
+          - key:
+              keys: ["_id"]
+          - key:
+              keys: ["chefId"]
+          - key:
+              keys: ["dishId"]
+
+  - type: "Microsoft.Storage/storageAccounts"
+    apiVersion: "2022-05-01"
+    name: "[parameters('storageAccountName')]"
+    location: "[parameters('location')]"
+    sku:
+      name: "Standard_LRS"
+    kind: "StorageV2"
+    properties:
+      supportsHttpsTrafficOnly: true
+
+  - type: "Microsoft.Web/serverfarms"
+    apiVersion: "2022-03-01"
+    name: "[parameters('appServicePlanName')]"
+    location: "[parameters('location')]"
+    sku:
+      name: "B1"
+      tier: "Basic"
+    properties: {}
+
+  - type: "Microsoft.Web/sites"
+    apiVersion: "2022-03-01"
+    name: "[parameters('apiAppName')]"
+    location: "[parameters('location')]"
+    dependsOn:
+      - "[resourceId('Microsoft.Web/serverfarms', parameters('appServicePlanName'))]"
+      - "[resourceId('Microsoft.DocumentDB/databaseAccounts', parameters('cosmosDbAccountName'))]"
+    properties:
+      serverFarmId: "[resourceId('Microsoft.Web/serverfarms', parameters('appServicePlanName'))]"
+      siteConfig:
+        netFrameworkVersion: "v9.0"
+        appSettings:
+          - name: "CosmosDb:ConnectionString"
+            value: "[listConnectionStrings(resourceId('Microsoft.DocumentDB/databaseAccounts', parameters('cosmosDbAccountName')), '2022-05-15').connectionStrings[0].connectionString]"
+          - name: "CosmosDb:DatabaseName"
+            value: "[parameters('cosmosDbDatabaseName')]"
+          - name: "Jwt:SecretKey"
+            value: "[parameters('jwtSecretKey')]"
+          - name: "Jwt:ExpiryMinutes"
+            value: "1440"
+          - name: "Jwt:Issuer"
+            value: "chefbox"
+          - name: "Jwt:Audience"
+            value: "chefbox-users"
+
+  - type: "Microsoft.Web/sites"
+    apiVersion: "2022-03-01"
+    name: "[parameters('webAppName')]"
+    location: "[parameters('location')]"
+    dependsOn:
+      - "[resourceId('Microsoft.Web/serverfarms', parameters('appServicePlanName'))]"
+    properties:
+      serverFarmId: "[resourceId('Microsoft.Web/serverfarms', parameters('appServicePlanName'))]"
+      siteConfig:
+        appSettings:
+          - name: "REACT_APP_API_URL"
+            value: "[concat('https://', parameters('apiManagementName'), '.azure-api.net')]"
+
+  - type: "Microsoft.ApiManagement/service"
+    apiVersion: "2022-08-01"
+    name: "[parameters('apiManagementName')]"
+    location: "[parameters('location')]"
+    sku:
+      name: "Consumption"
+      capacity: 0
+    properties:
+      publisherEmail: "[parameters('publisherEmail')]"
+      publisherName: "[parameters('publisherName')]"
+
+  - type: "Microsoft.ApiManagement/service/apis"
+    apiVersion: "2022-08-01"
+    name: "[concat(parameters('apiManagementName'), '/chefbox-api')]"
+    dependsOn:
+      - "[resourceId('Microsoft.ApiManagement/service', parameters('apiManagementName'))]"
+      - "[resourceId('Microsoft.Web/sites', parameters('apiAppName'))]"
+    properties:
+      displayName: "ChefBox API"
+      apiRevision: "1"
+      description: "API para o sistema ChefBox"
+      subscriptionRequired: false
+      serviceUrl: "[variables('apiServiceUrl')]"
+      path: ""
+      protocols:
+        - "https"
+
+  - type: "Microsoft.ApiManagement/service/apis/policies"
+    apiVersion: "2022-08-01"
+    name: "[concat(parameters('apiManagementName'), '/chefbox-api/policy')]"
+    dependsOn:
+      - "[resourceId('Microsoft.ApiManagement/service/apis', parameters('apiManagementName'), 'chefbox-api')]"
+    properties:
+      value: "<policies>\r\n  <inbound>\r\n    <cors>\r\n      <allowed-origins>\r\n        <origin>*</origin>\r\n      </allowed-origins>\r\n      <allowed-methods>\r\n        <method>GET</method>\r\n        <method>POST</method>\r\n        <method>PUT</method>\r\n        <method>DELETE</method>\r\n        <method>OPTIONS</method>\r\n      </allowed-methods>\r\n      <allowed-headers>\r\n        <header>Content-Type</header>\r\n        <header>Authorization</header>\r\n      </allowed-headers>\r\n    </cors>\r\n    <base />\r\n  </inbound>\r\n  <backend>\r\n    <base />\r\n  </backend>\r\n  <outbound>\r\n    <base />\r\n  </outbound>\r\n  <on-error>\r\n    <base />\r\n  </on-error>\r\n</policies>"
+      format: "xml"
+
+  - type: "Microsoft.ApiManagement/service/apis/operations"
+    apiVersion: "2022-08-01"
+    name: "[concat(parameters('apiManagementName'), '/chefbox-api/auth-login')]"
+    dependsOn:
+      - "[resourceId('Microsoft.ApiManagement/service/apis', parameters('apiManagementName'), 'chefbox-api')]"
+    properties:
+      displayName: "Login"
+      method: "POST"
+      urlTemplate: "/api/auth/login"
+      description: "Autenticação de usuários"
+
+  - type: "Microsoft.ApiManagement/service/apis/operations"
+    apiVersion: "2022-08-01"
+    name: "[concat(parameters('apiManagementName'), '/chefbox-api/get-users')]"
+    dependsOn:
+      - "[resourceId('Microsoft.ApiManagement/service/apis', parameters('apiManagementName'), 'chefbox-api')]"
+    properties:
+      displayName: "Get Users"
+      method: "GET"
+      urlTemplate: "/api/user"
+      description: "Listar todos os usuários"
+
+  - type: "Microsoft.ApiManagement/service/apis/operations"
+    apiVersion: "2022-08-01"
+    name: "[concat(parameters('apiManagementName'), '/chefbox-api/create-user')]"
+    dependsOn:
+      - "[resourceId('Microsoft.ApiManagement/service/apis', parameters('apiManagementName'), 'chefbox-api')]"
+    properties:
+      displayName: "Create User"
+      method: "POST"
+      urlTemplate: "/api/user"
+      description: "Criar um novo usuário"
+
+  - type: "Microsoft.ApiManagement/service/apis/operations"
+    apiVersion: "2022-08-01"
+    name: "[concat(parameters('apiManagementName'), '/chefbox-api/get-user')]"
+    dependsOn:
+      - "[resourceId('Microsoft.ApiManagement/service/apis', parameters('apiManagementName'), 'chefbox-api')]"
+    properties:
+      displayName: "Get User"
+      method: "GET"
+      urlTemplate: "/api/user/{id}"
+      description: "Obter um usuário pelo ID"
+      templateParameters:
+        - name: "id"
+          required: true
+          type: "string"
+
+  - type: "Microsoft.ApiManagement/service/apis/operations"
+    apiVersion: "2022-08-01"
+    name: "[concat(parameters('apiManagementName'), '/chefbox-api/get-dishes')]"
+    dependsOn:
+      - "[resourceId('Microsoft.ApiManagement/service/apis', parameters('apiManagementName'), 'chefbox-api')]"
+    properties:
+      displayName: "Get Dishes"
+      method: "GET"
+      urlTemplate: "/api/dish"
+      description: "Listar todos os pratos"
+
+  - type: "Microsoft.ApiManagement/service/apis/operations"
+    apiVersion: "2022-08-01"
+    name: "[concat(parameters('apiManagementName'), '/chefbox-api/create-dish')]"
+    dependsOn:
+      - "[resourceId('Microsoft.ApiManagement/service/apis', parameters('apiManagementName'), 'chefbox-api')]"
+    properties:
+      displayName: "Create Dish"
+      method: "POST"
+      urlTemplate: "/api/dish"
+      description: "Criar um novo prato"
+
+  - type: "Microsoft.ApiManagement/service/apis/operations"
+    apiVersion: "2022-08-01"
+    name: "[concat(parameters('apiManagementName'), '/chefbox-api/get-chef-dishes')]"
+    dependsOn:
+      - "[resourceId('Microsoft.ApiManagement/service/apis', parameters('apiManagementName'), 'chefbox-api')]"
+    properties:
+      displayName: "Get Chef Dishes"
+      method: "GET"
+      urlTemplate: "/api/dish/chef/{chefId}"
+      description: "Listar pratos de um chef específico"
+      templateParameters:
+        - name: "chefId"
+          required: true
+          type: "string"
+
+  - type: "Microsoft.ApiManagement/service/apis/operations"
+    apiVersion: "2022-08-01"
+    name: "[concat(parameters('apiManagementName'), '/chefbox-api/get-dish')]"
+    dependsOn:
+      - "[resourceId('Microsoft.ApiManagement/service/apis', parameters('apiManagementName'), 'chefbox-api')]"
+    properties:
+      displayName: "Get Dish"
+      method: "GET"
+      urlTemplate: "/api/dish/{id}"
+      description: "Obter um prato pelo ID"
+      templateParameters:
+        - name: "id"
+          required: true
+          type: "string"
+
+  - type: "Microsoft.ApiManagement/service/apis/operations"
+    apiVersion: "2022-08-01"
+    name: "[concat(parameters('apiManagementName'), '/chefbox-api/update-dish')]"
+    dependsOn:
+      - "[resourceId('Microsoft.ApiManagement/service/apis', parameters('apiManagementName'), 'chefbox-api')]"
+    properties:
+      displayName: "Update Dish"
+      method: "PUT"
+      urlTemplate: "/api/dish/{id}"
+      description: "Atualizar um prato existente"
+      templateParameters:
+        - name: "id"
+          required: true
+          type: "string"
+
+  - type: "Microsoft.ApiManagement/service/apis/operations"
+    apiVersion: "2022-08-01"
+    name: "[concat(parameters('apiManagementName'), '/chefbox-api/delete-dish')]"
+    dependsOn:
+      - "[resourceId('Microsoft.ApiManagement/service/apis', parameters('apiManagementName'), 'chefbox-api')]"
+    properties:
+      displayName: "Delete Dish"
+      method: "DELETE"
+      urlTemplate: "/api/dish/{id}"
+      description: "Excluir um prato"
+      templateParameters:
+        - name: "id"
+          required: true
+          type: "string"
+
+  - type: "Microsoft.ApiManagement/service/apis/operations"
+    apiVersion: "2022-08-01"
+    name: "[concat(parameters('apiManagementName'), '/chefbox-api/seed-users')]"
+    dependsOn:
+      - "[resourceId('Microsoft.ApiManagement/service/apis', parameters('apiManagementName'), 'chefbox-api')]"
+    properties:
+      displayName: "Seed Users"
+      method: "POST"
+      urlTemplate: "/api/seeder/users"
+      description: "Popular o banco de dados com usuários de teste"
+
+  - type: "Microsoft.ApiManagement/service/apis/operations"
+    apiVersion: "2022-08-01"
+    name: "[concat(parameters('apiManagementName'), '/chefbox-api/seed-dishes')]"
+    dependsOn:
+      - "[resourceId('Microsoft.ApiManagement/service/apis', parameters('apiManagementName'), 'chefbox-api')]"
+    properties:
+      displayName: "Seed Dishes"
+      method: "POST"
+      urlTemplate: "/api/seeder/dishes"
+      description: "Popular o banco de dados com pratos de teste"
+
+  - type: "Microsoft.ApiManagement/service/apis/operations"
+    apiVersion: "2022-08-01"
+    name: "[concat(parameters('apiManagementName'), '/chefbox-api/seed-all')]"
+    dependsOn:
+      - "[resourceId('Microsoft.ApiManagement/service/apis', parameters('apiManagementName'), 'chefbox-api')]"
+    properties:
+      displayName: "Seed All"
+      method: "POST"
+      urlTemplate: "/api/seeder/all"
+      description: "Popular o banco de dados com todos os dados de teste"
+
+outputs:
+  cosmosDbConnectionString:
+    type: "string"
+    value: "[listConnectionStrings(resourceId('Microsoft.DocumentDB/databaseAccounts', parameters('cosmosDbAccountName')), '2022-05-15').connectionStrings[0].connectionString]"
+  apiUrl:
+    type: "string"
+    value: "[concat('https://', parameters('apiManagementName'), '.azure-api.net')]"
+  webUrl:
+    type: "string"
+    value: "[concat('https://', parameters('webAppName'), '.azurewebsites.net')]"
