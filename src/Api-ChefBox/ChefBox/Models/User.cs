@@ -11,25 +11,31 @@ public class User
 
     [BsonElement("name")]
     public string Name { get; set; } = string.Empty;
-    
+
     [BsonElement("email")]
     public string Email { get; set; } = string.Empty;
-    
+
     [BsonElement("password")]
     public string Password { get; set; } = string.Empty;
-    
+
     [BsonElement("type")]
     public string Type { get; set; } = string.Empty; // "CUSTOMER", "CHEF"
-    
+
     [BsonElement("address")]
     public string Address { get; set; } = string.Empty;
-    
+
     [BsonElement("about")]
     public string About { get; set; } = string.Empty;
-    
+
     [BsonElement("createdAt")]
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
 
     [BsonElement("updatedAt")]
     public DateTime UpdatedAt { get; set; } = DateTime.UtcNow;
+
+    [BsonElement("isOpen")]
+    public bool IsOpen { get; set; } = false;
+
+    [BsonElement("operatingHours")]
+    public List<OperatingHours> OperatingHours { get; set; } = new List<OperatingHours>();
 }
