@@ -7,15 +7,15 @@ public class SpecialOffer
 {
     [BsonId]
     [BsonRepresentation(BsonType.ObjectId)]
-    public string Id { get; set; }
+    public string Id { get; set; } = string.Empty;
 
     [BsonElement("chefId")]
     [BsonRepresentation(BsonType.ObjectId)]
-    public string ChefId { get; set; }
+    public string ChefId { get; set; } = string.Empty;
 
     [BsonElement("dishId")]
     [BsonRepresentation(BsonType.ObjectId)]
-    public string DishId { get; set; }
+    public string DishId { get; set; } = string.Empty;
 
     [BsonElement("newPrice")]
     public decimal NewPrice { get; set; }
