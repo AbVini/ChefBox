@@ -10,22 +10,35 @@ namespace ChefBox.Controllers;
 public class UserController(UserService userService) : ControllerBase
 {
     [HttpGet, Authorize]
-    public async Task<IActionResult> GetAll()
+    public IActionResult GetAll()
     {
-        var result = await userService.GetAll();
+        var result = userService.GetAll();
         return Ok(result.Data);
     }
 
-    [HttpGet, Route("/{id}")]
-    public async Task<IActionResult> Get(string id)
+    [HttpGet, Route("{id}")]
+    public IActionResult Get(string id)
     {
-        return Ok(await userService.Get(id));
+        return Ok(userService.Get(id).Data);
     }
 
     [HttpPost]
-    public async Task<IActionResult> Create(UserDto dto)
+    public IActionResult Create(CreateUserDto dto)
     {
-        var result = await userService.Create(dto);
+        var result = userService.Create(dto);
+
+        if (result.Success)
+        {
+            return Ok(result.Data);
+        }
+
+        return BadRequest(result.GetErroResult());
+    }
+    
+    [HttpPut, Route("{id}")]
+    public IActionResult Update(string id, UpdateUserDto dto)
+    {
+        var result = userService.Update(id, dto);
 
         if (result.Success)
         {
