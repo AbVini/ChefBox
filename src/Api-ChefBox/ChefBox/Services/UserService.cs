@@ -31,7 +31,7 @@ public class UserService
         return new ServiceResult<UserMap?>(user != null ? new UserMap(user) : null);
     }
 
-    public ServiceResult<UserMap> Create(CreateUserDto dto)
+    public ServiceResult<UserMap> Create(CreateUserDto dto, string type)
     {
         var result = new ServiceResult<UserMap>();
 
@@ -50,7 +50,9 @@ public class UserService
             Name = dto.Name,
             Email = dto.Email,
             Password = BCrypt.Net.BCrypt.HashPassword(dto.Password),
-            Type = "CUSTOMER",
+            Address = dto.Address,
+            About = dto.About,
+            Type = type,
             CreatedAt = now,
             UpdatedAt = now
         });
@@ -64,15 +66,18 @@ public class UserService
         var result = new ServiceResult<UserMap>();
         var userFilter = Builders<User>.Filter.Eq(u => u.Id, userId);
 
-        var userBd = _collection.Find(userFilter).FirstOrDefault();
-        var updateDefinitions = new List<UpdateDefinition<User>>();
+        var userDb = _collection.Find(userFilter).FirstOrDefault();
 
-        if (!string.IsNullOrEmpty(dto.Name))
+        if (userDb == null)
         {
-            updateDefinitions.Add(Builders<User>.Update.Set(u => u.Name, dto.Name));
+            return result.SetError("user_not_find");
         }
 
-        if (!string.IsNullOrEmpty(dto.Email) && userBd.Email != dto.Email)
+        var updateDefinitions = new List<UpdateDefinition<User>>();
+
+        // Dados complexos
+
+        if (!string.IsNullOrEmpty(dto.Email) && userDb.Email != dto.Email)
         {
             var emailFilter = Builders<User>.Filter.Eq(u => u.Email, dto.Email);
             var userWithEmail = _collection.Find(emailFilter).FirstOrDefault();
@@ -91,6 +96,25 @@ public class UserService
                 .Set(u => u.Password, BCrypt.Net.BCrypt.HashPassword(dto.NewPassword)));
         }
 
+        // Dados simples
+
+        if (!string.IsNullOrEmpty(dto.Name))
+        {
+            updateDefinitions.Add(Builders<User>.Update.Set(u => u.Name, dto.Name));
+        }
+
+        if (!string.IsNullOrEmpty(dto.About))
+        {
+            updateDefinitions.Add(Builders<User>.Update.Set(u => u.About, dto.About));
+        }
+
+        if (!string.IsNullOrEmpty(dto.Address))
+        {
+            updateDefinitions.Add(Builders<User>.Update.Set(u => u.Address, dto.Address));
+        }
+
+        // Restante do fluxo
+
         var now = DateTime.Now.ToUniversalTime();
         updateDefinitions.Add(Builders<User>.Update.Set(u => u.UpdatedAt, now));
 
@@ -104,6 +128,22 @@ public class UserService
         );
 
         return result.SetSuccess(new UserMap(updatedUser));
+    }
+
+    public ServiceResult<UserMap> UpdateType(string id, string type)
+    {
+        var result = new ServiceResult<UserMap>();
+        var userFilter = Builders<User>.Filter.Eq(u => u.Id, id);
+
+        var updatedUser = _collection.FindOneAndUpdate(
+            userFilter,
+            Builders<User>.Update.Set(u => u.Type, type),
+            new FindOneAndUpdateOptions<User> { ReturnDocument = ReturnDocument.After }
+        );
+
+        return updatedUser == null
+            ? result.SetError("user_not_find")
+            : result.SetSuccess(new UserMap(updatedUser));
     }
 
     public ServiceResult<bool> Delete(string id)
