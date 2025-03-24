@@ -24,9 +24,35 @@ public class UserController(UserService userService) : CustomController
     }
 
     [HttpPost]
-    public IActionResult Create(CreateUserDto dto)
+    public IActionResult CreateCustomer(CreateUserDto dto)
     {
-        var result = userService.Create(dto);
+        var result = userService.Create(dto, "CUSTOMER");
+
+        if (result.Success)
+        {
+            return Ok(result.Data);
+        }
+
+        return BadRequest(result.GetErroResult());
+    }
+
+    [HttpPost, Route("chef")]
+    public IActionResult CreateChef(CreateUserDto dto)
+    {
+        var result = userService.Create(dto, "CHEF");
+
+        if (result.Success)
+        {
+            return Ok(result.Data);
+        }
+
+        return BadRequest(result.GetErroResult());
+    }
+
+    [HttpPut, Route("{id}/type/{type}"), Authorize(Policy = "IsAdmin")]
+    public IActionResult UpdateType(string id, string type)
+    {
+        var result = userService.UpdateType(id, type);
 
         if (result.Success)
         {
