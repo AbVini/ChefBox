@@ -1,42 +1,38 @@
-using ChefBox.Models;
+using ChefBox.Services;
 using Microsoft.AspNetCore.Mvc;
-using MongoDB.Driver;
-using System.Linq;
-using System.Threading.Tasks;
 
-namespace ChefBox.Controllers
+namespace ChefBox.Controllers;
+
+[ApiController]
+[Route("api/search")]
+public class SearchController : ControllerBase
 {
-    [ApiController]
-    [Route("api/search")]
-    public class SearchController : ControllerBase
+    private readonly SearchService _searchService;
+
+    public SearchController(SearchService searchService)
     {
-        private readonly IMongoCollection<User> _userCollection;
-        private readonly IMongoCollection<Dish> _dishCollection;
+        _searchService = searchService;
+    }
 
-        public SearchController(IMongoDatabase database)
+    [HttpGet("chefs")]
+    public async Task<IActionResult> SearchChefsByName([FromQuery] string name)
+    {
+        var result = await _searchService.SearchChefsByName(name);
+        if (result.Data == null || !result.Data.Any())
         {
-            _userCollection = database.GetCollection<User>("User");
-            _dishCollection = database.GetCollection<Dish>("Dish");
+            return NotFound("Não foram encontrados chefs com o nome fornecido.");
         }
+        return Ok(result.Data);
+    }
 
-        [HttpGet("chefs")]
-        public async Task<IActionResult> SearchChefs([FromQuery] string name)
+    [HttpGet("dishes")]
+    public async Task<IActionResult> SearchDishesByName([FromQuery] string name)
+    {
+        var result = await _searchService.SearchDishesByName(name);
+        if (result.Data == null || !result.Data.Any())
         {
-            var filter = Builders<User>.Filter.And(
-                Builders<User>.Filter.Eq(u => u.Type, "Chef"),
-                Builders<User>.Filter.Regex(u => u.Name, new MongoDB.Bson.BsonRegularExpression(name, "i"))
-            );
-
-            var chefs = await _userCollection.Find(filter).ToListAsync();
-            return Ok(chefs);
+            return NotFound("Não foram encontrados pratos com o nome fornecido.");
         }
-
-        [HttpGet("dishes")]
-        public async Task<IActionResult> SearchDishes([FromQuery] string name)
-        {
-            var filter = Builders<Dish>.Filter.Regex(d => d.Name, new MongoDB.Bson.BsonRegularExpression(name, "i"));
-            var dishes = await _dishCollection.Find(filter).ToListAsync();
-            return Ok(dishes);
-        }
+        return Ok(result.Data);
     }
 }

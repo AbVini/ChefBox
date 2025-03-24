@@ -4,7 +4,7 @@ using ChefBox.Services.Auth;
 using ChefBox.Services.Seeders;
 using Microsoft.Extensions.Options;
 using Microsoft.OpenApi.Models;
-using MongoDB.Driver;
+
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -14,17 +14,6 @@ CorsBuilderConfig.Apply(builder, customCors);
 builder.Services.Configure<MongoDbSettings>(builder.Configuration.GetSection("CosmosDb"));
 builder.Services.Configure<JwtSettings>(builder.Configuration.GetSection("Jwt"));
 builder.Services.AddSingleton(provider => provider.GetRequiredService<IOptions<JwtSettings>>().Value);
-builder.Services.AddSingleton<IMongoClient>(sp =>
-{
-    var connectionString = builder.Configuration["CosmosDb:ConnectionString"];
-    return new MongoClient(connectionString);
-});
-builder.Services.AddSingleton<IMongoDatabase>(sp =>
-{
-    var client = sp.GetRequiredService<IMongoClient>();
-    var databaseName = builder.Configuration["CosmosDb:DatabaseName"];
-    return client.GetDatabase(databaseName);
-});
 
 JwtBuilderConfig.Apply(builder);
 
@@ -34,6 +23,7 @@ builder.Services.AddSingleton<AuthService>();
 builder.Services.AddSingleton<JwtService>();
 builder.Services.AddSingleton<DishService>();
 builder.Services.AddSingleton<DataSeeder>();
+builder.Services.AddSingleton<SearchService>();
 
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
