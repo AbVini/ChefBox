@@ -130,34 +130,34 @@ namespace ChefBox.Services
         }    
         
         //  Start monitoring order changes to notify (Change Stream)
-        // public async Task StartOrderChangeMonitoring(CancellationToken cancellationToken)
-        // {
-        //     var pipeline = new EmptyPipelineDefinition<ChangeStreamDocument<Order>>()
-        //         .Match(change => change.OperationType == ChangeStreamOperationType.Update || 
-        //                         change.OperationType == ChangeStreamOperationType.Insert);
+        public async Task StartOrderChangeMonitoring(CancellationToken cancellationToken)
+        {
+            var pipeline = new EmptyPipelineDefinition<ChangeStreamDocument<Order>>()
+                .Match(change => change.OperationType == ChangeStreamOperationType.Update || 
+                                change.OperationType == ChangeStreamOperationType.Insert);
 
-        //     var options = new ChangeStreamOptions
-        //     {
-        //         FullDocument = ChangeStreamFullDocumentOption.UpdateLookup
-        //     };
+            var options = new ChangeStreamOptions
+            {
+                FullDocument = ChangeStreamFullDocumentOption.UpdateLookup
+            };
 
-        //     using var cursor = await _ordersCollection.WatchAsync(pipeline, options, cancellationToken);
+            using var cursor = await _ordersCollection.WatchAsync(pipeline, options, cancellationToken);
             
-        //     await cursor.ForEachAsync(async change =>
-        //     {
-        //         var order = change.FullDocument;
+            await cursor.ForEachAsync(async change =>
+            {
+                var order = change.FullDocument;
                 
-        //         if (change.OperationType == ChangeStreamOperationType.Insert)
-        //         {
-        //             //If the operationType is insert, then notify the chef about the new dish order
-        //             await NotifyChefAboutNewOrder(order);
-        //         }
-        //         else if (change.OperationType == ChangeStreamOperationType.Update)
-        //         {
-        //             // if it is an update operation then handle the order status change
-        //             await HandleOrderStatusChange(order);
-        //         }
-        //     }, cancellationToken);
-        // }
+                if (change.OperationType == ChangeStreamOperationType.Insert)
+                {
+                    //If the operationType is insert, then notify the chef about the new dish order
+                    await NotifyChefAboutNewOrder(order);
+                }
+                else if (change.OperationType == ChangeStreamOperationType.Update)
+                {
+                    // if it is an update operation then handle the order status change
+                    await HandleOrderStatusChange(order);
+                }
+            }, cancellationToken);
+        }
     }
 }

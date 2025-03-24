@@ -1,19 +1,42 @@
+using ChefBox.Configurations;
 using ChefBox.Controllers.Shared;
 using ChefBox.Dtos;
+using ChefBox.Models;
 using ChefBox.Services;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Options;
+using MongoDB.Driver;
+using System;
+using System.Collections.Generic;
+using System.Threading;
+using System.Threading.Tasks;
 
 namespace ChefBox.Controllers;
 
 [ApiController]
 [Route("api/notification")]
-public class NotificationController(NotificationService notificationService) : CustomController
+public class NotificationController : CustomController
 {
+    private readonly NotificationService _notificationService;
+    private readonly IMongoCollection<Order> _ordersCollection;
+    
+    public NotificationController(
+        NotificationService notificationService,
+        IOptions<MongoDbSettings> mongoDbSettings)
+    {
+        _notificationService = notificationService;
+        
+        // Initialize the Orders collection while we dont have a service for it
+        var mongoClient = new MongoClient(mongoDbSettings.Value.ConnectionString);
+        var database = mongoClient.GetDatabase(mongoDbSettings.Value.DatabaseName);
+        
+        _ordersCollection = database.GetCollection<Order>("Order");
+    }
     
     [HttpGet, Route("{id}")]
     public async Task<IActionResult> Get(string id, [FromQuery] int page = 0, [FromQuery] int pageSize = 20)
     {
-        var result = await notificationService.GetUserNotifications(id, page, pageSize);
+        var result = await _notificationService.GetUserNotifications(id, page, pageSize);
         return Ok(result.Data);
     }
     
@@ -21,12 +44,48 @@ public class NotificationController(NotificationService notificationService) : C
     [HttpPost("send")]
     public async Task<ActionResult> SendManualNotification([FromBody] ManualNotificationDto request)
     {
-        await notificationService.CreateAndSendNotification(
+        await _notificationService.CreateAndSendNotification(
             request.UserId,
             request.Message,
             request.Type
         );
         
         return Ok();
+    }
+    
+    [HttpPost("test-order")]
+    public async Task<IActionResult> CreateTestOrder(CancellationToken cancellationToken)
+    {
+        try
+        {
+            // Generate fake order data
+            var order = new Order
+            {
+                CustomerId = "507f1f77bcf86cd799439011",
+                ChefId = "507f1f77bcf86cd799439022",     
+                Items = new List<OrderItem>
+                {
+                    new OrderItem { DishId = "507f1f77bcf86cd799439033", Quantity = 2 },
+                    new OrderItem { DishId = "507f1f77bcf86cd799439044", Quantity = 1 }
+                },
+                TotalPrice = 29.99m,
+                Status = "PENDING",
+                CreatedAt = DateTime.UtcNow,
+                UpdatedAt = DateTime.UtcNow
+            };
+
+            // Use the Order collection initialized in the constructor
+            await _ordersCollection.InsertOneAsync(order, null, cancellationToken);
+                
+            return Ok(new { 
+                message = "Test order created successfully", 
+                orderId = order.Id,
+                orderDetails = order
+            });
+        }
+        catch (Exception ex)
+        {
+            return StatusCode(500, $"An error occurred while creating the test order: {ex.Message}");
+        }
     }
 }

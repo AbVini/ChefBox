@@ -1,3 +1,4 @@
+using ChefBox.BackgroundServices;
 using ChefBox.Configurations;
 using ChefBox.Hubs;
 using ChefBox.Services;
@@ -25,6 +26,7 @@ builder.Services.AddSingleton<DishService>();
 builder.Services.AddSingleton<DataSeeder>();
 
 builder.Services.AddSingleton<NotificationService>();
+builder.Services.AddHostedService<NotificationBackgroundService>();
 builder.Services.AddSignalR();
 
 builder.Services.AddControllers();
