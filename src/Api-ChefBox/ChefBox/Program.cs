@@ -2,7 +2,6 @@ using ChefBox.Configurations;
 using ChefBox.Hubs;
 using ChefBox.Services;
 using ChefBox.Services.Auth;
-using ChefBox.Services.Notification;
 using ChefBox.Services.Seeders;
 using Microsoft.Extensions.Options;
 using Microsoft.OpenApi.Models;
