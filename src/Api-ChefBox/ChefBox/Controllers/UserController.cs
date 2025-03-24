@@ -1,3 +1,4 @@
+using ChefBox.Controllers.Shared;
 using ChefBox.Dtos;
 using ChefBox.Services;
 using Microsoft.AspNetCore.Authorization;
@@ -7,25 +8,55 @@ namespace ChefBox.Controllers;
 
 [ApiController]
 [Route("api/user")]
-public class UserController(UserService userService) : ControllerBase
+public class UserController(UserService userService) : CustomController
 {
-    [HttpGet, Authorize]
-    public async Task<IActionResult> GetAll()
+    [HttpGet, Authorize(Policy = "IsAdmin")]
+    public IActionResult GetAll()
     {
-        var result = await userService.GetAll();
+        var result = userService.GetAll();
         return Ok(result.Data);
     }
 
-    [HttpGet, Route("/{id}")]
-    public async Task<IActionResult> Get(string id)
+    [HttpGet, Route("{id}")]
+    public IActionResult Get(string id)
     {
-        return Ok(await userService.Get(id));
+        return DontHasAuthorization(id) ? HandleUnauthorized() : Ok(userService.Get(id).Data);
     }
 
     [HttpPost]
-    public async Task<IActionResult> Create(UserDto dto)
+    public IActionResult Create(CreateUserDto dto)
     {
-        var result = await userService.Create(dto);
+        var result = userService.Create(dto);
+
+        if (result.Success)
+        {
+            return Ok(result.Data);
+        }
+
+        return BadRequest(result.GetErroResult());
+    }
+
+    [HttpPut, Route("{id}"), Authorize]
+    public IActionResult Update(string id, UpdateUserDto dto)
+    {
+        if (DontHasAuthorization(id)) return HandleUnauthorized();
+
+        var result = userService.Update(id, dto);
+
+        if (result.Success)
+        {
+            return Ok(result.Data);
+        }
+
+        return BadRequest(result.GetErroResult());
+    }
+
+    [HttpDelete, Route("{id}"), Authorize]
+    public IActionResult Delete(string id)
+    {
+        if (DontHasAuthorization(id)) return HandleUnauthorized();
+
+        var result = userService.Delete(id);
 
         if (result.Success)
         {
