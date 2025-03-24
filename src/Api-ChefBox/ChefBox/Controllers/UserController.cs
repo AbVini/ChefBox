@@ -1,3 +1,4 @@
+using ChefBox.Controllers.Shared;
 using ChefBox.Dtos;
 using ChefBox.Services;
 using Microsoft.AspNetCore.Authorization;
@@ -7,11 +8,13 @@ namespace ChefBox.Controllers;
 
 [ApiController]
 [Route("api/user")]
-public class UserController(UserService userService) : ControllerBase
+public class UserController(UserService userService) : CustomController
 {
     [HttpGet, Authorize]
     public IActionResult GetAll()
     {
+        if (!IsAdmin()) return HandleUnauthorized();
+
         var result = userService.GetAll();
         return Ok(result.Data);
     }
@@ -19,7 +22,7 @@ public class UserController(UserService userService) : ControllerBase
     [HttpGet, Route("{id}")]
     public IActionResult Get(string id)
     {
-        return Ok(userService.Get(id).Data);
+        return DontHasAuthorization(id) ? HandleUnauthorized() : Ok(userService.Get(id).Data);
     }
 
     [HttpPost]
@@ -34,10 +37,12 @@ public class UserController(UserService userService) : ControllerBase
 
         return BadRequest(result.GetErroResult());
     }
-    
+
     [HttpPut, Route("{id}"), Authorize]
     public IActionResult Update(string id, UpdateUserDto dto)
     {
+        if (DontHasAuthorization(id)) return HandleUnauthorized();
+
         var result = userService.Update(id, dto);
 
         if (result.Success)
@@ -47,10 +52,12 @@ public class UserController(UserService userService) : ControllerBase
 
         return BadRequest(result.GetErroResult());
     }
-    
+
     [HttpDelete, Route("{id}"), Authorize]
     public IActionResult Delete(string id)
     {
+        if (DontHasAuthorization(id)) return HandleUnauthorized();
+
         var result = userService.Delete(id);
 
         if (result.Success)
@@ -60,4 +67,4 @@ public class UserController(UserService userService) : ControllerBase
 
         return BadRequest(result.GetErroResult());
     }
-}
+}   
