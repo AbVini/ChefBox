@@ -10,11 +10,9 @@ namespace ChefBox.Controllers;
 [Route("api/user")]
 public class UserController(UserService userService) : CustomController
 {
-    [HttpGet, Authorize]
+    [HttpGet, Authorize(Policy = "IsAdmin")]
     public IActionResult GetAll()
     {
-        if (!IsAdmin()) return HandleUnauthorized();
-
         var result = userService.GetAll();
         return Ok(result.Data);
     }
@@ -67,4 +65,4 @@ public class UserController(UserService userService) : CustomController
 
         return BadRequest(result.GetErroResult());
     }
-}   
+}
