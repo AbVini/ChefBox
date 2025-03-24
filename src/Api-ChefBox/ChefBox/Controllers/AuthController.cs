@@ -1,11 +1,15 @@
-﻿using ChefBox.Services.Auth;
+﻿using ChefBox.Dtos;
+using ChefBox.Services;
+using ChefBox.Services.Auth;
+using ChefBox.Utils;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace ChefBox.Controllers;
 
 [ApiController]
 [Route("api/auth")]
-public class AuthController(AuthService authService) : ControllerBase
+public class AuthController(AuthService authService, UserService userService) : ControllerBase
 {
     [HttpPost, Route("login")]
     public async Task<IActionResult> Login([FromBody] LoginDto dto)
@@ -17,5 +21,11 @@ public class AuthController(AuthService authService) : ControllerBase
         }
 
         return BadRequest(result.GetErroResult());
+    }
+
+    [HttpGet, Route("myself"), Authorize]
+    public IActionResult Get()
+    {
+        return Ok(userService.Get(UserClaims.Id(User)).Data);
     }
 }
