@@ -4,6 +4,7 @@ namespace ChefBox.Dtos;
 
 public class UserMap(User user)
 {
+    public string Id { get; set; } = user.Id;
     public string Name { get; set; } = user.Name;
     public string Email { get; set; } = user.Email;
     public string Type { get; set; } = user.Type;

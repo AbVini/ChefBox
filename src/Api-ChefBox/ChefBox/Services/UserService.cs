@@ -44,7 +44,7 @@ public class UserService
         }
 
         var now = DateTime.Now.ToUniversalTime();
-        
+
         _collection.InsertOne(new User
         {
             Name = dto.Name,
@@ -93,7 +93,7 @@ public class UserService
 
         var now = DateTime.Now.ToUniversalTime();
         updateDefinitions.Add(Builders<User>.Update.Set(u => u.UpdatedAt, now));
-        
+
         var updateCombination = Builders<User>.Update.Combine(updateDefinitions);
 
         var updatedUser = _collection.FindOneAndUpdate(userFilter, updateCombination,
@@ -104,5 +104,15 @@ public class UserService
         );
 
         return result.SetSuccess(new UserMap(updatedUser));
+    }
+
+    public ServiceResult<bool> Delete(string id)
+    {
+        var result = new ServiceResult<bool>();
+        var userFilter = Builders<User>.Filter.Eq(u => u.Id, id);
+        var deleteResult = _collection.DeleteOne(userFilter);
+        return deleteResult.DeletedCount > 0
+            ? result.SetSuccess(true)
+            : result.SetError("user_not_found");
     }
 }

@@ -35,10 +35,23 @@ public class UserController(UserService userService) : ControllerBase
         return BadRequest(result.GetErroResult());
     }
     
-    [HttpPut, Route("{id}")]
+    [HttpPut, Route("{id}"), Authorize]
     public IActionResult Update(string id, UpdateUserDto dto)
     {
         var result = userService.Update(id, dto);
+
+        if (result.Success)
+        {
+            return Ok(result.Data);
+        }
+
+        return BadRequest(result.GetErroResult());
+    }
+    
+    [HttpDelete, Route("{id}"), Authorize]
+    public IActionResult Delete(string id)
+    {
+        var result = userService.Delete(id);
 
         if (result.Success)
         {
