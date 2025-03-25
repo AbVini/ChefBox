@@ -36,7 +36,6 @@ Desktop.ini
 
 /ChefBox/bin/**
 /ChefBox/obj/**
-/infra/mongodb/mongo-keyfile
 
 
 .idea

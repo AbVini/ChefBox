@@ -2,14 +2,7 @@
 
 echo "=== Configuração do MongoDB com Replica Set ==="
 
-# Gera o arquivo de chave se não existir
-if [ ! -f mongo-keyfile ]; then
-    echo "Gerando arquivo de chave para o MongoDB Replica Set..."
-    openssl rand -base64 756 > mongo-keyfile
-    chmod 400 mongo-keyfile
-fi
-
-# Para conteiners existentes
+# Para contêineres existentes
 echo "Parando contêineres existentes..."
 docker-compose -f docker-compose.mongo.yml down
 
