@@ -3,7 +3,7 @@ using MongoDB.Bson.Serialization.Attributes;
 
 namespace ChefBox.Models;
 
-public class Notifications
+public class Notification
 {
     [BsonId]
     [BsonRepresentation(BsonType.ObjectId)]

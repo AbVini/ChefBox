@@ -1,6 +1,5 @@
-name: chefbox-mongodb
-
 version: "3.8"
+name: chefbox-mongodb
 
 services:
   mongodb:
@@ -12,6 +11,27 @@ services:
     environment:
       MONGO_INITDB_ROOT_USERNAME: mongoLocalUser
       MONGO_INITDB_ROOT_PASSWORD: mongoLocalPassword
+    volumes:
+      - mongo_data:/data/db
+      - mongo_keys:/opt/keyfile
+    # Gera a chave antes de iniciar o MongoDB
+    entrypoint: >
+      bash -c "
+        if [ ! -f /opt/keyfile/mongo-keyfile ]; then
+          mkdir -p /opt/keyfile &&
+          openssl rand -base64 756 > /opt/keyfile/mongo-keyfile &&
+          chmod 400 /opt/keyfile/mongo-keyfile &&
+          chown mongodb:mongodb /opt/keyfile/mongo-keyfile;
+        fi &&
+        exec docker-entrypoint.sh mongod --replSet rs0 --bind_ip_all --keyFile /opt/keyfile/mongo-keyfile
+      "
+    healthcheck:
+      test: test $$(echo "rs.status().ok || rs.initiate({_id:'rs0',members:[{_id:0,host:'localhost:27017'}]}).ok" | mongosh -u mongoLocalUser -p mongoLocalPassword --quiet) -eq 1
+      interval: 10s
+      timeout: 10s
+      retries: 3
+      start_period: 20s
 
 volumes:
   mongo_data:
+  mongo_keys:
