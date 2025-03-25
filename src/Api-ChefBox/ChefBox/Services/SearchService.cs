@@ -24,7 +24,7 @@ public class SearchService
             .Find(u => u.Type == "Chef" && u.Name.ToLower().Contains(name.ToLower()))
             .ToListAsync();
 
-        chefs.ForEach(chef => chef.Password = ""); // Remove passwords for security
+        chefs.ForEach(chef => { chef.Password = ""; chef.Email = ""; chef.Id = "";});
 
         return new ServiceResult<IEnumerable<User>>(chefs);
     }

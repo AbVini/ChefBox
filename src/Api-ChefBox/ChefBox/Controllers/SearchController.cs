@@ -1,5 +1,7 @@
+using ChefBox.Dtos; // Importa a classe UserMap
 using ChefBox.Services;
 using Microsoft.AspNetCore.Mvc;
+using System.Linq;
 
 namespace ChefBox.Controllers;
 
@@ -22,7 +24,10 @@ public class SearchController : ControllerBase
         {
             return NotFound("Não foram encontrados chefs com o nome fornecido.");
         }
-        return Ok(result.Data);
+
+        // Mapeia os objetos User para UserMap
+        var mappedResult = result.Data.Select(user => new UserMap(user));
+        return Ok(mappedResult);
     }
 
     [HttpGet("dishes")]
