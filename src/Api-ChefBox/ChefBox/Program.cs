@@ -1,4 +1,6 @@
+using ChefBox.BackgroundServices;
 using ChefBox.Configurations;
+using ChefBox.Hubs;
 using ChefBox.Services;
 using ChefBox.Services.Auth;
 using ChefBox.Services.Seeders;
@@ -25,6 +27,10 @@ builder.Services.AddSingleton<DishService>();
 builder.Services.AddSingleton<DataSeeder>();
 builder.Services.AddSingleton<SearchService>();
 
+builder.Services.AddSingleton<NotificationService>();
+builder.Services.AddHostedService<NotificationBackgroundService>();
+builder.Services.AddSignalR();
+
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen(c => { c.SwaggerDoc("v1", new OpenApiInfo { Title = "ChefBox API", Version = "v1" }); });
@@ -43,5 +49,6 @@ app.UseCors(customCors);
 app.UseHttpsRedirection();
 app.UseAuthorization();
 app.MapControllers();
+app.MapHub<NotificationHub>("/notificationHub");
 
 app.Run();
