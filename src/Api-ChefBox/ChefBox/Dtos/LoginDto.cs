@@ -1,6 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-namespace ChefBox.Services.Auth;
+namespace ChefBox.Dtos;
 
 public class LoginDto
 {
