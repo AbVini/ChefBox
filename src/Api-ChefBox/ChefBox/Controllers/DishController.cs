@@ -1,34 +1,41 @@
+using ChefBox.Controllers.Shared;
 using ChefBox.Dtos;
 using ChefBox.Services;
+using ChefBox.Utils;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using System.Security.Claims;
-using System.Linq;
 
 namespace ChefBox.Controllers;
 
 [ApiController]
 [Route("api/dish")]
-public class DishController(DishService dishService) : ControllerBase
+public class DishController : CustomController
 {
+    private readonly DishService _dishService;
+
+    public DishController(DishService dishService)
+    {
+        _dishService = dishService;
+    }
+
     [HttpGet]
     public async Task<IActionResult> GetAll()
     {
-        var result = await dishService.GetAll();
+        var result = await _dishService.GetAll();
         return Ok(result.Data);
     }
     
     [HttpGet("chef/{chefId}")]
     public async Task<IActionResult> GetByChef(string chefId)
     {
-        var result = await dishService.GetByChef(chefId);
+        var result = await _dishService.GetByChef(chefId);
         return Ok(result.Data);
     }
     
     [HttpGet("{id}")]
     public async Task<IActionResult> GetById(string id)
     {
-        var result = await dishService.GetById(id);
+        var result = await _dishService.GetById(id);
         
         if (!result.Success)
         {
@@ -41,14 +48,14 @@ public class DishController(DishService dishService) : ControllerBase
     [HttpPost, Authorize]
     public async Task<IActionResult> Create([FromBody] DishDto dto)
     {
-        var chefId = User.FindFirst("id")?.Value;
+        var chefId = UserClaims.Id(User);
         
         if (string.IsNullOrEmpty(chefId))
         {
-            return Unauthorized();
+            return HandleUnauthorized();
         }
         
-        var result = await dishService.Create(chefId, dto);
+        var result = await _dishService.Create(chefId, dto);
         
         if (!result.Success)
         {
@@ -61,14 +68,14 @@ public class DishController(DishService dishService) : ControllerBase
     [HttpPut("{id}"), Authorize]
     public async Task<IActionResult> Update(string id, [FromBody] DishUpdateDto dto)
     {
-        var chefId = User.FindFirst("id")?.Value;
+        var chefId = UserClaims.Id(User);
         
         if (string.IsNullOrEmpty(chefId))
         {
-            return Unauthorized();
+            return HandleUnauthorized();
         }
         
-        var result = await dishService.Update(id, chefId, dto);
+        var result = await _dishService.Update(id, chefId, dto);
         
         if (!result.Success)
         {
@@ -86,14 +93,14 @@ public class DishController(DishService dishService) : ControllerBase
     [HttpDelete("{id}"), Authorize]
     public async Task<IActionResult> Delete(string id)
     {
-        var chefId = User.FindFirst("id")?.Value;
+        var chefId = UserClaims.Id(User);
         
         if (string.IsNullOrEmpty(chefId))
         {
-            return Unauthorized();
+            return HandleUnauthorized();
         }
         
-        var result = await dishService.Delete(id, chefId);
+        var result = await _dishService.Delete(id, chefId);
         
         if (!result.Success)
         {
