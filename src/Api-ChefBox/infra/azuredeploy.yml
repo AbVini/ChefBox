@@ -160,6 +160,22 @@ resources:
           - key:
               keys: ["dishId"]
 
+  - type: "Microsoft.DocumentDB/databaseAccounts/mongodbDatabases/collections"
+    apiVersion: "2022-05-15"
+    name: "[concat(parameters('cosmosDbAccountName'), '/', parameters('cosmosDbDatabaseName'), '/Notification')]"
+    dependsOn:
+      - "[resourceId('Microsoft.DocumentDB/databaseAccounts/mongodbDatabases', parameters('cosmosDbAccountName'), parameters('cosmosDbDatabaseName'))]"
+    properties:
+      resource:
+        id: "Notification"
+        shardKey:
+          _id: "Hash"
+        indexes:
+          - key:
+              keys: ["_id"]
+          - key:
+              keys: ["userId"]
+
   - type: "Microsoft.Storage/storageAccounts"
     apiVersion: "2022-05-01"
     name: "[parameters('storageAccountName')]"
@@ -203,6 +219,23 @@ resources:
             value: "chefbox"
           - name: "Jwt:Audience"
             value: "chefbox-users"
+          - name: "ASPNETCORE_ENVIRONMENT"
+            value: "Production"
+          - name: "WEBSITE_RUN_FROM_PACKAGE"
+            value: "1"
+    resources:
+      - type: "config"
+        apiVersion: "2022-03-01"
+        name: "web"
+        dependsOn:
+          - "[resourceId('Microsoft.Web/sites', parameters('apiAppName'))]"
+        properties:
+          alwaysOn: true
+          cors:
+            allowedOrigins:
+              - "[concat('https://', parameters('webAppName'), '.azurewebsites.net')]"
+              - "[concat('https://', parameters('apiManagementName'), '.azure-api.net')]"
+            supportCredentials: true
 
   - type: "Microsoft.Web/sites"
     apiVersion: "2022-03-01"
@@ -216,6 +249,10 @@ resources:
         appSettings:
           - name: "REACT_APP_API_URL"
             value: "[concat('https://', parameters('apiManagementName'), '.azure-api.net')]"
+          - name: "WEBSITE_NODE_DEFAULT_VERSION"
+            value: "~18"
+          - name: "WEBSITE_RUN_FROM_PACKAGE"
+            value: "1"
 
   - type: "Microsoft.ApiManagement/service"
     apiVersion: "2022-08-01"
@@ -382,6 +419,32 @@ resources:
         - name: "id"
           required: true
           type: "string"
+
+  - type: "Microsoft.ApiManagement/service/apis/operations"
+    apiVersion: "2022-08-01"
+    name: "[concat(parameters('apiManagementName'), '/chefbox-api/notification-get')]"
+    dependsOn:
+      - "[resourceId('Microsoft.ApiManagement/service/apis', parameters('apiManagementName'), 'chefbox-api')]"
+    properties:
+      displayName: "Get Notifications"
+      method: "GET"
+      urlTemplate: "/api/notification/{id}"
+      description: "Obter notificações de um usuário"
+      templateParameters:
+        - name: "id"
+          required: true
+          type: "string"
+
+  - type: "Microsoft.ApiManagement/service/apis/operations"
+    apiVersion: "2022-08-01"
+    name: "[concat(parameters('apiManagementName'), '/chefbox-api/notification-send')]"
+    dependsOn:
+      - "[resourceId('Microsoft.ApiManagement/service/apis', parameters('apiManagementName'), 'chefbox-api')]"
+    properties:
+      displayName: "Send Notification"
+      method: "POST"
+      urlTemplate: "/api/notification/send"
+      description: "Enviar uma notificação"
 
   - type: "Microsoft.ApiManagement/service/apis/operations"
     apiVersion: "2022-08-01"
