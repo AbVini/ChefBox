@@ -47,12 +47,6 @@ public class UserService
 
         _collection.InsertOne(new User
         {
-<<<<<<< HEAD
-            Name = user.Name,
-            Email = user.Email,
-            Password = BCrypt.Net.BCrypt.HashPassword(user.Password),
-            Type = "Cliente"
-=======
             Name = dto.Name,
             Email = dto.Email,
             Password = BCrypt.Net.BCrypt.HashPassword(dto.Password),
@@ -61,7 +55,6 @@ public class UserService
             Type = type,
             CreatedAt = now,
             UpdatedAt = now
->>>>>>> dc6c04bd05e0834369f086747f82456535e53c9c
         });
 
         var newUser = _collection.Find(u => u.Email == dto.Email).FirstOrDefault();

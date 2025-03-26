@@ -19,13 +19,8 @@ public class User
     public string Password { get; set; } = string.Empty;
 
     [BsonElement("type")]
-<<<<<<< HEAD
-    public string Type { get; set; } = string.Empty; // "CUSTOMER", "CHEF"
-
-=======
     public string Type { get; set; } = string.Empty; // "CUSTOMER", "CHEF", "ADMIN"
-    
->>>>>>> dc6c04bd05e0834369f086747f82456535e53c9c
+
     [BsonElement("address")]
     public string Address { get; set; } = string.Empty;
 
