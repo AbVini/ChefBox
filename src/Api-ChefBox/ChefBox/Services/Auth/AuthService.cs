@@ -1,4 +1,5 @@
 using ChefBox.Configurations;
+using ChefBox.Dtos;
 using ChefBox.Models;
 using Microsoft.Extensions.Options;
 using MongoDB.Driver;

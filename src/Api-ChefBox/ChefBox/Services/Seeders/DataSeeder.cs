@@ -41,7 +41,7 @@ namespace ChefBox.Services.Seeders
                     Name = "Abraão Vinicius Vicentini",
                     Email = "abraao@chefbox.com.br",
                     Password = BCrypt.Net.BCrypt.HashPassword("12345678"),
-                    Type = "Cliente",
+                    Type = "CUSTOMER",
                     Address = "Rua dos Tupis, 258 - Centro, Belo Horizonte",
                     CreatedAt = DateTime.UtcNow,
                     UpdatedAt = DateTime.UtcNow
@@ -51,7 +51,7 @@ namespace ChefBox.Services.Seeders
                     Name = "Carlos Roberto da Silva Júnior",
                     Email = "carlos@chefbox.com.br",
                     Password = BCrypt.Net.BCrypt.HashPassword("12345678"),
-                    Type = "Cliente",
+                    Type = "CUSTOMER",
                     Address = "Av. Afonso Pena, 1500 - Centro, Belo Horizonte",
                     CreatedAt = DateTime.UtcNow,
                     UpdatedAt = DateTime.UtcNow
@@ -61,7 +61,7 @@ namespace ChefBox.Services.Seeders
                     Name = "Guilherme Radicchi Campos Lobato de Almeida",
                     Email = "guilherme@chefbox.com.br",
                     Password = BCrypt.Net.BCrypt.HashPassword("12345678"),
-                    Type = "Cliente",
+                    Type = "CUSTOMER",
                     Address = "Rua Grão Pará, 85 - Santa Efigênia, Belo Horizonte",
                     CreatedAt = DateTime.UtcNow,
                     UpdatedAt = DateTime.UtcNow
@@ -71,7 +71,7 @@ namespace ChefBox.Services.Seeders
                     Name = "Laura Lanna Brandão",
                     Email = "laura@chefbox.com.br",
                     Password = BCrypt.Net.BCrypt.HashPassword("12345678"),
-                    Type = "Cliente",
+                    Type = "CUSTOMER",
                     Address = "Av. do Contorno, 6061 - Savassi, Belo Horizonte",
                     CreatedAt = DateTime.UtcNow,
                     UpdatedAt = DateTime.UtcNow
@@ -81,7 +81,7 @@ namespace ChefBox.Services.Seeders
                     Name = "Rodolfo Iannazzo Querino da Silva",
                     Email = "rodolfo@chefbox.com.br",
                     Password = BCrypt.Net.BCrypt.HashPassword("12345678"),
-                    Type = "Cliente",
+                    Type = "CUSTOMER",
                     Address = "Av. Brasil, 1666 - Funcionários, Belo Horizonte",
                     CreatedAt = DateTime.UtcNow,
                     UpdatedAt = DateTime.UtcNow
@@ -91,7 +91,7 @@ namespace ChefBox.Services.Seeders
                     Name = "Thiago Pires Alves de Castro",
                     Email = "thiago@chefbox.com.br",
                     Password = BCrypt.Net.BCrypt.HashPassword("12345678"),
-                    Type = "Cliente",
+                    Type = "CUSTOMER",
                     Address = "Rua Sergipe, 1100 - Savassi, Belo Horizonte",
                     CreatedAt = DateTime.UtcNow,
                     UpdatedAt = DateTime.UtcNow
@@ -101,7 +101,7 @@ namespace ChefBox.Services.Seeders
                     Name = "Leonardo Vilela Cardoso",
                     Email = "leonardo@chefbox.com.br",
                     Password = BCrypt.Net.BCrypt.HashPassword("12345678"),
-                    Type = "Chef",
+                    Type = "CHEF",
                     Address = "Rua Rio Grande do Sul, 780 - Santo Agostinho, Belo Horizonte",
                     About = "Chef especializado em culinária mineira contemporânea com mais de 15 anos de experiência. Formado pela Escola de Gastronomia de Belo Horizonte, busco trazer o melhor da comida caseira com um toque gourmet.",
                     CreatedAt = DateTime.UtcNow,
@@ -119,7 +119,7 @@ namespace ChefBox.Services.Seeders
                 return;
             }
 
-            var chefs = await _userCollection.Find(u => u.Type == "Chef").ToListAsync();
+            var chefs = await _userCollection.Find(u => u.Type == "CHEF").ToListAsync();
             if (chefs.Count == 0)
             {
                 return;
