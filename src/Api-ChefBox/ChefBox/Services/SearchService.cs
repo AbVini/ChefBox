@@ -21,10 +21,10 @@ public class SearchService
     public async Task<ServiceResult<IEnumerable<User>>> SearchChefsByName(string name)
     {
         var chefs = await _userCollection
-            .Find(u => u.Type == "Chef" && u.Name.ToLower().Contains(name.ToLower()))
+            .Find(u => u.Type == "CHEF" && u.Name.ToLower().Contains(name.ToLower()))
             .ToListAsync();
 
-        chefs.ForEach(chef => { chef.Password = ""; chef.Email = ""; chef.Id = "";});
+        chefs.ForEach(chef => chef.Password = ""); 
 
         return new ServiceResult<IEnumerable<User>>(chefs);
     }
