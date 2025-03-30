@@ -33,10 +33,21 @@ public class SpecialOfferService
     {
         var result = new ServiceResult<Dish>();
 
-        if (specialOfferDto.ExpiresAt <= DateTime.UtcNow)return result.SetError("A data de expiração deve ser maior que a data atual.");
+        if (specialOfferDto.ExpiresAt <= DateTime.UtcNow)
+            return result.SetError("A data de expiração deve ser maior que a data atual.");
 
-        await ValidateChef(chefId);
-        await ValidateDish(dishId);
+        var chefValidation = await ValidateChef(chefId);
+        if (!chefValidation.Success)
+            return result.SetError(chefValidation.Message);
+
+        var dishValidation = await ValidateDish(dishId);
+        if (!dishValidation.Success)
+            return result.SetError(dishValidation.Message);
+
+        var dish = dishValidation.Data;
+
+        if (dish.SpecialOffer != null && dish.SpecialOffer.ExpiresAt > DateTime.UtcNow)
+            return result.SetError("Já existe uma oferta ativa para este prato.");
 
         var offer = new SpecialOffer
         {
@@ -55,7 +66,6 @@ public class SpecialOfferService
         var updatedDish = await _collection.Find(d => d.Id == dishId).FirstOrDefaultAsync();
         return result.SetSuccess(updatedDish!);
     }
-
     public async Task<ServiceResult<Dish>> UpdateSpecialOffer(string chefId, string specialOfferId, SpecialOfferUpdateDto specialOfferDto)
     {
         var result = new ServiceResult<Dish>();
