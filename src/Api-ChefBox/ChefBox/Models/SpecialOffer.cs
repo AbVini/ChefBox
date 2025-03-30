@@ -7,7 +7,7 @@ public class SpecialOffer
 {
     [BsonId]
     [BsonRepresentation(BsonType.ObjectId)]
-    public string Id { get; set; } = string.Empty;
+    public string Id { get; set; } = ObjectId.GenerateNewId().ToString();
 
     [BsonElement("chefId")]
     [BsonRepresentation(BsonType.ObjectId)]
@@ -21,5 +21,6 @@ public class SpecialOffer
     public decimal NewPrice { get; set; }
 
     [BsonElement("expiresAt")]
+    [BsonRepresentation(BsonType.DateTime)]
     public DateTime ExpiresAt { get; set; }
 }
