@@ -7,6 +7,7 @@ using ChefBox.Services.Seeders;
 using Microsoft.Extensions.Options;
 using Microsoft.OpenApi.Models;
 
+
 var builder = WebApplication.CreateBuilder(args);
 
 const string customCors = "_customCors";
@@ -24,12 +25,18 @@ builder.Services.AddSingleton<AuthService>();
 builder.Services.AddSingleton<JwtService>();
 builder.Services.AddSingleton<DishService>();
 builder.Services.AddSingleton<DataSeeder>();
+builder.Services.AddSingleton<SearchService>();
 
 builder.Services.AddSingleton<NotificationService>();
 builder.Services.AddHostedService<NotificationBackgroundService>();
 builder.Services.AddSignalR();
 
 builder.Services.AddControllers();
+builder.Services.AddControllers()
+    .AddJsonOptions(options =>
+    {
+        options.JsonSerializerOptions.Converters.Add(new System.Text.Json.Serialization.JsonStringEnumConverter());
+    });
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen(c => { c.SwaggerDoc("v1", new OpenApiInfo { Title = "ChefBox API", Version = "v1" }); });
 
