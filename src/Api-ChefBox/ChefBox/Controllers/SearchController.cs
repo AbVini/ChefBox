@@ -1,5 +1,6 @@
-using ChefBox.Dtos; // Importa a classe UserMap
+using ChefBox.Dtos;
 using ChefBox.Services;
+using ChefBox.Models.Enums;
 using Microsoft.AspNetCore.Mvc;
 using System.Linq;
 
@@ -17,26 +18,30 @@ public class SearchController : ControllerBase
     }
 
     [HttpGet("chefs")]
-    public async Task<IActionResult> SearchChefsByName([FromQuery] string name)
+    public async Task<IActionResult> SearchChefsByName(
+        [FromQuery] string? name = null, 
+        [FromQuery] FoodType? foodType = null, 
+        [FromQuery] string? city = null)
     {
-        var result = await _searchService.SearchChefsByName(name);
+        var result = await _searchService.SearchChefsByName(name, foodType, city);
         if (result.Data == null || !result.Data.Any())
         {
-            return NotFound("Não foram encontrados chefs com o nome fornecido.");
+            return NotFound("Não encontramos resultados para sua busca.");
         }
 
-        // Mapeia os objetos User para UserMap
         var mappedResult = result.Data.Select(user => new UserMap(user));
         return Ok(mappedResult);
     }
 
     [HttpGet("dishes")]
-    public async Task<IActionResult> SearchDishesByName([FromQuery] string name)
+    public async Task<IActionResult> SearchDishesByName(
+        [FromQuery] string? name = null, 
+        [FromQuery] FoodType? foodType = null)
     {
-        var result = await _searchService.SearchDishesByName(name);
+        var result = await _searchService.SearchDishesByName(name, foodType);
         if (result.Data == null || !result.Data.Any())
         {
-            return NotFound("Não foram encontrados pratos com o nome fornecido.");
+            return NotFound("Não encontramos resultados para sua busca.");
         }
         return Ok(result.Data);
     }

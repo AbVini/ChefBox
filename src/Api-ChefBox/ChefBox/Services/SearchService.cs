@@ -1,4 +1,5 @@
 using ChefBox.Models;
+using ChefBox.Models.Enums;
 using ChefBox.Configurations;
 using Microsoft.Extensions.Options;
 using MongoDB.Driver;
@@ -18,23 +19,53 @@ public class SearchService
         _dishCollection = db.GetCollection<Dish>("Dish");
     }
 
-    public async Task<ServiceResult<IEnumerable<User>>> SearchChefsByName(string name)
+    public async Task<ServiceResult<IEnumerable<User>>> SearchChefsByName(string? name = null, FoodType? foodType = null, string? city = null)
     {
-        var chefs = await _userCollection
-            .Find(u => u.Type == "CHEF" && u.Name.ToLower().Contains(name.ToLower()))
-            .ToListAsync();
+        var filters = new List<FilterDefinition<User>>
+        {
+            Builders<User>.Filter.Eq(u => u.Type, "CHEF")
+        };
 
-        chefs.ForEach(chef => chef.Password = ""); 
+        if (!string.IsNullOrEmpty(name))
+        {
+            filters.Add(Builders<User>.Filter.Regex(u => u.Name, new MongoDB.Bson.BsonRegularExpression(name, "i")));
+        }
+
+        if (foodType.HasValue)
+        {
+            filters.Add(Builders<User>.Filter.Eq(u => u.FoodType, foodType));
+        }
+
+        if (!string.IsNullOrEmpty(city))
+        {
+            filters.Add(Builders<User>.Filter.Regex(u => u.City, new MongoDB.Bson.BsonRegularExpression(city, "i")));
+        }
+
+        var filter = Builders<User>.Filter.And(filters);
+
+        var chefs = await _userCollection.Find(filter).ToListAsync();
+        chefs.ForEach(chef => chef.Password = "");
 
         return new ServiceResult<IEnumerable<User>>(chefs);
     }
 
-    public async Task<ServiceResult<IEnumerable<Dish>>> SearchDishesByName(string name)
+    public async Task<ServiceResult<IEnumerable<Dish>>> SearchDishesByName(string? name = null, FoodType? foodType = null)
     {
-        var dishes = await _dishCollection
-            .Find(d => d.Name.ToLower().Contains(name.ToLower()))
-            .ToListAsync();
+        var filters = new List<FilterDefinition<Dish>>();
 
+        if (!string.IsNullOrEmpty(name))
+        {
+            filters.Add(Builders<Dish>.Filter.Regex(d => d.Name, new MongoDB.Bson.BsonRegularExpression(name, "i")));
+        }
+
+        if (foodType.HasValue)
+        {
+            filters.Add(Builders<Dish>.Filter.Eq(d => d.FoodType, foodType));
+        }
+
+        var filter = filters.Any() ? Builders<Dish>.Filter.And(filters) : Builders<Dish>.Filter.Empty;
+
+        var dishes = await _dishCollection.Find(filter).ToListAsync();
         return new ServiceResult<IEnumerable<Dish>>(dishes);
     }
 }
