@@ -20,10 +20,13 @@ public class Dish
     public string Description { get; set; } = string.Empty;
 
     [BsonElement("price")]
-    public decimal Price { get; set; } 
-    
+    public decimal Price { get; set; }
+
     [BsonElement("imageUrl")]
     public string ImageUrl { get; set; } = string.Empty;
+
+    [BsonElement("specialOffer")]
+    public SpecialOffer? SpecialOffer { get; set; }
 
     [BsonElement("createdAt")]
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
