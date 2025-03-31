@@ -33,7 +33,7 @@ public class SpecialOfferService
     {
         var result = new ServiceResult<Dish>();
 
-        if (specialOfferDto.ExpiresAt <= DateTime.UtcNow)
+        if (DateTime.UtcNow <= specialOfferDto.ExpiresAt)
             return result.SetError("A data de expiração deve ser maior que a data atual.");
 
         var chefValidation = await ValidateChef(chefId);
