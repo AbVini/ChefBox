@@ -15,13 +15,16 @@ namespace ChefBox.Services
         private readonly IMongoCollection<User> _usersCollection;
         private readonly IMongoCollection<Dish> _dishesCollection;
         private readonly IHubContext<NotificationHub> _hubContext;
+        private readonly IMongoClient _mongoClient;
+        private readonly IOptions<MongoDbSettings> _mongoDbSettings;
         
-         public NotificationService(
+        public NotificationService(
             IOptions<MongoDbSettings> mongoDbSettings,
             IHubContext<NotificationHub> hubContext)
         {
-            var mongoClient = new MongoClient(mongoDbSettings.Value.ConnectionString);
-            var database = mongoClient.GetDatabase(mongoDbSettings.Value.DatabaseName);
+            _mongoDbSettings = mongoDbSettings;
+            _mongoClient = new MongoClient(mongoDbSettings.Value.ConnectionString);
+            var database = _mongoClient.GetDatabase(mongoDbSettings.Value.DatabaseName);
             
             _notificationsCollection = database.GetCollection<Notification>("Notification");
             _ordersCollection = database.GetCollection<Order>("Order");
@@ -29,7 +32,6 @@ namespace ChefBox.Services
             _dishesCollection = database.GetCollection<Dish>("Dish");
             _hubContext = hubContext;
         }
-        
        
         // Notify chef about new order - Chef notification
         private async Task NotifyChefAboutNewOrder(Order order)
@@ -132,7 +134,7 @@ namespace ChefBox.Services
         //  Start monitoring order changes to notify (Change Stream)
         public async Task StartOrderChangeMonitoring(CancellationToken cancellationToken)
         {
-            var database = _client.GetDatabase(_mongoDbSettings.Value.DatabaseName);
+            var database = _mongoClient.GetDatabase(_mongoDbSettings.Value.DatabaseName);
             var collectionExists = await CollectionExistsAsync(database, "Order");
 
             if (!collectionExists)
