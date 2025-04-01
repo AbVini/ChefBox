@@ -10,4 +10,4 @@ parameters:
   publisherName:
     value: "ChefBox Team"
   jwtSecretKey:
-    value: "JwTSecretKey!@#Localhost"
+    value: "ChefBox!SecretKey$%#Production@2025"

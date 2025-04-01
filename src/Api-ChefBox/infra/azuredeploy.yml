@@ -175,6 +175,20 @@ resources:
               keys: ["_id"]
           - key:
               keys: ["userId"]
+              
+  - type: "Microsoft.DocumentDB/databaseAccounts/mongodbDatabases/collections"
+    apiVersion: "2022-05-15"
+    name: "[concat(parameters('cosmosDbAccountName'), '/', parameters('cosmosDbDatabaseName'), '/Versao')]"
+    dependsOn:
+      - "[resourceId('Microsoft.DocumentDB/databaseAccounts/mongodbDatabases', parameters('cosmosDbAccountName'), parameters('cosmosDbDatabaseName'))]"
+    properties:
+      resource:
+        id: "Versao"
+        shardKey:
+          _id: "Hash"
+        indexes:
+          - key:
+              keys: ["_id"]
 
   - type: "Microsoft.Storage/storageAccounts"
     apiVersion: "2022-05-01"
@@ -196,7 +210,7 @@ resources:
     properties: {}
 
   - type: "Microsoft.Web/sites"
-    apiVersion: "2022-03-01"
+    apiVersion: "2022-09-01"
     name: "[parameters('apiAppName')]"
     location: "[parameters('location')]"
     dependsOn:
@@ -204,8 +218,10 @@ resources:
       - "[resourceId('Microsoft.DocumentDB/databaseAccounts', parameters('cosmosDbAccountName'))]"
     properties:
       serverFarmId: "[resourceId('Microsoft.Web/serverfarms', parameters('appServicePlanName'))]"
+      httpsOnly: true
       siteConfig:
-        netFrameworkVersion: "v9.0"
+        minTlsVersion: "1.2"
+        http20Enabled: true
         appSettings:
           - name: "CosmosDb:ConnectionString"
             value: "[listConnectionStrings(resourceId('Microsoft.DocumentDB/databaseAccounts', parameters('cosmosDbAccountName')), '2022-05-15').connectionStrings[0].connectionString]"
@@ -223,18 +239,28 @@ resources:
             value: "Production"
           - name: "WEBSITE_RUN_FROM_PACKAGE"
             value: "1"
+          - name: "WEBSITE_DOTNET_FRAMEWORK_VERSION"
+            value: "v9.0"
+          - name: "WEBSITE_USE_DOTNET_CORE30_RUNTIMESTACK"
+            value: "true"
+          - name: "SignalR__Enabled"
+            value: "true"
     resources:
       - type: "config"
-        apiVersion: "2022-03-01"
+        apiVersion: "2022-09-01"
         name: "web"
         dependsOn:
           - "[resourceId('Microsoft.Web/sites', parameters('apiAppName'))]"
         properties:
           alwaysOn: true
+          netFrameworkVersion: "v9.0"
           cors:
             allowedOrigins:
               - "[concat('https://', parameters('webAppName'), '.azurewebsites.net')]"
               - "[concat('https://', parameters('apiManagementName'), '.azure-api.net')]"
+              - "https://*.azurewebsites.net"
+              - "http://localhost:3000"
+              - "http://localhost:5173"
             supportCredentials: true
 
   - type: "Microsoft.Web/sites"
@@ -255,7 +281,7 @@ resources:
             value: "1"
 
   - type: "Microsoft.ApiManagement/service"
-    apiVersion: "2022-08-01"
+    apiVersion: "2023-05-01-preview"
     name: "[parameters('apiManagementName')]"
     location: "[parameters('location')]"
     sku:
@@ -264,9 +290,10 @@ resources:
     properties:
       publisherEmail: "[parameters('publisherEmail')]"
       publisherName: "[parameters('publisherName')]"
+      notificationSenderEmail: "noreply@chefbox.com"
 
   - type: "Microsoft.ApiManagement/service/apis"
-    apiVersion: "2022-08-01"
+    apiVersion: "2023-05-01-preview"
     name: "[concat(parameters('apiManagementName'), '/chefbox-api')]"
     dependsOn:
       - "[resourceId('Microsoft.ApiManagement/service', parameters('apiManagementName'))]"
@@ -282,7 +309,7 @@ resources:
         - "https"
 
   - type: "Microsoft.ApiManagement/service/apis/policies"
-    apiVersion: "2022-08-01"
+    apiVersion: "2023-05-01-preview"
     name: "[concat(parameters('apiManagementName'), '/chefbox-api/policy')]"
     dependsOn:
       - "[resourceId('Microsoft.ApiManagement/service/apis', parameters('apiManagementName'), 'chefbox-api')]"
@@ -478,6 +505,77 @@ resources:
       method: "POST"
       urlTemplate: "/api/seeder/all"
       description: "Popular o banco de dados com todos os dados de teste"
+      
+  - type: "Microsoft.ApiManagement/service/apis/operations"
+    apiVersion: "2022-08-01"
+    name: "[concat(parameters('apiManagementName'), '/chefbox-api/get-special-offer')]"
+    dependsOn:
+      - "[resourceId('Microsoft.ApiManagement/service/apis', parameters('apiManagementName'), 'chefbox-api')]"
+    properties:
+      displayName: "Get Special Offer"
+      method: "GET"
+      urlTemplate: "/api/specialoffer/{specialOfferId}"
+      description: "Obter uma promoção específica pelo ID"
+      templateParameters:
+        - name: "specialOfferId"
+          required: true
+          type: "string"
+          
+  - type: "Microsoft.ApiManagement/service/apis/operations"
+    apiVersion: "2022-08-01"
+    name: "[concat(parameters('apiManagementName'), '/chefbox-api/create-special-offer')]"
+    dependsOn:
+      - "[resourceId('Microsoft.ApiManagement/service/apis', parameters('apiManagementName'), 'chefbox-api')]"
+    properties:
+      displayName: "Create Special Offer"
+      method: "POST"
+      urlTemplate: "/api/specialoffer/{dishId}/create"
+      description: "Criar uma nova promoção para um prato"
+      templateParameters:
+        - name: "dishId"
+          required: true
+          type: "string"
+          
+  - type: "Microsoft.ApiManagement/service/apis/operations"
+    apiVersion: "2022-08-01"
+    name: "[concat(parameters('apiManagementName'), '/chefbox-api/update-special-offer')]"
+    dependsOn:
+      - "[resourceId('Microsoft.ApiManagement/service/apis', parameters('apiManagementName'), 'chefbox-api')]"
+    properties:
+      displayName: "Update Special Offer"
+      method: "PUT"
+      urlTemplate: "/api/specialoffer/{specialOfferId}/update"
+      description: "Atualizar uma promoção existente"
+      templateParameters:
+        - name: "specialOfferId"
+          required: true
+          type: "string"
+          
+  - type: "Microsoft.ApiManagement/service/apis/operations"
+    apiVersion: "2022-08-01"
+    name: "[concat(parameters('apiManagementName'), '/chefbox-api/delete-special-offer')]"
+    dependsOn:
+      - "[resourceId('Microsoft.ApiManagement/service/apis', parameters('apiManagementName'), 'chefbox-api')]"
+    properties:
+      displayName: "Delete Special Offer"
+      method: "DELETE"
+      urlTemplate: "/api/specialoffer/{specialOfferId}/delete"
+      description: "Excluir uma promoção existente"
+      templateParameters:
+        - name: "specialOfferId"
+          required: true
+          type: "string"
+          
+  - type: "Microsoft.ApiManagement/service/apis/operations"
+    apiVersion: "2022-08-01"
+    name: "[concat(parameters('apiManagementName'), '/chefbox-api/search')]"
+    dependsOn:
+      - "[resourceId('Microsoft.ApiManagement/service/apis', parameters('apiManagementName'), 'chefbox-api')]"
+    properties:
+      displayName: "Search"
+      method: "GET"
+      urlTemplate: "/api/search"
+      description: "Pesquisar pratos ou chefs"
 
 outputs:
   cosmosDbConnectionString:
