@@ -63,8 +63,8 @@ jobs:
         with:
           subscriptionId: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
           resourceGroupName: ${{ secrets.AZURE_RESOURCE_GROUP }}
-          template: src/Api-ChefBox/infra/azuredeploy.yml
-          parameters: src/Api-ChefBox/infra/azuredeploy.parameters.yml
+          template: src/Api-ChefBox/infra/azuredeploy.json
+          parameters: src/Api-ChefBox/infra/azuredeploy.parameters.json
 
       - name: Deploy Application to App Service
         uses: azure/webapps-deploy@v3
