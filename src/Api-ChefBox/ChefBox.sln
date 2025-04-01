@@ -5,6 +5,8 @@ VisualStudioVersion = 17.0.31903.59
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ChefBox", "ChefBox\ChefBox.csproj", "{AD01EDB8-C378-43D6-9311-561AABC2A3D7}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TestProject", "TestProject\TestProject.csproj", "{278E5D83-8610-47A2-A3F7-6377EDC4C616}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -27,6 +29,18 @@ Global
 		{AD01EDB8-C378-43D6-9311-561AABC2A3D7}.Release|x64.Build.0 = Release|Any CPU
 		{AD01EDB8-C378-43D6-9311-561AABC2A3D7}.Release|x86.ActiveCfg = Release|Any CPU
 		{AD01EDB8-C378-43D6-9311-561AABC2A3D7}.Release|x86.Build.0 = Release|Any CPU
+		{278E5D83-8610-47A2-A3F7-6377EDC4C616}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{278E5D83-8610-47A2-A3F7-6377EDC4C616}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{278E5D83-8610-47A2-A3F7-6377EDC4C616}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{278E5D83-8610-47A2-A3F7-6377EDC4C616}.Debug|x64.Build.0 = Debug|Any CPU
+		{278E5D83-8610-47A2-A3F7-6377EDC4C616}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{278E5D83-8610-47A2-A3F7-6377EDC4C616}.Debug|x86.Build.0 = Debug|Any CPU
+		{278E5D83-8610-47A2-A3F7-6377EDC4C616}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{278E5D83-8610-47A2-A3F7-6377EDC4C616}.Release|Any CPU.Build.0 = Release|Any CPU
+		{278E5D83-8610-47A2-A3F7-6377EDC4C616}.Release|x64.ActiveCfg = Release|Any CPU
+		{278E5D83-8610-47A2-A3F7-6377EDC4C616}.Release|x64.Build.0 = Release|Any CPU
+		{278E5D83-8610-47A2-A3F7-6377EDC4C616}.Release|x86.ActiveCfg = Release|Any CPU
+		{278E5D83-8610-47A2-A3F7-6377EDC4C616}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
