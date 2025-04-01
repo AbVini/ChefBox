@@ -132,6 +132,15 @@ namespace ChefBox.Services
         //  Start monitoring order changes to notify (Change Stream)
         public async Task StartOrderChangeMonitoring(CancellationToken cancellationToken)
         {
+            var database = _client.GetDatabase(_mongoDbSettings.Value.DatabaseName);
+            var collectionExists = await CollectionExistsAsync(database, "Order");
+
+            if (!collectionExists)
+            {
+                await database.CreateCollectionAsync("Order");
+                Console.WriteLine("Coleção 'Order' foi criada pelo NotificationService.");
+            }
+
             var pipeline = new EmptyPipelineDefinition<ChangeStreamDocument<Order>>()
                 .Match(change => change.OperationType == ChangeStreamOperationType.Update || 
                                 change.OperationType == ChangeStreamOperationType.Insert);
@@ -158,6 +167,21 @@ namespace ChefBox.Services
                     await HandleOrderStatusChange(order);
                 }
             }, cancellationToken);
+        }
+
+        private async Task<bool> CollectionExistsAsync(IMongoDatabase database, string collectionName)
+        {
+            using (var cursor = await database.ListCollectionNamesAsync())
+            {
+                while (await cursor.MoveNextAsync())
+                {
+                    if (cursor.Current.Contains(collectionName))
+                    {
+                        return true;
+                    }
+                }
+            }
+            return false;
         }
     }
 }
