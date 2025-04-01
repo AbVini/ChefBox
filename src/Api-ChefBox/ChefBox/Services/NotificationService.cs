@@ -134,41 +134,76 @@ namespace ChefBox.Services
         //  Start monitoring order changes to notify (Change Stream)
         public async Task StartOrderChangeMonitoring(CancellationToken cancellationToken)
         {
-            var database = _mongoClient.GetDatabase(_mongoDbSettings.Value.DatabaseName);
-            var collectionExists = await CollectionExistsAsync(database, "Order");
-
-            if (!collectionExists)
+            try
             {
-                await database.CreateCollectionAsync("Order");
-                Console.WriteLine("Coleção 'Order' foi criada pelo NotificationService.");
-            }
+                var database = _mongoClient.GetDatabase(_mongoDbSettings.Value.DatabaseName);
+                var collectionExists = await CollectionExistsAsync(database, "Order");
 
-            var pipeline = new EmptyPipelineDefinition<ChangeStreamDocument<Order>>()
-                .Match(change => change.OperationType == ChangeStreamOperationType.Update || 
-                                change.OperationType == ChangeStreamOperationType.Insert);
-
-            var options = new ChangeStreamOptions
-            {
-                FullDocument = ChangeStreamFullDocumentOption.UpdateLookup
-            };
-
-            using var cursor = await _ordersCollection.WatchAsync(pipeline, options, cancellationToken);
-            
-            await cursor.ForEachAsync(async change =>
-            {
-                var order = change.FullDocument;
+                if (!collectionExists)
+                {
+                    await database.CreateCollectionAsync("Order");
+                    Console.WriteLine("Coleção 'Order' foi criada pelo NotificationService.");
+                    return;
+                }
                 
-                if (change.OperationType == ChangeStreamOperationType.Insert)
+                var pipeline = new[]
                 {
-                    //If the operationType is insert, then notify the chef about the new dish order
-                    await NotifyChefAboutNewOrder(order);
-                }
-                else if (change.OperationType == ChangeStreamOperationType.Update)
+                    new BsonDocument("$changeStream", new BsonDocument
+                    {
+                        { "fullDocument", "updateLookup" }
+                    }),
+                    new BsonDocument("$match", new BsonDocument
+                    {
+                        { "operationType", new BsonDocument
+                            {
+                                { "$in", new BsonArray { "insert", "update" } }
+                            }
+                        }
+                    }),
+                    new BsonDocument("$project", new BsonDocument
+                    {
+                        { "_id", 1 },
+                        { "fullDocument", 1 },
+                        { "ns", 1 },
+                        { "documentKey", 1 },
+                        { "operationType", 1 }
+                    })
+                };
+
+                using var cursor = await _ordersCollection.AggregateAsync<ChangeStreamDocument<Order>>(
+                    pipeline, 
+                    new AggregateOptions { AllowDiskUse = true },
+                    cancellationToken);
+
+                while (await cursor.MoveNextAsync(cancellationToken) && !cancellationToken.IsCancellationRequested)
                 {
-                    // if it is an update operation then handle the order status change
-                    await HandleOrderStatusChange(order);
+                    var batch = cursor.Current;
+                    foreach (var change in batch)
+                    {
+                        var order = change.FullDocument;
+                        if (order == null) continue;
+
+                        if (change.OperationType == ChangeStreamOperationType.Insert)
+                        {
+                            await NotifyChefAboutNewOrder(order);
+                        }
+                        else if (change.OperationType == ChangeStreamOperationType.Update)
+                        {
+                            await HandleOrderStatusChange(order);
+                        }
+                    }
                 }
-            }, cancellationToken);
+            }
+            catch (Exception ex) when (!(ex is TaskCanceledException || ex is OperationCanceledException))
+            {
+                Console.WriteLine($"Erro ao monitorar pedidos: {ex.Message}");
+                
+                if (!cancellationToken.IsCancellationRequested)
+                {
+                    await Task.Delay(TimeSpan.FromSeconds(10), cancellationToken);
+                    await StartOrderChangeMonitoring(cancellationToken);
+                }
+            }
         }
 
         private async Task<bool> CollectionExistsAsync(IMongoDatabase database, string collectionName)
