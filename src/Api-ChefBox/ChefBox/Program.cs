@@ -34,6 +34,13 @@ builder.Services.AddHostedService<NotificationBackgroundService>();
 builder.Services.AddHostedService<ExpiredOfferCleanupService>();
 builder.Services.AddSignalR();
 
+builder.Services.AddSingleton<DatabaseInitializer>();
+
+builder.Services.Configure<HostOptions>(options =>
+{
+    options.BackgroundServiceExceptionBehavior = BackgroundServiceExceptionBehavior.Ignore;
+});
+
 builder.Services.AddControllers();
 builder.Services.AddControllers()
     .AddJsonOptions(options =>
@@ -51,6 +58,12 @@ if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
     app.UseSwaggerUI(c => c.SwaggerEndpoint("/swagger/v1/swagger.json", "ChefBox API v1"));
+}
+
+using (var scope = app.Services.CreateScope())
+{
+    var dbInitializer = scope.ServiceProvider.GetRequiredService<DatabaseInitializer>();
+    await dbInitializer.InitializeAsync();
 }
 
 app.UseCors(customCors);
