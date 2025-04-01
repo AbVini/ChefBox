@@ -58,6 +58,40 @@ jobs:
         with:
           creds: ${{ secrets.AZURE_CREDENTIALS }}
 
+      - name: Register required resource providers
+        run: |
+          echo "Registrando provedores de recursos..."
+          az provider register --namespace Microsoft.DocumentDB
+          az provider register --namespace Microsoft.Storage
+          az provider register --namespace Microsoft.ApiManagement
+          az provider register --namespace Microsoft.Web
+
+          # Esperar um pouco para o início do registro
+          sleep 60
+
+          # Verificar o status atual (mas não vamos aguardar a conclusão completa)
+          echo "Status atual dos provedores de recursos:"
+
+          for provider in "Microsoft.DocumentDB" "Microsoft.Storage" "Microsoft.ApiManagement" "Microsoft.Web"; do
+            status=$(az provider show --namespace $provider --query "registrationState" -o tsv)
+            echo "$provider está $status"
+          done
+
+          echo "O registro completo pode levar algum tempo para finalizar..."
+          echo "Prosseguindo com a implantação (pode ser necessário executar novamente se o registro não estiver concluído)"
+
+      - name: Ensure Resource Group exists
+        run: |
+          # Verificar se o grupo de recursos existe
+          rg_exists=$(az group exists --name ${{ secrets.AZURE_RESOURCE_GROUP }})
+
+          if [ "$rg_exists" = "false" ]; then
+            echo "Criando grupo de recursos ${{ secrets.AZURE_RESOURCE_GROUP }}..."
+            az group create --name ${{ secrets.AZURE_RESOURCE_GROUP }} --location "brazilsouth"
+          else
+            echo "Grupo de recursos ${{ secrets.AZURE_RESOURCE_GROUP }} já existe."
+          fi
+
       - name: Deploy Azure Resources
         uses: azure/arm-deploy@v2
         with:
@@ -65,6 +99,9 @@ jobs:
           resourceGroupName: ${{ secrets.AZURE_RESOURCE_GROUP }}
           template: src/Api-ChefBox/infra/azuredeploy.json
           parameters: src/Api-ChefBox/infra/azuredeploy.parameters.json
+          deploymentMode: "Incremental"
+          deploymentName: "chefbox-deployment-${{ github.run_id }}"
+          additionalArguments: "--debug"
 
       - name: Deploy Application to App Service
         uses: azure/webapps-deploy@v3

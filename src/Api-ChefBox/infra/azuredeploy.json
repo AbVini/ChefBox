@@ -92,7 +92,7 @@
   "resources": [
     {
       "type": "Microsoft.DocumentDB/databaseAccounts",
-      "apiVersion": "2022-05-15",
+      "apiVersion": "2021-03-15",
       "name": "[parameters('cosmosDbAccountName')]",
       "location": "[parameters('location')]",
       "kind": "MongoDB",
@@ -117,7 +117,7 @@
     },
     {
       "type": "Microsoft.DocumentDB/databaseAccounts/mongodbDatabases",
-      "apiVersion": "2022-05-15",
+      "apiVersion": "2021-03-15",
       "name": "[concat(parameters('cosmosDbAccountName'), '/', parameters('cosmosDbDatabaseName'))]",
       "dependsOn": [
         "[resourceId('Microsoft.DocumentDB/databaseAccounts', parameters('cosmosDbAccountName'))]"
@@ -130,7 +130,7 @@
     },
     {
       "type": "Microsoft.DocumentDB/databaseAccounts/mongodbDatabases/collections",
-      "apiVersion": "2022-05-15",
+      "apiVersion": "2021-03-15",
       "name": "[concat(parameters('cosmosDbAccountName'), '/', parameters('cosmosDbDatabaseName'), '/User')]",
       "dependsOn": [
         "[resourceId('Microsoft.DocumentDB/databaseAccounts/mongodbDatabases', parameters('cosmosDbAccountName'), parameters('cosmosDbDatabaseName'))]"
@@ -161,7 +161,7 @@
     },
     {
       "type": "Microsoft.DocumentDB/databaseAccounts/mongodbDatabases/collections",
-      "apiVersion": "2022-05-15",
+      "apiVersion": "2021-03-15",
       "name": "[concat(parameters('cosmosDbAccountName'), '/', parameters('cosmosDbDatabaseName'), '/Dish')]",
       "dependsOn": [
         "[resourceId('Microsoft.DocumentDB/databaseAccounts/mongodbDatabases', parameters('cosmosDbAccountName'), parameters('cosmosDbDatabaseName'))]"
@@ -189,7 +189,7 @@
     },
     {
       "type": "Microsoft.DocumentDB/databaseAccounts/mongodbDatabases/collections",
-      "apiVersion": "2022-05-15",
+      "apiVersion": "2021-03-15",
       "name": "[concat(parameters('cosmosDbAccountName'), '/', parameters('cosmosDbDatabaseName'), '/Order')]",
       "dependsOn": [
         "[resourceId('Microsoft.DocumentDB/databaseAccounts/mongodbDatabases', parameters('cosmosDbAccountName'), parameters('cosmosDbDatabaseName'))]"
@@ -222,7 +222,7 @@
     },
     {
       "type": "Microsoft.DocumentDB/databaseAccounts/mongodbDatabases/collections",
-      "apiVersion": "2022-05-15",
+      "apiVersion": "2021-03-15",
       "name": "[concat(parameters('cosmosDbAccountName'), '/', parameters('cosmosDbDatabaseName'), '/SpecialOffer')]",
       "dependsOn": [
         "[resourceId('Microsoft.DocumentDB/databaseAccounts/mongodbDatabases', parameters('cosmosDbAccountName'), parameters('cosmosDbDatabaseName'))]"
@@ -255,7 +255,7 @@
     },
     {
       "type": "Microsoft.DocumentDB/databaseAccounts/mongodbDatabases/collections",
-      "apiVersion": "2022-05-15",
+      "apiVersion": "2021-03-15",
       "name": "[concat(parameters('cosmosDbAccountName'), '/', parameters('cosmosDbDatabaseName'), '/Notification')]",
       "dependsOn": [
         "[resourceId('Microsoft.DocumentDB/databaseAccounts/mongodbDatabases', parameters('cosmosDbAccountName'), parameters('cosmosDbDatabaseName'))]"
@@ -283,7 +283,7 @@
     },
     {
       "type": "Microsoft.DocumentDB/databaseAccounts/mongodbDatabases/collections",
-      "apiVersion": "2022-05-15",
+      "apiVersion": "2021-03-15",
       "name": "[concat(parameters('cosmosDbAccountName'), '/', parameters('cosmosDbDatabaseName'), '/Versao')]",
       "dependsOn": [
         "[resourceId('Microsoft.DocumentDB/databaseAccounts/mongodbDatabases', parameters('cosmosDbAccountName'), parameters('cosmosDbDatabaseName'))]"
@@ -323,8 +323,8 @@
       "name": "[parameters('appServicePlanName')]",
       "location": "[parameters('location')]",
       "sku": {
-        "name": "B1",
-        "tier": "Basic"
+        "name": "F1",
+        "tier": "Free"
       },
       "properties": {}
     },
@@ -346,7 +346,7 @@
           "appSettings": [
             {
               "name": "CosmosDb:ConnectionString",
-              "value": "[listConnectionStrings(resourceId('Microsoft.DocumentDB/databaseAccounts', parameters('cosmosDbAccountName')), '2022-05-15').connectionStrings[0].connectionString]"
+              "value": "[listConnectionStrings(resourceId('Microsoft.DocumentDB/databaseAccounts', parameters('cosmosDbAccountName')), '2021-03-15').connectionStrings[0].connectionString]"
             },
             {
               "name": "CosmosDb:DatabaseName",
@@ -446,7 +446,7 @@
     },
     {
       "type": "Microsoft.ApiManagement/service",
-      "apiVersion": "2023-05-01-preview",
+      "apiVersion": "2022-08-01",
       "name": "[parameters('apiManagementName')]",
       "location": "[parameters('location')]",
       "sku": {
@@ -461,7 +461,7 @@
     },
     {
       "type": "Microsoft.ApiManagement/service/apis",
-      "apiVersion": "2023-05-01-preview",
+      "apiVersion": "2022-08-01",
       "name": "[concat(parameters('apiManagementName'), '/chefbox-api')]",
       "dependsOn": [
         "[resourceId('Microsoft.ApiManagement/service', parameters('apiManagementName'))]",
@@ -479,7 +479,7 @@
     },
     {
       "type": "Microsoft.ApiManagement/service/apis/policies",
-      "apiVersion": "2023-05-01-preview",
+      "apiVersion": "2022-08-01",
       "name": "[concat(parameters('apiManagementName'), '/chefbox-api/policy')]",
       "dependsOn": [
         "[resourceId('Microsoft.ApiManagement/service/apis', parameters('apiManagementName'), 'chefbox-api')]"
@@ -843,7 +843,7 @@
   "outputs": {
     "cosmosDbConnectionString": {
       "type": "string",
-      "value": "[listConnectionStrings(resourceId('Microsoft.DocumentDB/databaseAccounts', parameters('cosmosDbAccountName')), '2022-05-15').connectionStrings[0].connectionString]"
+      "value": "[listConnectionStrings(resourceId('Microsoft.DocumentDB/databaseAccounts', parameters('cosmosDbAccountName')), '2021-03-15').connectionStrings[0].connectionString]"
     },
     "apiUrl": {
       "type": "string",
