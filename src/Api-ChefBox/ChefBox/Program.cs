@@ -27,8 +27,11 @@ builder.Services.AddSingleton<DishService>();
 builder.Services.AddSingleton<DataSeeder>();
 builder.Services.AddSingleton<SearchService>();
 
+builder.Services.AddScoped<SpecialOfferService>();
+
 builder.Services.AddSingleton<NotificationService>();
 builder.Services.AddHostedService<NotificationBackgroundService>();
+builder.Services.AddHostedService<ExpiredOfferCleanupService>();
 builder.Services.AddSignalR();
 
 builder.Services.AddControllers();
