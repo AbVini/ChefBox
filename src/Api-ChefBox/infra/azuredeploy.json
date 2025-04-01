@@ -29,27 +29,6 @@
       "metadata": {
         "description": "Nome do App Service para a API (já existente)"
       }
-    },
-    "webAppName": {
-      "type": "string",
-      "defaultValue": "[concat(parameters('projectName'), '-web')]",
-      "metadata": {
-        "description": "Nome do App Service para o site (já existente)"
-      }
-    },
-    "publisherEmail": {
-      "type": "string",
-      "defaultValue": "thiago.castro@sga.pucminas.br",
-      "metadata": {
-        "description": "Email do publicador da API"
-      }
-    },
-    "publisherName": {
-      "type": "string",
-      "defaultValue": "ChefBox Team",
-      "metadata": {
-        "description": "Nome do publicador da API"
-      }
     }
   },
   "variables": {
@@ -57,27 +36,9 @@
   },
   "resources": [
     {
-      "type": "Microsoft.ApiManagement/service",
-      "apiVersion": "2022-08-01",
-      "name": "[parameters('apiManagementName')]",
-      "location": "[parameters('location')]",
-      "sku": {
-        "name": "Consumption",
-        "capacity": 0
-      },
-      "properties": {
-        "publisherEmail": "[parameters('publisherEmail')]",
-        "publisherName": "[parameters('publisherName')]",
-        "notificationSenderEmail": "noreply@chefbox.com"
-      }
-    },
-    {
       "type": "Microsoft.ApiManagement/service/apis",
       "apiVersion": "2022-08-01",
       "name": "[concat(parameters('apiManagementName'), '/chefbox-api')]",
-      "dependsOn": [
-        "[resourceId('Microsoft.ApiManagement/service', parameters('apiManagementName'))]"
-      ],
       "properties": {
         "displayName": "ChefBox API",
         "apiRevision": "1",

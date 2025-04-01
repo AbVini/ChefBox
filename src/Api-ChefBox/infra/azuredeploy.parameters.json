@@ -8,11 +8,11 @@
     "location": {
       "value": "brazilsouth"
     },
-    "publisherEmail": {
-      "value": "thiago.castro@sga.pucminas.br"
+    "apiManagementName": {
+      "value": "chefbox-apim"
     },
-    "publisherName": {
-      "value": "ChefBox Team"
+    "apiAppName": {
+      "value": "chefbox-api"
     }
   }
 }
