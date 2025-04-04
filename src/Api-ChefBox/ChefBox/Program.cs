@@ -7,6 +7,7 @@ using ChefBox.Services.Seeders;
 using Microsoft.Extensions.Options;
 using Microsoft.OpenApi.Models;
 
+
 var builder = WebApplication.CreateBuilder(args);
 
 const string customCors = "_customCors";
@@ -24,13 +25,32 @@ builder.Services.AddSingleton<AuthService>();
 builder.Services.AddSingleton<JwtService>();
 builder.Services.AddSingleton<DishService>();
 builder.Services.AddSingleton<DataSeeder>();
+<<<<<<< HEAD
 builder.Services.AddSingleton<OrderService>();
+=======
+builder.Services.AddSingleton<SearchService>();
+
+builder.Services.AddScoped<SpecialOfferService>();
+>>>>>>> ca0f3ae61940af1ebec80d801dfc5c81be30be02
 
 builder.Services.AddSingleton<NotificationService>();
 builder.Services.AddHostedService<NotificationBackgroundService>();
+builder.Services.AddHostedService<ExpiredOfferCleanupService>();
 builder.Services.AddSignalR();
 
+builder.Services.AddSingleton<DatabaseInitializer>();
+
+builder.Services.Configure<HostOptions>(options =>
+{
+    options.BackgroundServiceExceptionBehavior = BackgroundServiceExceptionBehavior.Ignore;
+});
+
 builder.Services.AddControllers();
+builder.Services.AddControllers()
+    .AddJsonOptions(options =>
+    {
+        options.JsonSerializerOptions.Converters.Add(new System.Text.Json.Serialization.JsonStringEnumConverter());
+    });
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen(c => { c.SwaggerDoc("v1", new OpenApiInfo { Title = "ChefBox API", Version = "v1" }); });
 
@@ -42,6 +62,12 @@ if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
     app.UseSwaggerUI(c => c.SwaggerEndpoint("/swagger/v1/swagger.json", "ChefBox API v1"));
+}
+
+using (var scope = app.Services.CreateScope())
+{
+    var dbInitializer = scope.ServiceProvider.GetRequiredService<DatabaseInitializer>();
+    await dbInitializer.InitializeAsync();
 }
 
 app.UseCors(customCors);

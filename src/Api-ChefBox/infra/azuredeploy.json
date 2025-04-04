@@ -1,0 +1,421 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "projectName": {
+      "type": "string",
+      "defaultValue": "chefbox",
+      "metadata": {
+        "description": "Nome base para os recursos"
+      }
+    },
+    "location": {
+      "type": "string",
+      "defaultValue": "brazilsouth",
+      "metadata": {
+        "description": "Localização dos recursos"
+      }
+    },
+    "apiManagementName": {
+      "type": "string",
+      "defaultValue": "[concat(parameters('projectName'), '-apim')]",
+      "metadata": {
+        "description": "Nome do API Management"
+      }
+    },
+    "apiAppName": {
+      "type": "string",
+      "defaultValue": "[concat(parameters('projectName'), '-api')]",
+      "metadata": {
+        "description": "Nome do App Service para a API (já existente)"
+      }
+    }
+  },
+  "variables": {
+    "apiServiceUrl": "[concat('https://', parameters('apiAppName'), '.azurewebsites.net')]"
+  },
+  "resources": [
+    {
+      "type": "Microsoft.ApiManagement/service/apis",
+      "apiVersion": "2022-08-01",
+      "name": "[concat(parameters('apiManagementName'), '/chefbox-api')]",
+      "properties": {
+        "displayName": "ChefBox API",
+        "apiRevision": "1",
+        "description": "API para o sistema ChefBox",
+        "subscriptionRequired": false,
+        "serviceUrl": "[variables('apiServiceUrl')]",
+        "path": "",
+        "protocols": ["https"]
+      }
+    },
+    {
+      "type": "Microsoft.ApiManagement/service/apis/policies",
+      "apiVersion": "2022-08-01",
+      "name": "[concat(parameters('apiManagementName'), '/chefbox-api/policy')]",
+      "dependsOn": [
+        "[resourceId('Microsoft.ApiManagement/service/apis', parameters('apiManagementName'), 'chefbox-api')]"
+      ],
+      "properties": {
+        "value": "<policies>\r\n  <inbound>\r\n    <cors>\r\n      <allowed-origins>\r\n        <origin>*</origin>\r\n      </allowed-origins>\r\n      <allowed-methods>\r\n        <method>GET</method>\r\n        <method>POST</method>\r\n        <method>PUT</method>\r\n        <method>DELETE</method>\r\n        <method>OPTIONS</method>\r\n      </allowed-methods>\r\n      <allowed-headers>\r\n        <header>Content-Type</header>\r\n        <header>Authorization</header>\r\n      </allowed-headers>\r\n    </cors>\r\n    <base />\r\n  </inbound>\r\n  <backend>\r\n    <base />\r\n  </backend>\r\n  <outbound>\r\n    <base />\r\n  </outbound>\r\n  <on-error>\r\n    <base />\r\n  </on-error>\r\n</policies>",
+        "format": "xml"
+      }
+    },
+    {
+      "type": "Microsoft.ApiManagement/service/apis/operations",
+      "apiVersion": "2022-08-01",
+      "name": "[concat(parameters('apiManagementName'), '/chefbox-api/auth-login')]",
+      "dependsOn": [
+        "[resourceId('Microsoft.ApiManagement/service/apis', parameters('apiManagementName'), 'chefbox-api')]"
+      ],
+      "properties": {
+        "displayName": "Login",
+        "method": "POST",
+        "urlTemplate": "/api/auth/login",
+        "description": "Autenticação de usuários"
+      }
+    },
+    {
+      "type": "Microsoft.ApiManagement/service/apis/operations",
+      "apiVersion": "2022-08-01",
+      "name": "[concat(parameters('apiManagementName'), '/chefbox-api/get-users')]",
+      "dependsOn": [
+        "[resourceId('Microsoft.ApiManagement/service/apis', parameters('apiManagementName'), 'chefbox-api')]"
+      ],
+      "properties": {
+        "displayName": "Get Users",
+        "method": "GET",
+        "urlTemplate": "/api/user",
+        "description": "Listar todos os usuários"
+      }
+    },
+    {
+      "type": "Microsoft.ApiManagement/service/apis/operations",
+      "apiVersion": "2022-08-01",
+      "name": "[concat(parameters('apiManagementName'), '/chefbox-api/create-user')]",
+      "dependsOn": [
+        "[resourceId('Microsoft.ApiManagement/service/apis', parameters('apiManagementName'), 'chefbox-api')]"
+      ],
+      "properties": {
+        "displayName": "Create User",
+        "method": "POST",
+        "urlTemplate": "/api/user",
+        "description": "Criar um novo usuário"
+      }
+    },
+    {
+      "type": "Microsoft.ApiManagement/service/apis/operations",
+      "apiVersion": "2022-08-01",
+      "name": "[concat(parameters('apiManagementName'), '/chefbox-api/get-user')]",
+      "dependsOn": [
+        "[resourceId('Microsoft.ApiManagement/service/apis', parameters('apiManagementName'), 'chefbox-api')]"
+      ],
+      "properties": {
+        "displayName": "Get User",
+        "method": "GET",
+        "urlTemplate": "/api/user/{id}",
+        "description": "Obter um usuário pelo ID",
+        "templateParameters": [
+          {
+            "name": "id",
+            "required": true,
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Microsoft.ApiManagement/service/apis/operations",
+      "apiVersion": "2022-08-01",
+      "name": "[concat(parameters('apiManagementName'), '/chefbox-api/get-dishes')]",
+      "dependsOn": [
+        "[resourceId('Microsoft.ApiManagement/service/apis', parameters('apiManagementName'), 'chefbox-api')]"
+      ],
+      "properties": {
+        "displayName": "Get Dishes",
+        "method": "GET",
+        "urlTemplate": "/api/dish",
+        "description": "Listar todos os pratos"
+      }
+    },
+    {
+      "type": "Microsoft.ApiManagement/service/apis/operations",
+      "apiVersion": "2022-08-01",
+      "name": "[concat(parameters('apiManagementName'), '/chefbox-api/create-dish')]",
+      "dependsOn": [
+        "[resourceId('Microsoft.ApiManagement/service/apis', parameters('apiManagementName'), 'chefbox-api')]"
+      ],
+      "properties": {
+        "displayName": "Create Dish",
+        "method": "POST",
+        "urlTemplate": "/api/dish",
+        "description": "Criar um novo prato"
+      }
+    },
+    {
+      "type": "Microsoft.ApiManagement/service/apis/operations",
+      "apiVersion": "2022-08-01",
+      "name": "[concat(parameters('apiManagementName'), '/chefbox-api/get-chef-dishes')]",
+      "dependsOn": [
+        "[resourceId('Microsoft.ApiManagement/service/apis', parameters('apiManagementName'), 'chefbox-api')]"
+      ],
+      "properties": {
+        "displayName": "Get Chef Dishes",
+        "method": "GET",
+        "urlTemplate": "/api/dish/chef/{chefId}",
+        "description": "Listar pratos de um chef específico",
+        "templateParameters": [
+          {
+            "name": "chefId",
+            "required": true,
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Microsoft.ApiManagement/service/apis/operations",
+      "apiVersion": "2022-08-01",
+      "name": "[concat(parameters('apiManagementName'), '/chefbox-api/get-dish')]",
+      "dependsOn": [
+        "[resourceId('Microsoft.ApiManagement/service/apis', parameters('apiManagementName'), 'chefbox-api')]"
+      ],
+      "properties": {
+        "displayName": "Get Dish",
+        "method": "GET",
+        "urlTemplate": "/api/dish/{id}",
+        "description": "Obter um prato pelo ID",
+        "templateParameters": [
+          {
+            "name": "id",
+            "required": true,
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Microsoft.ApiManagement/service/apis/operations",
+      "apiVersion": "2022-08-01",
+      "name": "[concat(parameters('apiManagementName'), '/chefbox-api/update-dish')]",
+      "dependsOn": [
+        "[resourceId('Microsoft.ApiManagement/service/apis', parameters('apiManagementName'), 'chefbox-api')]"
+      ],
+      "properties": {
+        "displayName": "Update Dish",
+        "method": "PUT",
+        "urlTemplate": "/api/dish/{id}",
+        "description": "Atualizar um prato existente",
+        "templateParameters": [
+          {
+            "name": "id",
+            "required": true,
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Microsoft.ApiManagement/service/apis/operations",
+      "apiVersion": "2022-08-01",
+      "name": "[concat(parameters('apiManagementName'), '/chefbox-api/delete-dish')]",
+      "dependsOn": [
+        "[resourceId('Microsoft.ApiManagement/service/apis', parameters('apiManagementName'), 'chefbox-api')]"
+      ],
+      "properties": {
+        "displayName": "Delete Dish",
+        "method": "DELETE",
+        "urlTemplate": "/api/dish/{id}",
+        "description": "Excluir um prato",
+        "templateParameters": [
+          {
+            "name": "id",
+            "required": true,
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Microsoft.ApiManagement/service/apis/operations",
+      "apiVersion": "2022-08-01",
+      "name": "[concat(parameters('apiManagementName'), '/chefbox-api/notification-get')]",
+      "dependsOn": [
+        "[resourceId('Microsoft.ApiManagement/service/apis', parameters('apiManagementName'), 'chefbox-api')]"
+      ],
+      "properties": {
+        "displayName": "Get Notifications",
+        "method": "GET",
+        "urlTemplate": "/api/notification/{id}",
+        "description": "Obter notificações de um usuário",
+        "templateParameters": [
+          {
+            "name": "id",
+            "required": true,
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Microsoft.ApiManagement/service/apis/operations",
+      "apiVersion": "2022-08-01",
+      "name": "[concat(parameters('apiManagementName'), '/chefbox-api/notification-send')]",
+      "dependsOn": [
+        "[resourceId('Microsoft.ApiManagement/service/apis', parameters('apiManagementName'), 'chefbox-api')]"
+      ],
+      "properties": {
+        "displayName": "Send Notification",
+        "method": "POST",
+        "urlTemplate": "/api/notification/send",
+        "description": "Enviar uma notificação"
+      }
+    },
+    {
+      "type": "Microsoft.ApiManagement/service/apis/operations",
+      "apiVersion": "2022-08-01",
+      "name": "[concat(parameters('apiManagementName'), '/chefbox-api/seed-users')]",
+      "dependsOn": [
+        "[resourceId('Microsoft.ApiManagement/service/apis', parameters('apiManagementName'), 'chefbox-api')]"
+      ],
+      "properties": {
+        "displayName": "Seed Users",
+        "method": "POST",
+        "urlTemplate": "/api/seeder/users",
+        "description": "Popular o banco de dados com usuários de teste"
+      }
+    },
+    {
+      "type": "Microsoft.ApiManagement/service/apis/operations",
+      "apiVersion": "2022-08-01",
+      "name": "[concat(parameters('apiManagementName'), '/chefbox-api/seed-dishes')]",
+      "dependsOn": [
+        "[resourceId('Microsoft.ApiManagement/service/apis', parameters('apiManagementName'), 'chefbox-api')]"
+      ],
+      "properties": {
+        "displayName": "Seed Dishes",
+        "method": "POST",
+        "urlTemplate": "/api/seeder/dishes",
+        "description": "Popular o banco de dados com pratos de teste"
+      }
+    },
+    {
+      "type": "Microsoft.ApiManagement/service/apis/operations",
+      "apiVersion": "2022-08-01",
+      "name": "[concat(parameters('apiManagementName'), '/chefbox-api/seed-all')]",
+      "dependsOn": [
+        "[resourceId('Microsoft.ApiManagement/service/apis', parameters('apiManagementName'), 'chefbox-api')]"
+      ],
+      "properties": {
+        "displayName": "Seed All",
+        "method": "POST",
+        "urlTemplate": "/api/seeder/all",
+        "description": "Popular o banco de dados com todos os dados de teste"
+      }
+    },
+    {
+      "type": "Microsoft.ApiManagement/service/apis/operations",
+      "apiVersion": "2022-08-01",
+      "name": "[concat(parameters('apiManagementName'), '/chefbox-api/get-special-offer')]",
+      "dependsOn": [
+        "[resourceId('Microsoft.ApiManagement/service/apis', parameters('apiManagementName'), 'chefbox-api')]"
+      ],
+      "properties": {
+        "displayName": "Get Special Offer",
+        "method": "GET",
+        "urlTemplate": "/api/specialoffer/{specialOfferId}",
+        "description": "Obter uma promoção específica pelo ID",
+        "templateParameters": [
+          {
+            "name": "specialOfferId",
+            "required": true,
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Microsoft.ApiManagement/service/apis/operations",
+      "apiVersion": "2022-08-01",
+      "name": "[concat(parameters('apiManagementName'), '/chefbox-api/create-special-offer')]",
+      "dependsOn": [
+        "[resourceId('Microsoft.ApiManagement/service/apis', parameters('apiManagementName'), 'chefbox-api')]"
+      ],
+      "properties": {
+        "displayName": "Create Special Offer",
+        "method": "POST",
+        "urlTemplate": "/api/specialoffer/{dishId}/create",
+        "description": "Criar uma nova promoção para um prato",
+        "templateParameters": [
+          {
+            "name": "dishId",
+            "required": true,
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Microsoft.ApiManagement/service/apis/operations",
+      "apiVersion": "2022-08-01",
+      "name": "[concat(parameters('apiManagementName'), '/chefbox-api/update-special-offer')]",
+      "dependsOn": [
+        "[resourceId('Microsoft.ApiManagement/service/apis', parameters('apiManagementName'), 'chefbox-api')]"
+      ],
+      "properties": {
+        "displayName": "Update Special Offer",
+        "method": "PUT",
+        "urlTemplate": "/api/specialoffer/{specialOfferId}/update",
+        "description": "Atualizar uma promoção existente",
+        "templateParameters": [
+          {
+            "name": "specialOfferId",
+            "required": true,
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Microsoft.ApiManagement/service/apis/operations",
+      "apiVersion": "2022-08-01",
+      "name": "[concat(parameters('apiManagementName'), '/chefbox-api/delete-special-offer')]",
+      "dependsOn": [
+        "[resourceId('Microsoft.ApiManagement/service/apis', parameters('apiManagementName'), 'chefbox-api')]"
+      ],
+      "properties": {
+        "displayName": "Delete Special Offer",
+        "method": "DELETE",
+        "urlTemplate": "/api/specialoffer/{specialOfferId}/delete",
+        "description": "Excluir uma promoção existente",
+        "templateParameters": [
+          {
+            "name": "specialOfferId",
+            "required": true,
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Microsoft.ApiManagement/service/apis/operations",
+      "apiVersion": "2022-08-01",
+      "name": "[concat(parameters('apiManagementName'), '/chefbox-api/search')]",
+      "dependsOn": [
+        "[resourceId('Microsoft.ApiManagement/service/apis', parameters('apiManagementName'), 'chefbox-api')]"
+      ],
+      "properties": {
+        "displayName": "Search",
+        "method": "GET",
+        "urlTemplate": "/api/search",
+        "description": "Pesquisar pratos ou chefs"
+      }
+    }
+  ],
+  "outputs": {
+    "apiUrl": {
+      "type": "string",
+      "value": "[concat('https://', parameters('apiManagementName'), '.azure-api.net')]"
+    }
+  }
+}

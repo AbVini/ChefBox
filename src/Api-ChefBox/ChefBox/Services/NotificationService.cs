@@ -15,13 +15,16 @@ namespace ChefBox.Services
         private readonly IMongoCollection<User> _usersCollection;
         private readonly IMongoCollection<Dish> _dishesCollection;
         private readonly IHubContext<NotificationHub> _hubContext;
+        private readonly IMongoClient _mongoClient;
+        private readonly IOptions<MongoDbSettings> _mongoDbSettings;
         
-         public NotificationService(
+        public NotificationService(
             IOptions<MongoDbSettings> mongoDbSettings,
             IHubContext<NotificationHub> hubContext)
         {
-            var mongoClient = new MongoClient(mongoDbSettings.Value.ConnectionString);
-            var database = mongoClient.GetDatabase(mongoDbSettings.Value.DatabaseName);
+            _mongoDbSettings = mongoDbSettings;
+            _mongoClient = new MongoClient(mongoDbSettings.Value.ConnectionString);
+            var database = _mongoClient.GetDatabase(mongoDbSettings.Value.DatabaseName);
             
             _notificationsCollection = database.GetCollection<Notification>("Notification");
             _ordersCollection = database.GetCollection<Order>("Order");
@@ -29,7 +32,6 @@ namespace ChefBox.Services
             _dishesCollection = database.GetCollection<Dish>("Dish");
             _hubContext = hubContext;
         }
-        
        
         // Notify chef about new order - Chef notification
         private async Task NotifyChefAboutNewOrder(Order order)
@@ -132,32 +134,91 @@ namespace ChefBox.Services
         //  Start monitoring order changes to notify (Change Stream)
         public async Task StartOrderChangeMonitoring(CancellationToken cancellationToken)
         {
-            var pipeline = new EmptyPipelineDefinition<ChangeStreamDocument<Order>>()
-                .Match(change => change.OperationType == ChangeStreamOperationType.Update || 
-                                change.OperationType == ChangeStreamOperationType.Insert);
-
-            var options = new ChangeStreamOptions
+            try
             {
-                FullDocument = ChangeStreamFullDocumentOption.UpdateLookup
-            };
+                var database = _mongoClient.GetDatabase(_mongoDbSettings.Value.DatabaseName);
+                var collectionExists = await CollectionExistsAsync(database, "Order");
 
-            using var cursor = await _ordersCollection.WatchAsync(pipeline, options, cancellationToken);
-            
-            await cursor.ForEachAsync(async change =>
-            {
-                var order = change.FullDocument;
+                if (!collectionExists)
+                {
+                    await database.CreateCollectionAsync("Order");
+                    Console.WriteLine("Coleção 'Order' foi criada pelo NotificationService.");
+                    return;
+                }
                 
-                if (change.OperationType == ChangeStreamOperationType.Insert)
+                var pipeline = new[]
                 {
-                    //If the operationType is insert, then notify the chef about the new dish order
-                    await NotifyChefAboutNewOrder(order);
-                }
-                else if (change.OperationType == ChangeStreamOperationType.Update)
+                    new BsonDocument("$changeStream", new BsonDocument
+                    {
+                        { "fullDocument", "updateLookup" }
+                    }),
+                    new BsonDocument("$match", new BsonDocument
+                    {
+                        { "operationType", new BsonDocument
+                            {
+                                { "$in", new BsonArray { "insert", "update" } }
+                            }
+                        }
+                    }),
+                    new BsonDocument("$project", new BsonDocument
+                    {
+                        { "_id", 1 },
+                        { "fullDocument", 1 },
+                        { "ns", 1 },
+                        { "documentKey", 1 },
+                        { "operationType", 1 }
+                    })
+                };
+
+                using var cursor = await _ordersCollection.AggregateAsync<ChangeStreamDocument<Order>>(
+                    pipeline, 
+                    new AggregateOptions { AllowDiskUse = true },
+                    cancellationToken);
+
+                while (await cursor.MoveNextAsync(cancellationToken) && !cancellationToken.IsCancellationRequested)
                 {
-                    // if it is an update operation then handle the order status change
-                    await HandleOrderStatusChange(order);
+                    var batch = cursor.Current;
+                    foreach (var change in batch)
+                    {
+                        var order = change.FullDocument;
+                        if (order == null) continue;
+
+                        if (change.OperationType == ChangeStreamOperationType.Insert)
+                        {
+                            await NotifyChefAboutNewOrder(order);
+                        }
+                        else if (change.OperationType == ChangeStreamOperationType.Update)
+                        {
+                            await HandleOrderStatusChange(order);
+                        }
+                    }
                 }
-            }, cancellationToken);
+            }
+            catch (Exception ex) when (!(ex is TaskCanceledException || ex is OperationCanceledException))
+            {
+                Console.WriteLine($"Erro ao monitorar pedidos: {ex.Message}");
+                
+                if (!cancellationToken.IsCancellationRequested)
+                {
+                    await Task.Delay(TimeSpan.FromSeconds(10), cancellationToken);
+                    await StartOrderChangeMonitoring(cancellationToken);
+                }
+            }
+        }
+
+        private async Task<bool> CollectionExistsAsync(IMongoDatabase database, string collectionName)
+        {
+            using (var cursor = await database.ListCollectionNamesAsync())
+            {
+                while (await cursor.MoveNextAsync())
+                {
+                    if (cursor.Current.Contains(collectionName))
+                    {
+                        return true;
+                    }
+                }
+            }
+            return false;
         }
     }
 }

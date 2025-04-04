@@ -6,35 +6,27 @@ on:
       - api-release
     paths:
       - "src/Api-ChefBox/**"
-      - "infra/**"
       - ".github/workflows/backend-deploy.yml"
 
 jobs:
   build:
     runs-on: ubuntu-latest
-
     steps:
-      - uses: actions/checkout@v3
-
+      - uses: actions/checkout@v4
       - name: Setup .NET
-        uses: actions/setup-dotnet@v3
+        uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: "8.0.x"
-
+          dotnet-version: "9.0.x"
       - name: Restore dependencies
         run: dotnet restore src/Api-ChefBox/ChefBox.sln
-
       - name: Build
         run: dotnet build src/Api-ChefBox/ChefBox.sln --no-restore --configuration Release
-
       - name: Test
         run: dotnet test src/Api-ChefBox/ChefBox.sln --no-build --configuration Release
-
       - name: Publish
         run: dotnet publish src/Api-ChefBox/ChefBox/ChefBox.csproj -c Release -o publish
-
       - name: Upload build artifacts
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@v4
         with:
           name: app-build
           path: publish
@@ -43,31 +35,23 @@ jobs:
   deploy:
     needs: build
     runs-on: ubuntu-latest
-
+    environment: production
     steps:
-      - uses: actions/checkout@v3
-
+      - uses: actions/checkout@v4
       - name: Download build artifacts
-        uses: actions/download-artifact@v3
+        uses: actions/download-artifact@v4
         with:
           name: app-build
           path: publish
-
       - name: Login to Azure
-        uses: azure/login@v1
+        uses: azure/login@v2
         with:
           creds: ${{ secrets.AZURE_CREDENTIALS }}
-
-      - name: Deploy Azure Resources
-        uses: azure/arm-deploy@v1
-        with:
-          subscriptionId: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
-          resourceGroupName: ${{ secrets.AZURE_RESOURCE_GROUP }}
-          template: infra/azuredeploy.yml
-          parameters: infra/azuredeploy.parameters.yml
-
       - name: Deploy Application to App Service
-        uses: azure/webapps-deploy@v2
+        uses: azure/webapps-deploy@v3
         with:
           app-name: "chefbox-api"
           package: "./publish"
+      - name: Logout from Azure
+        run: az logout
+        if: always()

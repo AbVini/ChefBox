@@ -1,5 +1,6 @@
 using ChefBox.Configurations;
 using ChefBox.Models;
+using ChefBox.Models.Enums;
 using Microsoft.Extensions.Options;
 using MongoDB.Driver;
 using System.Collections.Generic;
@@ -42,7 +43,8 @@ namespace ChefBox.Services.Seeders
                     Email = "abraao@chefbox.com.br",
                     Password = BCrypt.Net.BCrypt.HashPassword("12345678"),
                     Type = "CUSTOMER",
-                    Address = "Rua dos Tupis, 258 - Centro, Belo Horizonte",
+                    Address = "Rua dos Tupis, 258 - Centro",
+                    City = "Belo Horizonte",
                     CreatedAt = DateTime.UtcNow,
                     UpdatedAt = DateTime.UtcNow
                 },
@@ -52,7 +54,8 @@ namespace ChefBox.Services.Seeders
                     Email = "carlos@chefbox.com.br",
                     Password = BCrypt.Net.BCrypt.HashPassword("12345678"),
                     Type = "CUSTOMER",
-                    Address = "Av. Afonso Pena, 1500 - Centro, Belo Horizonte",
+                    Address = "Av. Afonso Pena, 1500 - Centro",
+                    City = "Belo Horizonte",
                     CreatedAt = DateTime.UtcNow,
                     UpdatedAt = DateTime.UtcNow
                 },
@@ -62,7 +65,8 @@ namespace ChefBox.Services.Seeders
                     Email = "guilherme@chefbox.com.br",
                     Password = BCrypt.Net.BCrypt.HashPassword("12345678"),
                     Type = "CUSTOMER",
-                    Address = "Rua Grão Pará, 85 - Santa Efigênia, Belo Horizonte",
+                    Address = "Rua Grão Pará, 85 - Santa Efigênia",
+                    City = "Belo Horizonte",
                     CreatedAt = DateTime.UtcNow,
                     UpdatedAt = DateTime.UtcNow
                 },
@@ -72,7 +76,8 @@ namespace ChefBox.Services.Seeders
                     Email = "laura@chefbox.com.br",
                     Password = BCrypt.Net.BCrypt.HashPassword("12345678"),
                     Type = "CUSTOMER",
-                    Address = "Av. do Contorno, 6061 - Savassi, Belo Horizonte",
+                    Address = "Av. do Contorno, 6061 - Savassi",
+                    City = "Belo Horizonte",
                     CreatedAt = DateTime.UtcNow,
                     UpdatedAt = DateTime.UtcNow
                 },
@@ -82,7 +87,8 @@ namespace ChefBox.Services.Seeders
                     Email = "rodolfo@chefbox.com.br",
                     Password = BCrypt.Net.BCrypt.HashPassword("12345678"),
                     Type = "CUSTOMER",
-                    Address = "Av. Brasil, 1666 - Funcionários, Belo Horizonte",
+                    Address = "Av. Brasil, 1666 - Funcionários",
+                    City = "Belo Horizonte",
                     CreatedAt = DateTime.UtcNow,
                     UpdatedAt = DateTime.UtcNow
                 },
@@ -92,7 +98,8 @@ namespace ChefBox.Services.Seeders
                     Email = "thiago@chefbox.com.br",
                     Password = BCrypt.Net.BCrypt.HashPassword("12345678"),
                     Type = "CUSTOMER",
-                    Address = "Rua Sergipe, 1100 - Savassi, Belo Horizonte",
+                    Address = "Rua Sergipe, 1100 - Savassi",
+                    City = "Belo Horizonte",
                     CreatedAt = DateTime.UtcNow,
                     UpdatedAt = DateTime.UtcNow
                 },
@@ -102,8 +109,49 @@ namespace ChefBox.Services.Seeders
                     Email = "leonardo@chefbox.com.br",
                     Password = BCrypt.Net.BCrypt.HashPassword("12345678"),
                     Type = "CHEF",
-                    Address = "Rua Rio Grande do Sul, 780 - Santo Agostinho, Belo Horizonte",
+                    Address = "Rua Rio Grande do Sul, 780 - Santo Agostinho",
+                    City = "Belo Horizonte",
                     About = "Chef especializado em culinária mineira contemporânea com mais de 15 anos de experiência. Formado pela Escola de Gastronomia de Belo Horizonte, busco trazer o melhor da comida caseira com um toque gourmet.",
+                    FoodType = FoodType.BRAZILIAN,
+                    CreatedAt = DateTime.UtcNow,
+                    UpdatedAt = DateTime.UtcNow
+                },
+                new User
+                {
+                    Name = "Mariana Oliveira Santos",
+                    Email = "mariana@chefbox.com.br",
+                    Password = BCrypt.Net.BCrypt.HashPassword("12345678"),
+                    Type = "CHEF",
+                    Address = "Rua Pernambuco, 450 - Funcionários",
+                    City = "Belo Horizonte",
+                    About = "Chef especializada em culinária saudável e funcional. Apaixonada por criar pratos que combinam sabor e nutrição.",
+                    FoodType = FoodType.HEALTHY,
+                    CreatedAt = DateTime.UtcNow,
+                    UpdatedAt = DateTime.UtcNow
+                },
+                new User
+                {
+                    Name = "João Pedro Almeida",
+                    Email = "joao@chefbox.com.br",
+                    Password = BCrypt.Net.BCrypt.HashPassword("12345678"),
+                    Type = "CHEF",
+                    Address = "Av. Amazonas, 1200 - Centro",
+                    City = "Belo Horizonte",
+                    About = "Chef com foco em pratos veganos criativos e sustentáveis. Busca transformar ingredientes simples em experiências gastronômicas únicas.",
+                    FoodType = FoodType.VEGAN,
+                    CreatedAt = DateTime.UtcNow,
+                    UpdatedAt = DateTime.UtcNow
+                },
+                new User
+                {
+                    Name = "Fernanda Costa Lima",
+                    Email = "fernanda@chefbox.com.br",
+                    Password = BCrypt.Net.BCrypt.HashPassword("12345678"),
+                    Type = "CHEF",
+                    Address = "Rua Curitiba, 980 - Lourdes",
+                    City = "Belo Horizonte",
+                    About = "Chef vegetariana com mais de 10 anos de experiência. Especialista em pratos que destacam o sabor natural dos vegetais.",
+                    FoodType = FoodType.VEGETARIAN,
                     CreatedAt = DateTime.UtcNow,
                     UpdatedAt = DateTime.UtcNow
                 }
@@ -136,6 +184,7 @@ namespace ChefBox.Services.Seeders
                     {
                         ChefId = chef.Id,
                         Name = "Feijoada Tradicional Mineira",
+                        FoodType = FoodType.BRAZILIAN,
                         Description = "Feijoada completa com todas as carnes (costela, lombo, linguiça, paio e carne seca), acompanha arroz branco, couve refogada, farofa, laranja e molho de pimenta caseiro.",
                         Price = 38.90m,
                         ImageUrl = "https://minhasreceitinhas.com.br/wp-content/uploads/2022/09/feijoada-facil-300x300.jpg",
@@ -146,6 +195,7 @@ namespace ChefBox.Services.Seeders
                     {
                         ChefId = chef.Id,
                         Name = "Tropeiro Especial",
+                        FoodType = FoodType.BRAZILIAN,
                         Description = "Feijão tropeiro preparado com feijão de corda, bacon, linguiça, torresmo, couve, farinha e ovos. Acompanha arroz branco, vinagrete e bisteca suína grelhada.",
                         Price = 35.50m,
                         ImageUrl = "https://minhasreceitinhas.com.br/wp-content/uploads/2024/11/receita-de-feijao-tropeiro-perfeito-300x300.jpg",
@@ -156,6 +206,7 @@ namespace ChefBox.Services.Seeders
                     {
                         ChefId = chef.Id,
                         Name = "Frango com Quiabo",
+                        FoodType = FoodType.BRAZILIAN,
                         Description = "Frango caipira cozido com quiabo na panela de barro, temperado com alho, cebola e cheiro verde. Acompanha angu, arroz branco e tutu de feijão.",
                         Price = 32.90m,
                         ImageUrl = "https://minhasreceitinhas.com.br/wp-content/uploads/2022/11/Frango-com-quiabo-mineiro-Conheca-Minas-300x300.jpg",
@@ -166,6 +217,7 @@ namespace ChefBox.Services.Seeders
                     {
                         ChefId = chef.Id,
                         Name = "Galinhada Caipira",
+                        FoodType = FoodType.BRAZILIAN,
                         Description = "Arroz preparado com frango caipira, açafrão, pimentão, cenoura e ervilhas. Acompanha tutu de feijão e salada de tomate com cebola roxa.",
                         Price = 29.90m,
                         ImageUrl = "https://minhasreceitinhas.com.br/wp-content/uploads/2024/05/galinha-caipira-com-pirao-300x300.jpg",
@@ -176,6 +228,7 @@ namespace ChefBox.Services.Seeders
                     {
                         ChefId = chef.Id,
                         Name = "Picadinho de Carne com Legumes",
+                        FoodType = FoodType.BRAZILIAN,
                         Description = "Cubos de carne bovina refogados com batata, cenoura, abobrinha e chuchu. Acompanha arroz branco e farofa de ovos.",
                         Price = 27.90m,
                         ImageUrl = "https://minhasreceitinhas.com.br/wp-content/uploads/2022/10/Picadinho-de-carne-com-legumes-A-Arquiteta-300x300.jpg",
@@ -186,6 +239,7 @@ namespace ChefBox.Services.Seeders
                     {
                         ChefId = chef.Id,
                         Name = "Moqueca de Peixe",
+                        FoodType = FoodType.BRAZILIAN,
                         Description = "Moqueca de tilápia fresca preparada com leite de coco, pimentões, tomate e coentro. Acompanha arroz branco, pirão e farofa de dendê.",
                         Price = 42.90m,
                         ImageUrl = "https://minhasreceitinhas.com.br/wp-content/uploads/2025/03/moqueca-de-peixe-para-10-pessoas-300x300.jpg",
@@ -196,6 +250,7 @@ namespace ChefBox.Services.Seeders
                     {
                         ChefId = chef.Id,
                         Name = "Escondidinho de Carne Seca",
+                        FoodType = FoodType.BRAZILIAN,
                         Description = "Camadas de purê de mandioca e carne seca desfiada refogada com cebola caramelizada. Finalizado com queijo minas gratinado.",
                         Price = 36.50m,
                         ImageUrl = "https://minhasreceitinhas.com.br/wp-content/uploads/2023/06/Escondidinho-de-carne-seca-com-macaxeira-300x300.jpg",
@@ -206,9 +261,76 @@ namespace ChefBox.Services.Seeders
                     {
                         ChefId = chef.Id,
                         Name = "Opção Fitness - Frango com Batata Doce",
+                        FoodType = FoodType.HEALTHY,
                         Description = "Peito de frango grelhado com ervas finas, acompanha batata doce assada, brócolis no vapor e ovos cozidos. Ideal para quem busca refeição balanceada e rica em proteínas.",
                         Price = 31.90m,
                         ImageUrl = "https://minhasreceitinhas.com.br/wp-content/uploads/2017/03/Depositphotos_130912744_m-2015-300x300.jpg",
+                        CreatedAt = DateTime.UtcNow,
+                        UpdatedAt = DateTime.UtcNow
+                    },                   
+                    new Dish
+                    {
+                        ChefId = chef.Id,
+                        Name = "Salada de Quinoa com Frango",
+                        FoodType = FoodType.HEALTHY,
+                        Description = "Salada leve e nutritiva com quinoa, peito de frango grelhado, tomate-cereja, pepino e molho de limão.",
+                        Price = 28.90m,
+                        ImageUrl = "https://assets.unileversolutions.com/recipes-v3/36176-default.jpg",
+                        CreatedAt = DateTime.UtcNow,
+                        UpdatedAt = DateTime.UtcNow
+                    },
+                    new Dish
+                    {
+                        ChefId = chef.Id,
+                        Name = "Arroz Integral com Legumes e Peito de Frango",
+                        FoodType = FoodType.HEALTHY,
+                        Description = "Marmita saudável com arroz integral, legumes no vapor e peito de frango grelhado.",
+                        Price = 26.90m,
+                        ImageUrl = "https://sabores-new.s3.amazonaws.com/public/2024/11/arroz-integral-com-frango-e-legumes.jpg",
+                        CreatedAt = DateTime.UtcNow,
+                        UpdatedAt = DateTime.UtcNow
+                    },
+                    new Dish
+                    {
+                        ChefId = chef.Id,
+                        Name = "Curry de Grão-de-Bico",
+                        FoodType = FoodType.VEGAN,
+                        Description = "Curry vegano preparado com grão-de-bico, leite de coco, batata-doce e especiarias indianas. Acompanha arroz basmati.",
+                        Price = 30.90m,
+                        ImageUrl = "https://nazareuniluz.org.br/wp-content/uploads/2023/08/institucional-blog-receitas-curry-de-grao-de-bico.jpg",
+                        CreatedAt = DateTime.UtcNow,
+                        UpdatedAt = DateTime.UtcNow
+                    },
+                    new Dish
+                    {
+                        ChefId = chef.Id,
+                        Name = "Espaguete de Abobrinha ao Pesto",
+                        FoodType = FoodType.VEGAN,
+                        Description = "Espaguete de abobrinha com molho pesto vegano, feito com manjericão, castanhas e azeite de oliva.",
+                        Price = 25.90m,
+                        ImageUrl = "https://cdn.awsli.com.br/2500x2500/311/311570/produto/97828538/dd79bfc595.jpg",
+                        CreatedAt = DateTime.UtcNow,
+                        UpdatedAt = DateTime.UtcNow
+                    },
+                    new Dish
+                    {
+                        ChefId = chef.Id,
+                        Name = "Lasanha de Berinjela",
+                        FoodType = FoodType.VEGETARIAN,
+                        Description = "Lasanha feita com camadas de berinjela grelhada, molho de tomate caseiro e queijo gratinado.",
+                        Price = 32.90m,
+                        ImageUrl = "https://diariodonordeste.verdesmares.com.br/image/contentid/policy:1.3266933:1660340092/Lasanha%20de%20Berinjela.jpg",
+                        CreatedAt = DateTime.UtcNow,
+                        UpdatedAt = DateTime.UtcNow
+                    },
+                    new Dish
+                    {
+                        ChefId = chef.Id,
+                        Name = "Panqueca de Espinafre com Ricota",
+                        FoodType = FoodType.VEGETARIAN,
+                        Description = "Panqueca recheada com espinafre e ricota, servida com molho de tomate fresco.",
+                        Price = 27.90m,
+                        ImageUrl = "https://blog.biglar.com.br/wp-content/uploads/2023/09/iStock-119446439.jpg",
                         CreatedAt = DateTime.UtcNow,
                         UpdatedAt = DateTime.UtcNow
                     }

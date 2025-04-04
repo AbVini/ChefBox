@@ -12,7 +12,7 @@ public class DishDto
     
     [Required, Range(0.01, 10000)]
     public decimal Price { get; set; }
-    
+
     public string ImageUrl { get; set; } = string.Empty;
 }
 
