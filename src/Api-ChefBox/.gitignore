@@ -37,5 +37,6 @@ Desktop.ini
 /ChefBox/bin/**
 /ChefBox/obj/**
 
+.vscode
 
 .idea
