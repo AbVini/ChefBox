@@ -25,14 +25,9 @@ builder.Services.AddSingleton<AuthService>();
 builder.Services.AddSingleton<JwtService>();
 builder.Services.AddSingleton<DishService>();
 builder.Services.AddSingleton<DataSeeder>();
-<<<<<<< HEAD
 builder.Services.AddSingleton<OrderService>();
-=======
 builder.Services.AddSingleton<SearchService>();
-
 builder.Services.AddScoped<SpecialOfferService>();
->>>>>>> ca0f3ae61940af1ebec80d801dfc5c81be30be02
-
 builder.Services.AddSingleton<NotificationService>();
 builder.Services.AddHostedService<NotificationBackgroundService>();
 builder.Services.AddHostedService<ExpiredOfferCleanupService>();

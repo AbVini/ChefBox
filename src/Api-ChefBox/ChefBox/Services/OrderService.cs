@@ -13,7 +13,7 @@ namespace ChefBox.Services
         {
             var client = new MongoClient(settings.Value.ConnectionString);
             var db = client.GetDatabase(settings.Value.DatabaseName);
-            _ordersCollection = db.GetCollection<Order>("Orders");
+            _ordersCollection = db.GetCollection<Order>("Order");
         }
 
         public async Task<ServiceResult<List<Order>>> GetOrderHistory(string customerId)
@@ -21,11 +21,11 @@ namespace ChefBox.Services
             var result = new ServiceResult<List<Order>>();
 
             var orders = await _ordersCollection
-                .Find(order => order.CustomerId == customerId)
+                .Find(order => order.CustomerId.Trim().Equals(customerId))
                 .ToListAsync();
 
-            if (orders == null || !orders.Any())
-                return result.SetError("Nenhum pedido encontrado.");
+            if (orders == null || orders.Count == 0)
+                return result.SetError("Nenhum pedido encontrado. " + customerId + " " + orders);
 
             return result.SetSuccess(orders);
         }
@@ -33,7 +33,7 @@ namespace ChefBox.Services
 
         public async Task<ServiceResult<Order>> AddReview(string orderId, string customerId, Review review)
         {
-            var order = await _ordersCollection.Find(o => o.Id == orderId && o.CustomerId == customerId).FirstOrDefaultAsync();
+            var order = await _ordersCollection.Find(o => o.Id.ToString().Equals(orderId) && o.CustomerId.Trim().Equals(customerId)).FirstOrDefaultAsync();
             if (order == null)
                 return new ServiceResult<Order>().SetError("Pedido não encontrado");
 
