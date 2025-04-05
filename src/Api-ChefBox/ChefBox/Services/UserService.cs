@@ -171,7 +171,6 @@ public class UserService
 
     public async Task<bool> UpdateChefScheduleAsync(string chefId, bool isOpen, List<OperatingHours> operatingHours)
     {
-        // Gera IDs para novos horários, se necessário
         foreach (var item in operatingHours)
         {
             if (string.IsNullOrWhiteSpace(item.Id))
