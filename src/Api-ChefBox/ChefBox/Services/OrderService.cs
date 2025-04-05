@@ -25,7 +25,7 @@ namespace ChefBox.Services
                 .ToListAsync();
 
             if (orders == null || orders.Count == 0)
-                return result.SetError("Nenhum pedido encontrado. " + customerId + " " + orders);
+                return result.SetError("Nenhum pedido encontrado.");
 
             return result.SetSuccess(orders);
         }
