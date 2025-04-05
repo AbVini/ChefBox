@@ -25,6 +25,7 @@ namespace ChefBox.Controllers
         }
 
         [HttpPut("update-schedule")]
+        [Authorize]
         public async Task<IActionResult> UpdateSchedule(string chefId, [FromBody] UpdateScheduleDto dto)
         {
             if (string.IsNullOrEmpty(chefId))
