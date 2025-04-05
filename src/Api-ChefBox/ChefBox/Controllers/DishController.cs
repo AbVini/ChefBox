@@ -114,4 +114,14 @@ public class DishController : CustomController
         
         return NoContent();
     }
+    
+    public IActionResult HandleResponse<T>(ServiceResult<T> result)
+    {
+        return Ok(result.Data);
+    }
+    
+    public IActionResult HandleErrorResponse<T>(ServiceResult<T> result)
+    {
+        return NotFound(result.GetErroResult());
+    }
 }

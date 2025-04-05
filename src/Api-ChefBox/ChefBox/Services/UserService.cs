@@ -2,6 +2,7 @@ using ChefBox.Configurations;
 using ChefBox.Dtos;
 using ChefBox.Models;
 using Microsoft.Extensions.Options;
+using MongoDB.Bson;
 using MongoDB.Driver;
 
 namespace ChefBox.Services;
@@ -170,6 +171,13 @@ public class UserService
 
     public async Task<bool> UpdateChefScheduleAsync(string chefId, bool isOpen, List<OperatingHours> operatingHours)
     {
+        // Gera IDs para novos horários, se necessário
+        foreach (var item in operatingHours)
+        {
+            if (string.IsNullOrWhiteSpace(item.Id))
+                item.Id = ObjectId.GenerateNewId().ToString();
+        }
+
         var update = Builders<User>.Update
             .Set(u => u.IsOpen, isOpen)
             .Set(u => u.OperatingHours, operatingHours)
@@ -180,4 +188,5 @@ public class UserService
 
         return result.ModifiedCount > 0;
     }
+
 }

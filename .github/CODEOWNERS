@@ -1,4 +1,9 @@
-* @thiagopac @rodolfoiannazzo @AbVini @laura-lannab @ohcarlinhos @GRadicchi
+# Configuração global para PR tem como destino a branch 'main'
+
+- @thiagopac @rodolfoiannazzo @AbVini @laura-lannab @ohcarlinhos @GRadicchi
+
+# Configurações específicas por diretório
+
 /docs/ @thiagopac @rodolfoiannazzo @AbVini @laura-lannab @ohcarlinhos @GRadicchi
 /presentation/ @thiagopac @rodolfoiannazzo @AbVini @laura-lannab @ohcarlinhos @GRadicchi
 /src/ @thiagopac @rodolfoiannazzo @AbVini @laura-lannab @ohcarlinhos @GRadicchi

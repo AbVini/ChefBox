@@ -1,3 +1,4 @@
+using ChefBox.Models.Enums;
 using MongoDB.Bson;
 using MongoDB.Bson.Serialization.Attributes;
 
@@ -21,8 +22,15 @@ public class User
     [BsonElement("type")]
     public string Type { get; set; } = string.Empty; // "CUSTOMER", "CHEF", "ADMIN"
 
+    [BsonElement("foodType")]
+    [BsonRepresentation(BsonType.String)]
+    public FoodType? FoodType { get; set; }
+
     [BsonElement("address")]
     public string Address { get; set; } = string.Empty;
+
+    [BsonElement("city")]
+    public string City { get; set; } = string.Empty;
 
     [BsonElement("about")]
     public string About { get; set; } = string.Empty;
