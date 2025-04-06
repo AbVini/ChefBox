@@ -69,7 +69,7 @@ public class NotificationController : CustomController
                     new OrderItem { DishId = "507f1f77bcf86cd799439044", Quantity = 1 }
                 },
                 TotalPrice = 29.99m,
-                Status = "PENDING",
+                Status = OrderStatus.PENDING,
                 CreatedAt = DateTime.UtcNow,
                 UpdatedAt = DateTime.UtcNow
             };

@@ -1,54 +1,255 @@
 ﻿using ChefBox.Configurations;
+using ChefBox.Dtos;
 using ChefBox.Models;
 using Microsoft.Extensions.Options;
 using MongoDB.Driver;
 
-namespace ChefBox.Services
+namespace ChefBox.Services;
+
+public class OrderService
 {
-    public class OrderService
+    private readonly IMongoCollection<Order> _ordersCollection;
+    private readonly IMongoCollection<Dish> _dishCollection;
+
+    public OrderService(IOptions<MongoDbSettings> settings)
     {
-        private readonly IMongoCollection<Order> _ordersCollection;
+        var client = new MongoClient(settings.Value.ConnectionString);
+        var db = client.GetDatabase(settings.Value.DatabaseName);
+        _ordersCollection = db.GetCollection<Order>("Order");
+        _dishCollection = db.GetCollection<Dish>("Dish");
+    }
 
-        public OrderService(IOptions<MongoDbSettings> settings)
-        {
-            var client = new MongoClient(settings.Value.ConnectionString);
-            var db = client.GetDatabase(settings.Value.DatabaseName);
-            _ordersCollection = db.GetCollection<Order>("Order");
-        }
+    public async Task<ServiceResult<List<Order>>> GetOrderHistory(string customerId)
+    {
+        var result = new ServiceResult<List<Order>>();
 
-        public async Task<ServiceResult<List<Order>>> GetOrderHistory(string customerId)
-        {
-            var result = new ServiceResult<List<Order>>();
+        var orders = await _ordersCollection
+            .Find(order => order.CustomerId.Trim().Equals(customerId))
+            .ToListAsync();
 
-            var orders = await _ordersCollection
-                .Find(order => order.CustomerId.Trim().Equals(customerId))
-                .ToListAsync();
+        if (orders == null || orders.Count == 0)
+            return result.SetError("Nenhum pedido encontrado. " + customerId + " " + orders);
 
-            if (orders == null || orders.Count == 0)
-                return result.SetError("Nenhum pedido encontrado. " + customerId + " " + orders);
-
-            return result.SetSuccess(orders);
-        }
+        return result.SetSuccess(orders);
+    }
 
 
-        public async Task<ServiceResult<Order>> AddReview(string orderId, string customerId, Review review)
-        {
-            var order = await _ordersCollection.Find(o => o.Id.ToString().Equals(orderId) && o.CustomerId.Trim().Equals(customerId)).FirstOrDefaultAsync();
-            if (order == null)
-                return new ServiceResult<Order>().SetError("Pedido não encontrado");
+    public async Task<ServiceResult<Order>> AddReview(string orderId, string customerId, Review review)
+    {
+        var order = await _ordersCollection.Find(o => o.Id.ToString().Equals(orderId) && o.CustomerId.Trim().Equals(customerId)).FirstOrDefaultAsync();
+        if (order == null)
+            return new ServiceResult<Order>().SetError("Pedido não encontrado");
 
-            if (order.Status != "DELIVERED")
-                return new ServiceResult<Order>().SetError("Pedido não entregue");
+        if (order.Status != OrderStatus.DELIVERED)
+            return new ServiceResult<Order>().SetError("Pedido não entregue");
 
-            review.CustomerId = customerId;
-            order.Reviews.Add(review);
+        review.CustomerId = customerId;
+        order.Reviews.Add(review);
 
-            var update = Builders<Order>.Update.Set(o => o.Reviews, order.Reviews);
-            await _ordersCollection.UpdateOneAsync(o => o.Id == orderId, update);
+        var update = Builders<Order>.Update.Set(o => o.Reviews, order.Reviews);
+        await _ordersCollection.UpdateOneAsync(o => o.Id == orderId, update);
 
-            return new ServiceResult<Order>(order);
-
-        }
+        return new ServiceResult<Order>(order);
 
     }
+
+    public async Task<ServiceResult<Order>> CreateOrder(CreateOrderDto createOrderDto, string customerId)
+    {
+        var result = new ServiceResult<Order>();
+
+        if (createOrderDto.Items == null || !createOrderDto.Items.Any())
+            return result.SetError("O pedido deve conter pelo menos um item.");
+
+        var dishIds = createOrderDto.Items.Select(i => i.DishId).ToList();
+        var dishes = await _dishCollection.Find(d => dishIds.Contains(d.Id)).ToListAsync();
+
+        if (dishes.Count != createOrderDto.Items.Count)
+            return result.SetError("Um ou mais pratos não foram encontrados.");
+
+        var distinctChefIds = dishes.Select(d => d.ChefId).Distinct().ToList();
+        if (distinctChefIds.Count > 1)
+            return result.SetError("Todos os pratos no pedido devem pertencer ao mesmo chef.");
+
+        var chefId = distinctChefIds.First();
+
+        var totalPrice = createOrderDto.Items.Sum(item =>
+        {
+            var dish = dishes.FirstOrDefault(d => d.Id == item.DishId);
+            if (dish.SpecialOffer is null)
+            {
+                return dish != null ? dish.Price * item.Quantity : 0;
+            }
+            return dish != null ? dish.SpecialOffer.NewPrice * item.Quantity : 0;
+        });
+
+        var order = new Order
+        {
+            CustomerId = customerId,
+            ChefId = chefId,
+            Items = createOrderDto.Items.Select(i => new OrderItem
+            {
+                DishId = i.DishId,
+                Quantity = i.Quantity
+            }).ToList(),
+            TotalPrice = totalPrice,
+            Status = OrderStatus.PENDING,
+            CreatedAt = DateTime.UtcNow,
+            UpdatedAt = DateTime.UtcNow
+        };
+
+        await _ordersCollection.InsertOneAsync(order);
+
+        return result.SetSuccess(order);
+    }
+
+    public async Task<ServiceResult<Order>> GetOrderById(string orderId)
+    {
+        var result = new ServiceResult<Order>();
+
+        var order = await _ordersCollection.Find(o => o.Id == orderId).FirstOrDefaultAsync();
+        if (order == null)
+            return result.SetError("Pedido não encontrado.");
+
+        return result.SetSuccess(order);
+    }
+
+    public async Task<ServiceResult<Order>> UpdateOrderItems(string orderId, List<OrderItemDto> updatedItems)
+    {
+        var result = new ServiceResult<Order>();
+
+        if (updatedItems == null || !updatedItems.Any())
+            return result.SetError("O pedido deve conter pelo menos um item.");
+
+        var order = await _ordersCollection.Find(o => o.Id == orderId).FirstOrDefaultAsync();
+        if (order == null)
+            return result.SetError("Pedido não encontrado.");
+
+        if (order.Status != OrderStatus.PENDING)
+            return result.SetError("Somente pedidos com status 'PENDING' podem ser atualizados.");
+
+        var dishIds = updatedItems.Select(i => i.DishId).ToList();
+        var dishes = await _dishCollection.Find(d => dishIds.Contains(d.Id)).ToListAsync();
+
+        if (dishes.Count != updatedItems.Count)
+            return result.SetError("Um ou mais pratos não foram encontrados.");
+
+        var totalPrice = updatedItems.Sum(item =>
+        {
+            var dish = dishes.FirstOrDefault(d => d.Id == item.DishId);
+            if (dish.SpecialOffer is null)
+            {
+                return dish != null ? dish.Price * item.Quantity : 0;
+            }
+            return dish != null ? dish.SpecialOffer.NewPrice * item.Quantity : 0;
+        });
+
+        var update = Builders<Order>.Update
+            .Set(o => o.Items, updatedItems.Select(i => new OrderItem
+            {
+                DishId = i.DishId,
+                Quantity = i.Quantity
+            }).ToList())
+            .Set(o => o.TotalPrice, totalPrice)
+            .Set(o => o.UpdatedAt, DateTime.UtcNow);
+
+        await _ordersCollection.UpdateOneAsync(o => o.Id == orderId, update);
+
+        var updatedOrder = await _ordersCollection.Find(o => o.Id == orderId).FirstOrDefaultAsync();
+        return result.SetSuccess(updatedOrder!);
+    }
+    public async Task<ServiceResult<Order>> RemoveItemFromOrder(string orderId, string dishId)
+    {
+        var result = new ServiceResult<Order>();
+
+        var order = await _ordersCollection.Find(o => o.Id == orderId).FirstOrDefaultAsync();
+        if (order == null)
+            return result.SetError("Pedido não encontrado.");
+
+        if (order.Status != OrderStatus.PENDING)
+            return result.SetError("Somente pedidos com status 'PENDING' podem ser modificados.");
+
+        var itemToRemove = order.Items.FirstOrDefault(i => i.DishId == dishId);
+        if (itemToRemove == null)
+            return result.SetError("O item especificado não está presente no pedido.");
+
+        order.Items.Remove(itemToRemove);
+
+        var dishes = await _dishCollection.Find(d => order.Items.Select(i => i.DishId).Contains(d.Id)).ToListAsync();
+        var totalPrice = order.Items.Sum(item =>
+        {
+            var dish = dishes.FirstOrDefault(d => d.Id == item.DishId);
+            return dish != null ? dish.Price * item.Quantity : 0;
+        });
+
+        // Atualizar o pedido no banco de dados
+        var update = Builders<Order>.Update
+            .Set(o => o.Items, order.Items)
+            .Set(o => o.TotalPrice, totalPrice)
+            .Set(o => o.UpdatedAt, DateTime.UtcNow);
+
+        await _ordersCollection.UpdateOneAsync(o => o.Id == orderId, update);
+
+        // Buscar o pedido atualizado
+        var updatedOrder = await _ordersCollection.Find(o => o.Id == orderId).FirstOrDefaultAsync();
+        return result.SetSuccess(updatedOrder!);
+    }
+    public async Task<ServiceResult<Order>> UpdateOrderStatus(string orderId, OrderStatus newStatus)
+    {
+        var result = await GetValidatedOrder(orderId);
+        if (!result.Success)
+            return result;
+
+        var update = Builders<Order>.Update
+            .Set(o => o.Status, newStatus)
+            .Set(o => o.UpdatedAt, DateTime.UtcNow);
+
+        await _ordersCollection.UpdateOneAsync(o => o.Id == orderId, update);
+
+        var updatedOrder = await _ordersCollection.Find(o => o.Id == orderId).FirstOrDefaultAsync();
+        return new ServiceResult<Order>().SetSuccess(updatedOrder!);
+    }
+    public async Task<ServiceResult<bool>> DeleteOrder(string orderId)
+    {
+        var result = new ServiceResult<bool>();
+
+        var deleteResult = await _ordersCollection.DeleteOneAsync(o => o.Id == orderId);
+        if (deleteResult.DeletedCount == 0)
+            return result.SetError("Pedido não encontrado ou não pôde ser excluído.");
+
+        return result.SetSuccess(true);
+    }
+
+    public async Task<ServiceResult<List<Order>>> GetAllOrders(string? customerId = null, OrderStatus? status = null)
+    {
+        var result = new ServiceResult<List<Order>>();
+
+        var filterBuilder = Builders<Order>.Filter;
+        var filters = new List<FilterDefinition<Order>>();
+
+        if (!string.IsNullOrEmpty(customerId))
+            filters.Add(filterBuilder.Eq(o => o.CustomerId, customerId));
+
+        if (status.HasValue)
+            filters.Add(filterBuilder.Eq(o => o.Status, status.Value));
+
+        var filter = filters.Any() ? filterBuilder.And(filters) : filterBuilder.Empty;
+
+        var orders = await _ordersCollection.Find(filter).ToListAsync();
+        if (!orders.Any())
+            return result.SetError("Nenhum pedido encontrado.");
+
+        return result.SetSuccess(orders);
+    }
+
+    private async Task<ServiceResult<Order>> GetValidatedOrder(string orderId)
+    {
+        var order = await _ordersCollection.Find(o => o.Id == orderId).FirstOrDefaultAsync();
+        if (order == null)
+            return new ServiceResult<Order>().SetError("Pedido não encontrado.");
+
+        return new ServiceResult<Order>().SetSuccess(order);
+    }
+
 }
+
+
