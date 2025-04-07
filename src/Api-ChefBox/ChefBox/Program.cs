@@ -1,11 +1,14 @@
 using ChefBox.BackgroundServices;
 using ChefBox.Configurations;
 using ChefBox.Hubs;
+using ChefBox.Models;
 using ChefBox.Services;
 using ChefBox.Services.Auth;
 using ChefBox.Services.Seeders;
 using Microsoft.Extensions.Options;
 using Microsoft.OpenApi.Models;
+using MongoDB.Bson.Serialization;
+using MongoDB.Driver;
 
 
 var builder = WebApplication.CreateBuilder(args);
@@ -16,6 +19,7 @@ CorsBuilderConfig.Apply(builder, customCors);
 builder.Services.Configure<MongoDbSettings>(builder.Configuration.GetSection("CosmosDb"));
 builder.Services.Configure<JwtSettings>(builder.Configuration.GetSection("Jwt"));
 builder.Services.AddSingleton(provider => provider.GetRequiredService<IOptions<JwtSettings>>().Value);
+BsonSerializer.RegisterSerializer(typeof(ChangeStreamDocument<Order>), new ChangeStreamDocumentSerializer<Order>(BsonSerializer.LookupSerializer<Order>()));
 
 JwtBuilderConfig.Apply(builder);
 
