@@ -121,7 +121,7 @@ public class OrderService
             return result.SetError("O pedido deve conter pelo menos um item.");
 
         var order = await _ordersCollection.Find(o => o.Id == orderId).FirstOrDefaultAsync();
-        if (orders == null || orders.Count == 0)
+        if (order == null)
                 return result.SetError("Nenhum pedido encontrado.");
 
         if (order.Status != OrderStatus.PENDING)
