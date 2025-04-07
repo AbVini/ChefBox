@@ -1,0 +1,45 @@
+﻿using ChefBox.Dtos;
+using ChefBox.Services;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+
+namespace ChefBox.Controllers
+{
+    [ApiController]
+    [Route("api/chef")]
+    public class ChefController : ControllerBase
+    {
+        private readonly UserService _userService;
+
+        public ChefController(UserService userService)
+        {
+            _userService = userService;
+        }
+
+        [HttpGet]
+        [Authorize]
+        public async Task<IActionResult> GetAll()
+        {
+            var result = await _userService.GetAllChefs();
+            return Ok(result.Data);
+        }
+
+        [HttpPut("update-schedule")]
+        [Authorize]
+        public async Task<IActionResult> UpdateSchedule(string chefId, [FromBody] UpdateScheduleDto dto)
+        {
+            if (string.IsNullOrEmpty(chefId))
+                return BadRequest(new { message = "O ID do chef é obrigatório." });
+
+            if (dto == null)
+                return BadRequest(new { message = "Os dados de atualização são obrigatórios." });
+
+            bool result = await _userService.UpdateChefScheduleAsync(chefId, dto.IsOpen, dto.OperatingHours);
+
+            if (!result)
+                return BadRequest(new { message = "Não foi possível atualizar os horários." });
+
+            return Ok(new { message = "Horários e status atualizados com sucesso." });
+        }
+    }
+}

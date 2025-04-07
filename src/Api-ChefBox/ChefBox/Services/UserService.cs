@@ -1,7 +1,8 @@
-using ChefBox.Models;
 using ChefBox.Configurations;
 using ChefBox.Dtos;
+using ChefBox.Models;
 using Microsoft.Extensions.Options;
+using MongoDB.Bson;
 using MongoDB.Driver;
 
 namespace ChefBox.Services;
@@ -155,4 +156,36 @@ public class UserService
             ? result.SetSuccess(true)
             : result.SetError("user_not_found");
     }
+
+    public async Task<ServiceResult<IEnumerable<User>>> GetAllChefs()
+    {
+        var chefs = await _collection.Find(user => user.Type.ToUpper() == "CHEF").ToListAsync();
+
+        foreach (var item in chefs)
+        {
+            item.Password = "";
+        }
+
+        return new ServiceResult<IEnumerable<User>>(chefs);
+    }
+
+    public async Task<bool> UpdateChefScheduleAsync(string chefId, bool isOpen, List<OperatingHours> operatingHours)
+    {
+        foreach (var item in operatingHours)
+        {
+            if (string.IsNullOrWhiteSpace(item.Id))
+                item.Id = ObjectId.GenerateNewId().ToString();
+        }
+
+        var update = Builders<User>.Update
+            .Set(u => u.IsOpen, isOpen)
+            .Set(u => u.OperatingHours, operatingHours)
+            .Set(u => u.UpdatedAt, DateTime.UtcNow);
+
+        var result = await _collection.UpdateOneAsync(
+            u => u.Id == chefId && u.Type.ToUpper() == "CHEF", update);
+
+        return result.ModifiedCount > 0;
+    }
+
 }
