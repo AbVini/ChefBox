@@ -1,6 +1,7 @@
 ﻿using ChefBox.Configurations;
 using ChefBox.Dtos;
 using ChefBox.Models;
+using ChefBox.Models.Enums;
 using Microsoft.Extensions.Options;
 using MongoDB.Driver;
 
@@ -40,7 +41,7 @@ public class OrderService
         if (order == null)
             return new ServiceResult<Order>().SetError("Pedido não encontrado");
 
-        if (order.Status != OrderStatus.DELIVERED)
+        if (order.Status != OrderStatus.DELIVERED) // Uso do enum corrigido
             return new ServiceResult<Order>().SetError("Pedido não entregue");
 
         review.CustomerId = customerId;
@@ -92,7 +93,7 @@ public class OrderService
                 Quantity = i.Quantity
             }).ToList(),
             TotalPrice = totalPrice,
-            Status = OrderStatus.PENDING,
+            Status = OrderStatus.PENDING, // Uso do enum corrigido
             CreatedAt = DateTime.UtcNow,
             UpdatedAt = DateTime.UtcNow
         };
@@ -121,8 +122,8 @@ public class OrderService
             return result.SetError("O pedido deve conter pelo menos um item.");
 
         var order = await _ordersCollection.Find(o => o.Id == orderId).FirstOrDefaultAsync();
-        if (orders == null || orders.Count == 0)
-                return result.SetError("Nenhum pedido encontrado.");
+        if (order == null)
+            return result.SetError("Nenhum pedido encontrado.");
 
         if (order.Status != OrderStatus.PENDING)
             return result.SetError("Somente pedidos com status 'PENDING' podem ser atualizados.");
@@ -165,7 +166,7 @@ public class OrderService
         if (order == null)
             return result.SetError("Pedido não encontrado.");
 
-        if (order.Status != OrderStatus.PENDING)
+        if (order.Status != OrderStatus.PENDING) 
             return result.SetError("Somente pedidos com status 'PENDING' podem ser modificados.");
 
         var itemToRemove = order.Items.FirstOrDefault(i => i.DishId == dishId);

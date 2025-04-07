@@ -1,5 +1,6 @@
 ﻿using ChefBox.Dtos;
 using ChefBox.Models;
+using ChefBox.Models.Enums;
 using ChefBox.Services;
 using ChefBox.Utils;
 using Microsoft.AspNetCore.Authorization;
