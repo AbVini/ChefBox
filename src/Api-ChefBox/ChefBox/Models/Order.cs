@@ -7,7 +7,7 @@ public class Order
 {
     [BsonId]
     [BsonRepresentation(BsonType.ObjectId)]
-    public string Id { get; set; } = string.Empty;
+    public string Id { get; set; } = ObjectId.GenerateNewId().ToString();
 
     [BsonElement("customerId")]
     [BsonRepresentation(BsonType.ObjectId)]
@@ -24,7 +24,7 @@ public class Order
     public decimal TotalPrice { get; set; }
 
     [BsonElement("status")]
-    public string Status { get; set; } = "PENDING"; // "PENDING", "ACCEPTED", "REJECTED", "DELIVERED"
+    public OrderStatus Status { get; set; } = OrderStatus.PENDING;
 
     [BsonElement("createdAt")]
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
@@ -60,4 +60,13 @@ public class Review
 
     [BsonElement("createdAt")]
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
+}
+
+public enum OrderStatus
+{
+    PENDING,
+    ACCEPTED,
+    REJECTED,
+    OUT_FOR_DELIVERY,
+    DELIVERED,
 }

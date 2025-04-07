@@ -46,7 +46,7 @@ namespace ChefBox.Services
         {
             switch (order.Status)
             {
-                case "ACCEPTED":
+                case OrderStatus.ACCEPTED:
                     // Notify customer that their order was accepted
                     await CreateAndSendNotification(
                         order.CustomerId, 
@@ -54,18 +54,18 @@ namespace ChefBox.Services
                         "order_update");
                     break;
                     
-                case "REJECTED":
+                case OrderStatus.REJECTED:
                     break;
                     //It is necessary to notify the customer that the order was rejected??
                     
-                case "OUT_FOR_DELIVERY":
+                case OrderStatus.OUT_FOR_DELIVERY:
                      await CreateAndSendNotification(
                         order.CustomerId, 
                         "Seu pedido saiu para a entrega. Aguarde!", 
                         "order_update");
                     break;
                     
-                case "DELIVERED":
+                case OrderStatus.DELIVERED:
                     await CreateAndSendNotification(
                         order.CustomerId, 
                         "Entrega realizada! Não se esqueça de avaliar o pedido!", 

@@ -1,4 +1,5 @@
-﻿using ChefBox.Models;
+﻿using ChefBox.Dtos;
+using ChefBox.Models;
 using ChefBox.Services;
 using ChefBox.Utils;
 using Microsoft.AspNetCore.Authorization;
@@ -8,6 +9,7 @@ namespace ChefBox.Controllers
 {
     [ApiController]
     [Route("api/order")]
+    [Authorize]
     public class OrderController : ControllerBase
     {
         private readonly OrderService _orderService;
@@ -18,7 +20,6 @@ namespace ChefBox.Controllers
         }
 
         [HttpGet("orderHistory")]
-        [Authorize]
         public async Task<IActionResult> GetOrderHistory()
         {
             var customerId = UserClaims.Id(User);
@@ -35,7 +36,6 @@ namespace ChefBox.Controllers
 
 
         [HttpPost("{orderId}/review")]
-        [Authorize]
         public async Task<IActionResult> AddReview(string orderId, [FromBody] Review review)
         {
             var customerId = UserClaims.Id(User);
@@ -49,5 +49,99 @@ namespace ChefBox.Controllers
             return Ok(result.Data);
         }
 
+        /// <summary>
+        /// Cria um novo pedido.
+        /// </summary>
+        [HttpPost]
+        public async Task<IActionResult> CreateOrder([FromBody] CreateOrderDto createOrderDto)
+        {
+            var customerId = UserClaims.Id(User);
+
+            var result = await _orderService.CreateOrder(createOrderDto, customerId);
+            if (!result.Success)
+                return BadRequest(result.Message);
+
+            return Ok(result.Data);
+        }
+
+        /// <summary>
+        /// Retorna um pedido específico pelo ID.
+        /// </summary>
+        [HttpGet("{orderId}")]
+        public async Task<IActionResult> GetOrderById([FromRoute] string orderId)
+        {
+            var result = await _orderService.GetOrderById(orderId);
+            if (!result.Success)
+                return NotFound(result.Message);
+
+            return Ok(result.Data);
+        }
+
+        /// <summary>
+        /// Atualiza os itens de um pedido.
+        /// </summary>
+        [HttpPut("{orderId}/items")]
+        public async Task<IActionResult> UpdateOrderItems([FromRoute] string orderId, [FromBody] List<OrderItemDto> updatedItems)
+        {
+            var result = await _orderService.UpdateOrderItems(orderId, updatedItems);
+            if (!result.Success)
+                return BadRequest(result.Message);
+
+            return Ok(result.Data);
+        }
+
+        /// <summary>
+        /// Remove um item de um pedido.
+        /// </summary>
+        [HttpDelete("{orderId}/items/{dishId}")]
+        public async Task<IActionResult> RemoveItemFromOrder([FromRoute] string orderId, [FromRoute] string dishId)
+        {
+            var result = await _orderService.RemoveItemFromOrder(orderId, dishId);
+            if (!result.Success)
+                return BadRequest(result.Message);
+
+            return Ok(result.Data);
+        }
+
+        /// <summary>
+        /// Atualiza o status de um pedido.
+        /// </summary>
+        [HttpPut("{orderId}/status")]
+        public async Task<IActionResult> UpdateOrderStatus([FromRoute] string orderId, [FromBody] OrderStatus newStatus)
+        {
+            var result = await _orderService.UpdateOrderStatus(orderId, newStatus);
+            if (!result.Success)
+                return BadRequest(result.Message);
+
+            return Ok(result.Data);
+        }
+
+        /// <summary>
+        /// Exclui um pedido pelo ID.
+        /// </summary>
+        [HttpDelete("{orderId}")]
+        public async Task<IActionResult> DeleteOrder([FromRoute] string orderId)
+        {
+            var result = await _orderService.DeleteOrder(orderId);
+            if (!result.Success)
+                return NotFound(result.Message);
+
+            return Ok(new { Success = true });
+        }
+
+        /// <summary>
+        /// Retorna todos os pedidos do cliente autenticado.
+        /// </summary>
+        [HttpGet]
+        public async Task<IActionResult> GetAllOrders([FromQuery] OrderStatus? status)
+        {
+            var customerId = UserClaims.Id(User);
+
+            var result = await _orderService.GetAllOrders(customerId, status);
+            if (!result.Success)
+                return NotFound(result.Message);
+
+            return Ok(result.Data);
+        }
     }
 }
