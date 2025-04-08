@@ -5,6 +5,7 @@ using ChefBox.Services;
 using Microsoft.AspNetCore.Mvc;
 using System.Collections.Generic;
 using System.Linq;
+using ChefBox.Services.Users;
 
 namespace ChefBox.Controllers;
 

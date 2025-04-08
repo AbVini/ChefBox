@@ -9,7 +9,7 @@ namespace TestProject.Services;
 public class AuthServicesTests
 {
     [Fact]
-    public void TestJwtServiceTokenResult()
+    public void Should_create_a_correct_JwtToken()
     {
         var jwtService = new JwtService(new JwtSettings
         {

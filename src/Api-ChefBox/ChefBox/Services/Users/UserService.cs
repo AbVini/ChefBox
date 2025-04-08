@@ -5,7 +5,7 @@ using Microsoft.Extensions.Options;
 using MongoDB.Bson;
 using MongoDB.Driver;
 
-namespace ChefBox.Services;
+namespace ChefBox.Services.Users;
 
 public class UserService
 {
@@ -43,20 +43,8 @@ public class UserService
         {
             return result.SetError("email_in_use");
         }
-
-        var now = DateTime.Now.ToUniversalTime();
-
-        _collection.InsertOne(new User
-        {
-            Name = dto.Name,
-            Email = dto.Email,
-            Password = BCrypt.Net.BCrypt.HashPassword(dto.Password),
-            Address = dto.Address,
-            About = dto.About,
-            Type = type,
-            CreatedAt = now,
-            UpdatedAt = now
-        });
+        
+        _collection.InsertOne(CreateUserFactory.Handle(dto, type));
 
         var newUser = _collection.Find(u => u.Email == dto.Email).FirstOrDefault();
         return result.SetSuccess(new UserMap(newUser));
