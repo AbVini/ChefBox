@@ -1,5 +1,6 @@
 ﻿using ChefBox.Dtos;
-using ChefBox.Models;
+using ChefBox.Models.Enums; // Certifique-se de que este namespace contém OrderStatus
+using ChefBox.Models; 
 using ChefBox.Services;
 using FluentAssertions;
 using System;
@@ -37,7 +38,7 @@ public class OrderServiceTests
                 Quantity = i.Quantity
             }).ToList(),
             TotalPrice = 35.00m,
-            Status = OrderStatus.PENDING
+            Status = OrderStatus.PENDING 
         };
 
         serviceResult.SetSuccess(order);
@@ -83,7 +84,7 @@ public class OrderServiceTests
             Id = "order-id-123",
             CustomerId = "customer-id-123",
             TotalPrice = 50.00m,
-            Status = OrderStatus.PENDING
+            Status = OrderStatus.PENDING // Certifique-se de que OrderStatus está definido corretamente
         };
 
         serviceResult.SetSuccess(order);
@@ -135,7 +136,7 @@ public class OrderServiceTests
                 Quantity = i.Quantity
             }).ToList(),
             TotalPrice = 60.00m,
-            Status = OrderStatus.PENDING
+            Status = OrderStatus.PENDING // Certifique-se de que OrderStatus está definido corretamente
         };
 
         serviceResult.SetSuccess(order);

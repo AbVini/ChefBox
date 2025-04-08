@@ -27,7 +27,7 @@ namespace ChefBox.Services
             return result.SetSuccess(orders);
         }
 
-        public async Task<ServiceResult<Order>> UpdateOrderStatus(string orderId, string chefId, string status)
+        public async Task<ServiceResult<Order>> UpdateOrderStatus(string orderId, string chefId, OrderStatus status)
         {
             var result = await GetValidatedOrder(orderId, chefId);
             if (!result.Success)
@@ -38,11 +38,8 @@ namespace ChefBox.Services
             if (order.Status != OrderStatus.PENDING)
                 return new ServiceResult<Order>().SetError("Apenas pedidos pendentes podem ser atualizados.");
 
-            if (!Enum.TryParse(status, out OrderStatus newStatus))
-                return new ServiceResult<Order>().SetError("Status inválido.");
-
             var update = Builders<Order>.Update
-                .Set(o => o.Status, newStatus)
+                .Set(o => o.Status, status)
                 .Set(o => o.UpdatedAt, DateTime.UtcNow);
 
             await _ordersCollection.UpdateOneAsync(o => o.Id == orderId, update);

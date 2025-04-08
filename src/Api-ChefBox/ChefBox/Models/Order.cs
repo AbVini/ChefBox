@@ -25,6 +25,7 @@ public class Order
     public decimal TotalPrice { get; set; }
 
     [BsonElement("status")]
+    [BsonRepresentation(BsonType.String)]
     public OrderStatus Status { get; set; } = OrderStatus.PENDING;
 
     [BsonElement("createdAt")]

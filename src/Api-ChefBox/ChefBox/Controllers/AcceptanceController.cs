@@ -1,4 +1,4 @@
-using ChefBox.Models;
+using ChefBox.Models.Enums;
 using ChefBox.Services;
 using ChefBox.Utils;
 using Microsoft.AspNetCore.Authorization;
@@ -35,14 +35,11 @@ namespace ChefBox.Controllers
 
         [HttpPost("{orderId}/acceptOrder")]
         [Authorize(Roles = "CHEF")]
-        public async Task<IActionResult> AcceptOrder(string orderId, [FromBody] string status)
+        public async Task<IActionResult> AcceptOrder(string orderId, [FromBody] OrderStatus status)
         {
             var chefId = UserClaims.Id(User);
             if (string.IsNullOrEmpty(chefId))
                 return Unauthorized("Usuário não autenticado.");
-
-            if (status != "ACCEPTED" && status != "REJECTED")
-                return BadRequest("Status inválido. Use 'ACCEPTED' ou 'REJECTED'.");
 
             var result = await _acceptanceService.UpdateOrderStatus(orderId, chefId, status);
 
