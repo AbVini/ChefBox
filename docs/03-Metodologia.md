@@ -1,14 +1,30 @@
 
 # Metodologia
 
-<span style="color:red">Pré-requisitos: <a href="2-Especificação do Projeto.md"> Documentação de Especificação</a></span>
-
-Descreva aqui a metodologia de trabalho do grupo para atacar o problema. Definições sobre os ambiente de trabalho utilizados pela  equipe para desenvolver o projeto. Abrange a relação de ambientes utilizados, a estrutura para gestão do código fonte, além da definição do processo e ferramenta através dos quais a equipe se organiza (Gestão de Times).
+O desenvolvimento do software será realizado na plataforma GitHub. Nela, serão registradas as tarefas (issues) para cada requisito ou bug encontrado na aplicação. Para cada tarefa, será criada uma branch do código, que passará pelo processo de avaliação em um Pull Request (PR). Isso permitirá avaliar a qualidade do código e discutir se a solução proposta realmente atende ao requisito que a tarefa busca resolver. Dessa forma, é garantido um processo de desenvolvimento colaborativo e transparente. Também utilizaremos o framework Kanban para organizarmos a tarefa e nos dar uma visão geral do que foi feito, está em desenvolvimento e o que ainda tem de ser realizado. 
 
 ## Relação de Ambientes de Trabalho
 
-Os artefatos do projeto são desenvolvidos a partir de diversas plataformas e a relação dos ambientes com seu respectivo propósito deverá ser apresentada em uma tabela que especifica que detalha Ambiente, Plataforma e Link de Acesso. 
-Nota: Vide documento modelo do estudo de caso "Portal de Notícias" e defina também os ambientes e frameworks que serão utilizados no desenvolvimento de aplicações móveis.
+| LINGUAGEM / FRAMEWORK |
+|------------------------|
+| HTML                   |
+| CSS                    |
+| JavaScript             |
+| C#                     |
+| .NET                   |
+| React                  |
+| React Native           |
+| MongoDB                |
+
+### Ambientes, Plataformas e Links de Acesso
+
+| AMBIENTE               | PLATAFORMA         | LINK DE ACESSO                                                                                   |
+|------------------------|--------------------|--------------------------------------------------------------------------------------------------|
+| Repositório            | GitHub             | [GitHub](https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e4-chefbox-t1)       |
+| Gerenciamento do Projeto | GitHub Projects  | [Projects - Quadro](https://github.com/orgs/ICEI-PUC-Minas-PMV-ADS/projects/1661)                |
+| IDE                    | Visual Studio Code | VS Code                                                                                          |
+| Comunicação            | Teams, Whatsapp    | Teams e Whatsapp                                                                                 |
+
 
 ## Controle de Versão
 
@@ -48,15 +64,15 @@ Discuta como a configuração do projeto foi feita na ferramenta de versionament
 Apresente a divisão de papéis entre os membros do grupo.
 
 Exemplificação: A equipe utiliza metodologias ágeis, tendo escolhido o Scrum como base para definição do processo de desenvolvimento. A equipe está organizada da seguinte maneira:
-- Scrum Master: Felipe Domingos;
-- Product Owner: Rommel Carneiro;
-- Equipe de Desenvolvimento: Pedro Penna, Pedro Ivo, Rodrigo Richard;
-- Equipe de Design: Simone Nogueira.
+- Scrum Master: Carlos Roberto da Silva Júnior;
+- Product Owner: Rodolfo Iannazzo Querino da Silva;
+- Equipe de Desenvolvimento: Abraão Vinicius Vicentini, Carlos Roberto da Silva Júnior, Guilherme Radicchi Campos Lobato de Almeida, Laura Lanna Brandão, Rodolfo Iannazzo Querino da Silva, Thiago Pires Alves de Castro;
+- Equipe de Design: Thiago Pires Alves de Castro.
 
-> **Links Úteis**:
-> - [11 Passos Essenciais para Implantar Scrum no seu Projeto](https://mindmaster.com.br/scrum-11-passos/)
-> - [Scrum em 9 minutos](https://www.youtube.com/watch?v=XfvQWnRgxG0)
-> - [Os papéis do Scrum e a verdade sobre cargos nessa técnica](https://www.atlassian.com/br/agile/scrum/roles)
+Para acompanhar o andamento do projeto, a execução das tarefas e o status de desenvolvimento da solução, foi criado um quadro de backlogs no Projects do Github:
+
+![Projects](https://github.com/user-attachments/assets/fa56b0b8-dfed-4963-90ef-f48421cff7e9)
+
 
 ### Processo
 
@@ -74,14 +90,8 @@ Coloque  informações sobre detalhes da implementação do Scrum seguido pelo g
 
 As ferramentas empregadas no projeto são:
 
-- Editor de código.
-- Ferramentas de comunicação
-- Ferramentas de desenho de tela (_wireframing_)
+- Visual Studio - Editor de código.
+- WhatsApp e Teams - Ferramentas de comunicação
+- Figma - Ferramentas de desenho de tela (wireframing)
 
-O editor de código foi escolhido porque ele possui uma integração com o sistema de versão. As ferramentas de comunicação utilizadas possuem integração semelhante e por isso foram selecionadas. Por fim, para criar diagramas utilizamos essa ferramenta por melhor captar as necessidades da nossa solução.
-
-Liste quais ferramentas foram empregadas no desenvolvimento do projeto, justificando a escolha delas, sempre que possível.
- 
-> **Possíveis Ferramentas que auxiliarão no gerenciamento**: 
-> - [Slack](https://slack.com/)
-> - [Github](https://github.com/)
+O editor de código Visual Studio foi escolhido porque ele possui uma integração com o sistema de versão. As ferramentas de comunicação utilizadas WhatsApp e Teams possuem integração semelhante e por isso foram selecionadas. Por fim, para criar diagramas utilizamos essa ferramenta por melhor captar as necessidades da nossa solução, que é o Figma.
