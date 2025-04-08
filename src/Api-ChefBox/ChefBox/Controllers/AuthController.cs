@@ -1,6 +1,7 @@
 ﻿using ChefBox.Dtos;
 using ChefBox.Services;
 using ChefBox.Services.Auth;
+using ChefBox.Services.Users;
 using ChefBox.Utils;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;

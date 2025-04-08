@@ -5,6 +5,7 @@ using ChefBox.Models;
 using ChefBox.Services;
 using ChefBox.Services.Auth;
 using ChefBox.Services.Seeders;
+using ChefBox.Services.Users;
 using Microsoft.Extensions.Options;
 using Microsoft.OpenApi.Models;
 using MongoDB.Bson.Serialization;

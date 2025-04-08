@@ -1,6 +1,7 @@
 using ChefBox.Controllers.Shared;
 using ChefBox.Dtos;
 using ChefBox.Services;
+using ChefBox.Services.Users;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
