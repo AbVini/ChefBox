@@ -45,7 +45,7 @@ O **Azure App Service** processa as requisições enviadas pelo **API Management
 
 ### **Banco de Dados - Azure Cosmos DB for MongoDB**
 
-O **Azure Cosmos DB for MongoDB** será utilizado como principal banco de dados da aplicação, funcionando como um **wrapper compatível com MongoDB**. A utilização de um banco de dados **NoSQL** nos garante:
+O **Azure Cosmos DB for MongoDB** será utilizado como principal banco de dados da aplicação, funcionando como um **wrapper compatível com MongoDB**. A utilização de um banco de dados NoSQL nos garante flexibilidade, enquanto os **replicaSets** permitem uma arquitetura distribuída que aproveita o recurso de **Change Stream** para monitoramento em tempo real de alterações no banco de dados, além de possibilitar a separação estratégica de operações de inserção e consulta entre diferentes conjuntos de réplicas, otimizando o desempenho do sistema.
 
 - **Escalabilidade horizontal**, permitindo acomodar grandes volumes de dados sem perda de desempenho.
 - **Modelo flexível de documentos**, que se adapta bem ao dinamismo das informações manipuladas na plataforma.
@@ -84,21 +84,43 @@ Este documento descreve a estrutura e o esquema do banco de dados não relaciona
 
 ## Esquema do Banco de Dados
 
-### Coleção: users
+### Coleção: User
 
-Armazena as informações dos usuários do sistema.
+Armazena as informações dos usuários (chefs e clientes) do sistema.
 
 Estrutura do Documento
 
+
+
 ```Json
 {
-    "_id": "ObjectId('5f7e1bbf9b2a4f1a9c38b9a1')",
-    "name": "John Doe",
-    "email": "john.doe@example.com",
-    "passwordHash": "hash_da_senha",
-    "roles": ["admin", "user"],
-    "createdAt": "2024-08-29T10:00:00Z",
-    "updatedAt": "2024-08-29T12:00:00Z"
+  "_id":  "ObjectId('67e44f09505fdc8595ba1631')",
+  "name": "Leonardo Vilela Cardoso",
+  "email": "leonardo@chefbox.com.br",
+  "password": "",
+  "type": "CHEF",
+  "foodType": null,
+  "address": "Rua Rio Grande do Sul, 780 - Santo Agostinho, Belo Horizonte",
+  "city": "",
+  "about": "Chef especializado em culinária mineira contemporânea com mais de 15 anos de experiência. Formado pela Escola de Gastronomia de Belo Horizonte, busco trazer o melhor da comida caseira com um toque gourmet.",
+  "createdAt": "2025-03-26T19:01:29.136Z",
+  "updatedAt": "2025-04-09T18:58:22.586Z",
+  "isOpen": true,
+  "operatingHours": [
+    {
+      "_id": "ObjectId('67f6c34edf7f71f9f570b117')",
+      "dayOfWeek": "Sunday",
+      "openingTime": "08:00:00",
+      "closingTime": "18:30:00"
+    }
+  ],
+  "paymentInfo": [
+    {
+      "_id": "ObjectId('67f6b1644e4119a1bab9d065')",
+      "paymentType": "PIX",
+      "paymentKey": "11111111111"
+    }
+  ]
 }
 ```
 
@@ -107,104 +129,127 @@ Estrutura do Documento
 > - <strong>\_id:</strong> Identificador único do usuário gerado automaticamente pelo MongoDB.
 > - <strong>name:</strong> Nome completo do usuário.
 > - <strong>email:</strong> Endereço de email do usuário.
-> - <strong>passwordHash:</strong> Hash da senha do usuário.
-> - <strong>roles:</strong> Lista de papéis atribuídos ao usuário (por exemplo, admin, user).
+> - <strong>password:</strong> Hash da senha do usuário.
+> - <strong>type:</strong> Tipo do usuário (CHEF ou CUSTOMER).
+> - <strong>foodType:</strong> Especialidade de culinária do chef (Por exemplo: HEALTHY, VEGAN, etc).
+> - <strong>address:</strong> Endereço do usuário.
+> - <strong>about:</strong> Descrição das habilidades/pratos do chef.
+> - <strong>city:</strong> Cidade de residência do usuário.
 > - <strong>createdAt:</strong> Data e hora de criação do usuário.
 > - <strong>updatedAt:</strong> Data e hora da última atualização dos dados do usuário.
+> - <strong>isOpen</strong> Campo booleano que indica se o chef está aceitando pedidos.
+> - <strong>operatingHours</strong> Lista com os horários de funcionamento contendo os seguintes atributos:
+> - <strong>_id:</strong> Identificador da faixa de horário de funcionamento.
+> - <strong>dayOfWeek:</strong> Dia correspondente a faixa de horário de funcionamento.
+> - <strong>openingTime:</strong> Horário de início de funcionamento.
+> - <strong>closingTime:</strong> Horário de fim de funcionamento.
+> - <strong>paymentInfo:</strong> Lista de opções de pagamento aceitas pelo chef contendo os seguintes atributos:
+> - <strong>_id:</strong> Identificador da opção de pagamento.
+> - <strong>paymentType:</strong> Tipo de pagamento (Por exemplo: PIX).
+> - <strong>paymentKey:</strong> Valor da chave de pagamento (Por exemplo o valor da chave PIX)
 
-### Coleção: products
+### Coleção: Dish
+
+Armazena as informações referentes aos pratos de cada Chef.
+
+Estrutura do Documento
+
+```Json
+{
+    "_id": "ObjectId('5f7e1ccf9b2a4f1a9c38b9a2')",
+    "chefId": "ObjectId('67e44f09505fdc8595ba1631')",
+    "name": "Feijoada Tradicional Mineira",
+    "description": "Feijoada completa com todas as carnes (costela, lombo, linguiça, paio e carne seca), acompanha arroz branco, couve refogada, farofa, laranja e molho de pimenta caseiro.",
+    "price": 38.90,
+    "imageUrl": "https://minhasreceitinhas.com.br/wp-content/uploads/2022/09/feijoada-facil-300x300.jpg",
+    "createdAt": "2024-08-29T10:30:00Z",
+    "updatedAt": "2024-08-29T11:30:00Z"
+}
+```
+
+#### Descrição dos Campos
+
+> - <strong>\_id:</strong> Identificador único do prato gerado automaticamente pelo MongoDB.
+> - <strong>chefId</strong> Identificador único do chef que criou o prato.
+> - <strong>name:</strong> Nome do prato.
+> - <strong>description:</strong> Descrição detalhada do prato.
+> - <strong>price:</strong> Preço do prato.
+> - <strong>imageUrl:</strong> URL da imagem do prato.
+> - <strong>createdAt:</strong> Data e hora de criação do prato.
+> - <strong>updatedAt:</strong> Data e hora da última atualização dos dados do prato.
+
+### Coleção: Order
 
 Armazena as informações dos produtos disponíveis no sistema.
 
 ```Json
 {
     "_id": "ObjectId('5f7e1ccf9b2a4f1a9c38b9a2')",
-    "name": "Produto Exemplo",
-    "description": "Descrição detalhada do produto.",
-    "price": 99.99,
-    "category": "Categoria Exemplo",
-    "stock": 100,
+    "customerId": "ObjectId('67e44f09505fdc8595ba1631')",
+    "chefId": "ObjectId('67e44f09505fdc8595ba1631')",
+    "items": [
+      {
+         "dishId": "ObjectId('67e44f09505fdc8595ba1632')",
+         "quantity": 2
+      }
+    ]
+    "totalPrice": 77.80,
+    "status": "PENDING",
     "createdAt": "2024-08-29T10:30:00Z",
     "updatedAt": "2024-08-29T11:30:00Z"
+    "review": {
+         "rating": 5,
+         "comment": "A comida estava muito saborosa e veio em boa quantidade!",
+         "createdAt": "2025-04-09T19:52:08.278+00:00"
+    }
+    
 }
 ```
 
 #### Descrição dos Campos
 
 > - <strong>\_id:</strong> Identificador único do usuário gerado automaticamente pelo MongoDB.
-> - <strong>name:</strong> Nome completo do usuário.
-> - <strong>email:</strong> Endereço de email do usuário.
-> - <strong>passwordHash:</strong> Hash da senha do usuário.
-> - <strong>roles:</strong> Lista de papéis atribuídos ao usuário (por exemplo, admin, user).
-> - <strong>createdAt:</strong> Data e hora de criação do usuário.
-> - <strong>updatedAt:</strong> Data e hora da última atualização dos dados do usuário.
-
-### Coleção: products
-
-Armazena as informações dos produtos disponíveis no sistema.
-
-Estrutura do Documento
-
-```Json
-{
-    "_id": "ObjectId('5f7e1ccf9b2a4f1a9c38b9a2')",
-    "name": "Produto Exemplo",
-    "description": "Descrição detalhada do produto.",
-    "price": 99.99,
-    "category": "Categoria Exemplo",
-    "stock": 100,
-    "createdAt": "2024-08-29T10:30:00Z",
-    "updatedAt": "2024-08-29T11:30:00Z"
-}
-```
-
-#### Descrição dos Campos
-
-> - <strong>\_id:</strong> Identificador único do produto gerado automaticamente pelo MongoDB.
-> - <strong>name:</strong> Nome do produto.
-> - <strong>description:</strong> Descrição detalhada do produto.
-> - <strong>price:</strong> Preço do produto.
-> - <strong>category:</strong> Categoria à qual o produto pertence.
-> - <strong>stock:</strong> Quantidade de produtos em estoque.
-> - <strong>createdAt:</strong> Data e hora de criação do produto.
-> - <strong>updatedAt:</strong> Data e hora da última atualização dos dados do produto.
-
-### Coleção: orders
-
-Armazena as informações dos pedidos feitos pelos usuários.
-
-Estrutura do Documento
-
-```Json
-{
-    "_id": "ObjectId('5f7e1ddf9b2a4f1a9c38b9a3')",
-    "userId": "ObjectId('5f7e1bbf9b2a4f1a9c38b9a1')",
-    "products": [
-        {
-            "productId": "ObjectId('5f7e1ccf9b2a4f1a9c38b9a2')",
-            "quantity": 2,
-            "price": 99.99
-        }
-    ],
-    "totalPrice": 199.98,
-    "status": "pending",
-    "createdAt": "2024-08-29T11:00:00Z",
-    "updatedAt": "2024-08-29T11:30:00Z"
-}
-```
-
-#### Descrição dos Campos
-
-> - <strong>\_id:</strong> Identificador único do pedido gerado automaticamente pelo MongoDB.
-> - <strong>userId:</strong> Referência ao identificador do usuário que fez o pedido.
-> - <strong>products:</strong> Lista de produtos incluídos no pedido, cada um com:
-> - <strong>productId:</strong> Identificador do produto.
-> - <strong>quantity:</strong> Quantidade do produto pedido.
-> - <strong>price:</strong> Preço unitário do produto no momento do pedido.
-> - <strong>totalPrice:</strong> Preço total do pedido (soma de todos os itens).
-> - <strong>status:</strong> Status atual do pedido (por exemplo, pending, shipped, delivered).
+> - <strong>customerId:</strong> Identificador único do usuário que fez o pedido.
+> - <strong>chefId:</strong> Identificador único do chef que recebeu o pedido.
+> - <strong>items:</strong> Lista de pratos do pedido contendo os seguintes atributos:
+> - <strong>dishId:</strong> Identificador único do prato.
+> - <strong>quantity:</strong> Quantidade de pratos no pedido.
+> - <strong>totalPrice:</strong> Preço total do pedido, calculado a partir do preço da unitário do pratos vezes a quantidade.
+> - <strong>status:</strong> Status do pedido (Por exemplo: PENDING, OUT_FOR_DELIVERY, DELIVERED).
 > - <strong>createdAt:</strong> Data e hora de criação do pedido.
 > - <strong>updatedAt:</strong> Data e hora da última atualização dos dados do pedido.
+> - <strong>review:</strong> Objeto contendo atributos referentes a avaliação do pedido:
+> - <strong>rating:</strong> Nota da avaliação do pedido.
+> - <strong>comment:</strong> Comentário da avaliação do pedido.
+> - <strong>createdAt:</strong> Data e hora da avaliação do pedido.
+
+
+### Coleção: Notification
+
+Armazena as notificações enviadas para o usuário (CHEF ou CUSTOMER).
+
+Estrutura do Documento
+
+```Json
+{
+    "_id": "ObjectId('67f6c073df7f71f9f570b114')",
+    "userId": "ObjectId('67e44f09505fdc8595ba1631')",
+    "message": "Novo pedido recebido!",
+    "type": "NEW_ORDER",
+    "isRead": false,
+    "createdAt": "2024-08-29T11:00:00Z"
+}
+```
+
+#### Descrição dos Campos
+
+> - <strong>\_id:</strong> Identificador único da notificação gerado automaticamente pelo MongoDB.
+> - <strong>userId:</strong> Referência ao identificador do usuário que recebeu a notificação.
+> - <strong>message:</strong> Mensagem enviada para o usuário.
+> - <strong>type:</strong> Tipo de notificação enviada (NEW_ORDER, DELIVERED, etc).
+> - <strong>isRead:</strong> Variável booleana que armazena se a notificação já foi lida.
+> - <strong>createdAt:</strong> Data e hora de criação da notificação.
+
 
 ### Boas Práticas
 
