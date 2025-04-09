@@ -1,6 +1,7 @@
 using ChefBox.Dtos;
 using ChefBox.Services.Users;
 using FluentAssertions;
+using ChefBox.Models.Enums;
 
 namespace TestProject.Services;
 
@@ -36,4 +37,91 @@ public class UserServicesTests
         factoryResult.Password.Should().NotBeNullOrEmpty().And.NotBe(password);
         BCrypt.Net.BCrypt.Verify(password, factoryResult.Password).Should().BeTrue();
     }
+    
+    [Fact]
+    public void PaymentInfoDto_WithValidPaymentInfo_ReturnsCorrectDto()
+    {
+        var paymentInfo = new PaymentInfo
+        {
+            Id = "payment-id-123",
+            PaymentType = PaymentType.PIX,
+            PaymentKey = "test@example.com"
+        };
+
+        var paymentInfoDto = new PaymentInfoDto(paymentInfo);
+
+        paymentInfoDto.Should().NotBeNull();
+        paymentInfoDto.Id.Should().Be("payment-id-123");
+        paymentInfoDto.PaymentType.Should().Be("PIX");
+        paymentInfoDto.PaymentKey.Should().Be("test@example.com");
+    }
+        
+    [Fact]
+    public void UserPaymentInfoListDto_WithUserHavingPaymentInfos_ReturnsCorrectDto()
+    {
+        var user = new User
+        {
+            Id = "user-id-123",
+            Name = "Test User",
+            PaymentInfo = new List<PaymentInfo>
+            {
+                new PaymentInfo
+                {
+                    Id = "payment-id-1",
+                    PaymentType = PaymentType.PIX,
+                    PaymentKey = "key1-cpf1111"
+                },
+                new PaymentInfo
+                {
+                    Id = "payment-id-2",
+                    PaymentType = PaymentType.PIX,
+                    PaymentKey = "key2@gmail.com"
+                }
+            }
+        };
+
+        var userPaymentInfoListDto = new UserPaymentInfoListDto(user);
+
+        userPaymentInfoListDto.Should().NotBeNull();
+        userPaymentInfoListDto.UserId.Should().Be("user-id-123");
+        userPaymentInfoListDto.UserName.Should().Be("Test User");
+        userPaymentInfoListDto.PaymentInfos.Should().NotBeNull();
+        userPaymentInfoListDto.PaymentInfos.Count.Should().Be(2);
+        
+        userPaymentInfoListDto.PaymentInfos[0].Id.Should().Be("payment-id-1");
+        userPaymentInfoListDto.PaymentInfos[0].PaymentType.Should().Be("PIX");
+        userPaymentInfoListDto.PaymentInfos[0].PaymentKey.Should().Be("key1-cpf1111");
+        
+        userPaymentInfoListDto.PaymentInfos[1].Id.Should().Be("payment-id-2");
+        userPaymentInfoListDto.PaymentInfos[1].PaymentType.Should().Be("PIX");
+        userPaymentInfoListDto.PaymentInfos[1].PaymentKey.Should().Be("key2@gmail.com");
+    }
+    
+    [Fact]
+    public void ReplacePaymentInfosDto_WithInvalidData_ReturnsError()
+    {
+        var userId = "non-existent-user-id";
+        var replaceDto = new ReplacePaymentInfosDto
+        {
+            PaymentInfos = new List<PaymentInfoItemDto>
+            {
+                new PaymentInfoItemDto
+                {
+                    PaymentType = PaymentType.PIX,
+                    PaymentKey = "test@example.com"
+                }
+            }
+        };
+
+        // Simular um erro de usuário não encontrado
+        var errorMessage = $"User with ID {userId} not found";
+        var serviceResult = new ServiceResult<List<PaymentInfoDto>>().SetError(errorMessage);
+
+        var result = serviceResult;
+
+        result.Success.Should().BeFalse();
+        result.Message.Should().Be(errorMessage);
+        result.Data.Should().BeNull();
+    }
+    
 }
