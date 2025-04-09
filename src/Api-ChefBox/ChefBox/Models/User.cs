@@ -46,4 +46,22 @@ public class User
 
     [BsonElement("operatingHours")]
     public List<OperatingHours> OperatingHours { get; set; } = new List<OperatingHours>();
+    
+    [BsonElement("paymentInfo")]
+    public List<PaymentInfo> PaymentInfo { get; set; } = new List<PaymentInfo>();
+
+}
+
+public class PaymentInfo
+{
+    [BsonId]
+    [BsonRepresentation(BsonType.ObjectId)]
+    public string Id { get; set; } = string.Empty;
+    
+    [BsonElement("paymentType")]
+    [BsonRepresentation(BsonType.String)]
+    public PaymentType PaymentType { get; set; }
+    
+    [BsonElement("paymentKey")]
+    public string PaymentKey { get; set; } = string.Empty;
 }
