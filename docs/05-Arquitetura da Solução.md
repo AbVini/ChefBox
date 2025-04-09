@@ -45,7 +45,7 @@ O **Azure App Service** processa as requisições enviadas pelo **API Management
 
 ### **Banco de Dados - Azure Cosmos DB for MongoDB**
 
-O **Azure Cosmos DB for MongoDB** será utilizado como principal banco de dados da aplicação, funcionando como um **wrapper compatível com MongoDB**. A utilização de um banco de dados NoSQL nos garante flexibilidade, enquanto os replicaSets permitem uma arquitetura distribuída que aproveita o recurso de Change Stream para monitoramento em tempo real de alterações no banco de dados, além de possibilitar a separação estratégica de operações de inserção e consulta entre diferentes conjuntos de réplicas, otimizando o desempenho do sistema.
+O **Azure Cosmos DB for MongoDB** será utilizado como principal banco de dados da aplicação, funcionando como um **wrapper compatível com MongoDB**. A utilização de um banco de dados NoSQL nos garante flexibilidade, enquanto os **replicaSets** permitem uma arquitetura distribuída que aproveita o recurso de **Change Stream** para monitoramento em tempo real de alterações no banco de dados, além de possibilitar a separação estratégica de operações de inserção e consulta entre diferentes conjuntos de réplicas, otimizando o desempenho do sistema.
 
 - **Escalabilidade horizontal**, permitindo acomodar grandes volumes de dados sem perda de desempenho.
 - **Modelo flexível de documentos**, que se adapta bem ao dinamismo das informações manipuladas na plataforma.
