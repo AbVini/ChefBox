@@ -42,5 +42,36 @@ namespace ChefBox.Controllers
 
             return Ok(new { message = "Horários e status atualizados com sucesso." });
         }
+        
+        [HttpPut("update-payment-infos")]
+        [Authorize(Roles = "CHEF")]
+        public async Task<IActionResult> ReplacePaymentInfos(
+            string userId, 
+            [FromBody] UpdatePaymentInfosDto updatePaymentInfosDto)
+        {
+            if (!ModelState.IsValid)
+                return BadRequest(ModelState);
+
+            var result = await _userService.UpdatePaymentInfosAsync(userId, updatePaymentInfosDto);
+            
+            if (!result.Success)
+                return BadRequest(result.GetErroResult());
+            
+            return Ok(result.Data);
+        }
+        
+    [HttpGet("get-payment-infos")]
+    [Authorize(Roles = "CHEF")]
+    public async Task<IActionResult> GetPaymentInfos(string userId)
+    {
+        var result = await _userService.GetPaymentInfosByUserIdAsync(userId);
+        
+        if (!result.Success)
+            return NotFound(result.GetErroResult());
+            
+        return Ok(result.Data);
     }
+    }
+    
+    
 }
