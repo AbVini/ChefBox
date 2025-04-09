@@ -1,6 +1,7 @@
 using ChefBox.Configurations;
 using ChefBox.Hubs;
 using ChefBox.Models;
+using ChefBox.Models.Enums;
 using Microsoft.AspNetCore.SignalR;
 using Microsoft.Extensions.Options;
 using MongoDB.Bson;

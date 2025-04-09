@@ -1,8 +1,9 @@
 using MongoDB.Bson;
 using MongoDB.Bson.Serialization.Attributes;
+using ChefBox.Models.Enums;
+
 
 namespace ChefBox.Models;
-
 public class Order
 {
     [BsonId]
@@ -24,6 +25,7 @@ public class Order
     public decimal TotalPrice { get; set; }
 
     [BsonElement("status")]
+    [BsonRepresentation(BsonType.String)]
     public OrderStatus Status { get; set; } = OrderStatus.PENDING;
 
     [BsonElement("createdAt")]
@@ -62,11 +64,3 @@ public class Review
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
 }
 
-public enum OrderStatus
-{
-    PENDING,
-    ACCEPTED,
-    REJECTED,
-    OUT_FOR_DELIVERY,
-    DELIVERED,
-}

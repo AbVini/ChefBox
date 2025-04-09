@@ -24,6 +24,20 @@ BsonSerializer.RegisterSerializer(typeof(ChangeStreamDocument<Order>), new Chang
 
 JwtBuilderConfig.Apply(builder);
 
+builder.Services.AddSingleton<IMongoClient>(sp =>
+{
+    var settings = sp.GetRequiredService<IOptions<MongoDbSettings>>().Value;
+    return new MongoClient(settings.ConnectionString);
+});
+
+builder.Services.AddSingleton(sp =>
+{
+    var client = sp.GetRequiredService<IMongoClient>();
+    var settings = sp.GetRequiredService<IOptions<MongoDbSettings>>().Value;
+    var database = client.GetDatabase(settings.DatabaseName);
+    return database.GetCollection<Order>("Order");
+});
+
 builder.Services.AddSingleton<VersaoService>();
 builder.Services.AddSingleton<UserService>();
 builder.Services.AddSingleton<AuthService>();
@@ -34,6 +48,7 @@ builder.Services.AddSingleton<OrderService>();
 builder.Services.AddSingleton<SearchService>();
 builder.Services.AddScoped<SpecialOfferService>();
 builder.Services.AddSingleton<NotificationService>();
+builder.Services.AddSingleton<AcceptanceService>();
 builder.Services.AddHostedService<NotificationBackgroundService>();
 builder.Services.AddHostedService<ExpiredOfferCleanupService>();
 builder.Services.AddSignalR();

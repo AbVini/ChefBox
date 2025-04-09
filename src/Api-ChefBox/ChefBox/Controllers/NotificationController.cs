@@ -2,6 +2,7 @@ using ChefBox.Configurations;
 using ChefBox.Controllers.Shared;
 using ChefBox.Dtos;
 using ChefBox.Models;
+using ChefBox.Models.Enums;
 using ChefBox.Services;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Options;

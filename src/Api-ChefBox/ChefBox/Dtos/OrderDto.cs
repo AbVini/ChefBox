@@ -1,4 +1,5 @@
 ﻿using ChefBox.Models;
+using ChefBox.Models.Enums; 
 using System.ComponentModel.DataAnnotations;
 
 namespace ChefBox.Dtos;
@@ -27,4 +28,16 @@ public class OrderItemDto
 
     [Range(1, int.MaxValue, ErrorMessage = "A quantidade deve ser maior que zero.")]
     public int Quantity { get; set; }
+}
+
+public class OrderDto
+{
+    public string Id { get; set; }
+    public string CustomerId { get; set; }
+    public string ChefId { get; set; }
+    public List<OrderItemDto> Items { get; set; }
+    public decimal TotalPrice { get; set; }
+    public OrderStatus Status { get; set; } // Uso corrigido
+    public DateTime CreatedAt { get; set; }
+    public DateTime UpdatedAt { get; set; }
 }
