@@ -2,6 +2,8 @@ using ChefBox.Dtos;
 using ChefBox.Services.Users;
 using FluentAssertions;
 using ChefBox.Models.Enums;
+using ChefBox.Services;
+using ChefBox.Models;
 
 namespace TestProject.Services;
 
@@ -101,7 +103,7 @@ public class UserServicesTests
     public void ReplacePaymentInfosDto_WithInvalidData_ReturnsError()
     {
         var userId = "non-existent-user-id";
-        var replaceDto = new ReplacePaymentInfosDto
+        var replaceDto = new
         {
             PaymentInfos = new List<PaymentInfoItemDto>
             {
