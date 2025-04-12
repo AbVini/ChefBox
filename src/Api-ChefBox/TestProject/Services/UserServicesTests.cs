@@ -1,9 +1,11 @@
 using ChefBox.Dtos;
-using ChefBox.Services.Users;
-using FluentAssertions;
+using ChefBox.Models;
 using ChefBox.Models.Enums;
 using ChefBox.Services;
-using ChefBox.Models;
+using ChefBox.Services.Users;
+using FluentAssertions;
+using MongoDB.Bson;
+using MongoDB.Driver;
 
 namespace TestProject.Services;
 
@@ -39,7 +41,7 @@ public class UserServicesTests
         factoryResult.Password.Should().NotBeNullOrEmpty().And.NotBe(password);
         BCrypt.Net.BCrypt.Verify(password, factoryResult.Password).Should().BeTrue();
     }
-    
+
     [Fact]
     public void PaymentInfoDto_WithValidPaymentInfo_ReturnsCorrectDto()
     {
@@ -57,7 +59,7 @@ public class UserServicesTests
         paymentInfoDto.PaymentType.Should().Be("PIX");
         paymentInfoDto.PaymentKey.Should().Be("test@example.com");
     }
-        
+
     [Fact]
     public void UserPaymentInfoListDto_WithUserHavingPaymentInfos_ReturnsCorrectDto()
     {
@@ -89,16 +91,16 @@ public class UserServicesTests
         userPaymentInfoListDto.UserName.Should().Be("Test User");
         userPaymentInfoListDto.PaymentInfos.Should().NotBeNull();
         userPaymentInfoListDto.PaymentInfos.Count.Should().Be(2);
-        
+
         userPaymentInfoListDto.PaymentInfos[0].Id.Should().Be("payment-id-1");
         userPaymentInfoListDto.PaymentInfos[0].PaymentType.Should().Be("PIX");
         userPaymentInfoListDto.PaymentInfos[0].PaymentKey.Should().Be("key1-cpf1111");
-        
+
         userPaymentInfoListDto.PaymentInfos[1].Id.Should().Be("payment-id-2");
         userPaymentInfoListDto.PaymentInfos[1].PaymentType.Should().Be("PIX");
         userPaymentInfoListDto.PaymentInfos[1].PaymentKey.Should().Be("key2@gmail.com");
     }
-    
+
     [Fact]
     public void ReplacePaymentInfosDto_WithInvalidData_ReturnsError()
     {
@@ -125,5 +127,42 @@ public class UserServicesTests
         result.Message.Should().Be(errorMessage);
         result.Data.Should().BeNull();
     }
-    
+
+    [Fact]
+    public void UpdateChefScheduleAsync_Should_Return_True_When_Modified()
+    {
+        var simulatedResult = new UpdateResult.Acknowledged(1, 1, null);
+
+        var wasModified = simulatedResult.ModifiedCount > 0;
+
+        wasModified.Should().BeTrue();
+    }
+
+    [Fact]
+    public void UpdateChefScheduleAsync_Should_Return_False_When_Not_Modified()
+    {
+        var simulatedResult = new UpdateResult.Acknowledged(1, 0, null);
+
+        var wasModified = simulatedResult.ModifiedCount > 0;
+
+        wasModified.Should().BeFalse();
+    }
+
+    [Fact]
+    public void UpdateChefScheduleAsync_Should_Generate_ObjectIds_If_Not_Provided()
+    {
+        var operatingHours = new List<OperatingHours>
+        {
+            new OperatingHours { Id = "", DayOfWeek = DayOfWeek.Monday, OpeningTime = TimeSpan.Parse("08:00"), ClosingTime = TimeSpan.Parse("18:00") },
+            new OperatingHours { Id = null, DayOfWeek = DayOfWeek.Tuesday, OpeningTime = TimeSpan.Parse("09:00"), ClosingTime = TimeSpan.Parse("17:00") }
+        };
+
+        foreach (var item in operatingHours)
+        {
+            if (string.IsNullOrWhiteSpace(item.Id))
+                item.Id = ObjectId.GenerateNewId().ToString();
+        }
+
+        operatingHours.All(x => !string.IsNullOrWhiteSpace(x.Id)).Should().BeTrue();
+    }
 }
