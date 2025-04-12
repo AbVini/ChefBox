@@ -5,6 +5,8 @@ using FluentAssertions;
 using System.Collections.Generic;
 using Xunit;
 
+namespace TestProject.Services;
+
 public class SearchServiceTests
 {
     [Fact]
@@ -12,10 +14,10 @@ public class SearchServiceTests
     {
         // Arrange
         var chefs = new List<User>
-        {
-            new User { Name = "Chef Jose", Type = "CHEF", FoodType = FoodType.BRAZILIAN, City = "Rio de Janeiro" },
-            new User { Name = "Chef Maria", Type = "CHEF", FoodType = FoodType.VEGAN, City = "Brasilia" }
-        };
+    {
+        new User { Name = "Chef Jose", Type = "CHEF", FoodType = FoodType.BRAZILIAN, City = "Rio de Janeiro" },
+        new User { Name = "Chef Maria", Type = "CHEF", FoodType = FoodType.VEGAN, City = "Brasilia" }
+    };
 
         var serviceResult = new ServiceResult<IEnumerable<User>>();
         serviceResult.SetSuccess(chefs);
@@ -50,10 +52,10 @@ public class SearchServiceTests
     {
         // Arrange
         var dishes = new List<Dish>
-        {
-            new Dish { Name = "Feijoada", FoodType = FoodType.BRAZILIAN },
-            new Dish { Name = "Salada", FoodType = FoodType.HEALTHY }
-        };
+    {
+        new Dish { Name = "Feijoada", FoodType = FoodType.BRAZILIAN },
+        new Dish { Name = "Salada", FoodType = FoodType.HEALTHY }
+    };
 
         var serviceResult = new ServiceResult<IEnumerable<Dish>>();
         serviceResult.SetSuccess(dishes);

@@ -3,7 +3,7 @@ using ChefBox.Services;
 using FluentAssertions;
 using System;
 
-namespace TestProject;
+namespace TestProject.Services;
 
 public class DishServiceTests
 {
