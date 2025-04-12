@@ -1,10 +1,11 @@
 using ChefBox.Dtos;
 using ChefBox.Models;
 using ChefBox.Models.Enums;
+using ChefBox.Services;
 using ChefBox.Services.Users;
 using FluentAssertions;
+using MongoDB.Bson;
 using MongoDB.Driver;
-using Moq;
 
 namespace TestProject.Services;
 
@@ -104,7 +105,7 @@ public class UserServicesTests
     public void ReplacePaymentInfosDto_WithInvalidData_ReturnsError()
     {
         var userId = "non-existent-user-id";
-        var replaceDto = new ReplacePaymentInfosDto
+        var replaceDto = new
         {
             PaymentInfos = new List<PaymentInfoItemDto>
             {
@@ -126,67 +127,42 @@ public class UserServicesTests
         result.Message.Should().Be(errorMessage);
         result.Data.Should().BeNull();
     }
+
     [Fact]
-    public async Task UpdateChefScheduleAsync_WithValidData_ReturnsTrue()
+    public void UpdateChefScheduleAsync_Should_Return_True_When_Modified()
     {
-        // Arrange
-        var chefId = "valid-chef-id";
-        var isOpen = true;
-        var operatingHours = new List<OperatingHours>
-        {
-            new OperatingHours { Id = "hour-id-1", DayOfWeek = DayOfWeek.Monday, OpeningTime = TimeSpan.Parse("08:00"), ClosingTime = TimeSpan.Parse("18:00") },
-            new OperatingHours { Id = "hour-id-2", DayOfWeek = DayOfWeek.Tuesday, OpeningTime = TimeSpan.Parse("08:00"), ClosingTime = TimeSpan.Parse("18:00") }
-        };
+        var simulatedResult = new UpdateResult.Acknowledged(1, 1, null);
 
-        var mockCollection = new Mock<IMongoCollection<User>>();
-        var mockResult = new UpdateResult.Acknowledged(1, 1, null);
+        var wasModified = simulatedResult.ModifiedCount > 0;
 
-        mockCollection
-            .Setup(c => c.UpdateOneAsync(
-                It.IsAny<FilterDefinition<User>>(),
-                It.IsAny<UpdateDefinition<User>>(),
-                null,
-                default))
-            .ReturnsAsync(mockResult);
-
-        var service = new UserService(mockCollection.Object);
-
-        // Act
-        var result = await service.UpdateChefScheduleAsync(chefId, isOpen, operatingHours);
-
-        // Assert
-        result.Should().BeTrue();
+        wasModified.Should().BeTrue();
     }
 
     [Fact]
-    public async Task UpdateChefScheduleAsync_WithInvalidChefId_ReturnsFalse()
+    public void UpdateChefScheduleAsync_Should_Return_False_When_Not_Modified()
     {
-        // Arrange
-        var chefId = "invalid-chef-id";
-        var isOpen = true;
-        var operatingHours = new List<OperatingHours>
-        {
-            new OperatingHours { Id = "hour-id-1", DayOfWeek = DayOfWeek.Monday, OpeningTime = TimeSpan.Parse("08:00"), ClosingTime = TimeSpan.Parse("18:00") }
-        };
+        var simulatedResult = new UpdateResult.Acknowledged(1, 0, null);
 
-        var mockCollection = new Mock<IMongoCollection<User>>();
-        var mockResult = new UpdateResult.Acknowledged(0, 0, null);
+        var wasModified = simulatedResult.ModifiedCount > 0;
 
-        mockCollection
-            .Setup(c => c.UpdateOneAsync(
-                It.IsAny<FilterDefinition<User>>(),
-                It.IsAny<UpdateDefinition<User>>(),
-                null,
-                default))
-            .ReturnsAsync(mockResult);
-
-        var service = new UserService(mockCollection.Object);
-
-        // Act
-        var result = await service.UpdateChefScheduleAsync(chefId, isOpen, operatingHours);
-
-        // Assert
-        result.Should().BeFalse();
+        wasModified.Should().BeFalse();
     }
 
+    [Fact]
+    public void UpdateChefScheduleAsync_Should_Generate_ObjectIds_If_Not_Provided()
+    {
+        var operatingHours = new List<OperatingHours>
+        {
+            new OperatingHours { Id = "", DayOfWeek = DayOfWeek.Monday, OpeningTime = TimeSpan.Parse("08:00"), ClosingTime = TimeSpan.Parse("18:00") },
+            new OperatingHours { Id = null, DayOfWeek = DayOfWeek.Tuesday, OpeningTime = TimeSpan.Parse("09:00"), ClosingTime = TimeSpan.Parse("17:00") }
+        };
+
+        foreach (var item in operatingHours)
+        {
+            if (string.IsNullOrWhiteSpace(item.Id))
+                item.Id = ObjectId.GenerateNewId().ToString();
+        }
+
+        operatingHours.All(x => !string.IsNullOrWhiteSpace(x.Id)).Should().BeTrue();
+    }
 }

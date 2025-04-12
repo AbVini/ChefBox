@@ -5,6 +5,8 @@ using FluentAssertions;
 using System.Collections.Generic;
 using Xunit;
 
+namespace TestProject.Services;
+
 public class AcceptanceServiceTests
 {
     [Fact]
@@ -12,10 +14,10 @@ public class AcceptanceServiceTests
     {
         // Arrange
         var orders = new List<Order>
-        {
-            new Order { Id = "order1", ChefId = "chef123", Status = OrderStatus.PENDING },
-            new Order { Id = "order2", ChefId = "chef123", Status = OrderStatus.PENDING }
-        };
+    {
+        new Order { Id = "order1", ChefId = "chef123", Status = OrderStatus.PENDING },
+        new Order { Id = "order2", ChefId = "chef123", Status = OrderStatus.PENDING }
+    };
 
         var serviceResult = new ServiceResult<List<Order>>();
         serviceResult.SetSuccess(orders);
