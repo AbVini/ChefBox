@@ -29,7 +29,7 @@ public class OrderService
             .ToListAsync();
 
         if (orders == null || orders.Count == 0)
-            return result.SetError("Nenhum pedido encontrado. " + customerId + " " + orders);
+            return result.SetError("Nenhum pedido encontrado. ");
 
         return result.SetSuccess(orders);
     }
@@ -166,7 +166,7 @@ public class OrderService
         if (order == null)
             return result.SetError("Pedido não encontrado.");
 
-        if (order.Status != OrderStatus.PENDING) 
+        if (order.Status != OrderStatus.PENDING)
             return result.SetError("Somente pedidos com status 'PENDING' podem ser modificados.");
 
         var itemToRemove = order.Items.FirstOrDefault(i => i.DishId == dishId);

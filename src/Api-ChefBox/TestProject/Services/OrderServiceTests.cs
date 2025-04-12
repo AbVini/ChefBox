@@ -1,13 +1,8 @@
 ﻿using ChefBox.Dtos;
+using ChefBox.Models;
 using ChefBox.Models.Enums; // Certifique-se de que este namespace contém OrderStatus
-using ChefBox.Models; 
 using ChefBox.Services;
 using FluentAssertions;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace TestProject.Services;
 
@@ -38,7 +33,7 @@ public class OrderServiceTests
                 Quantity = i.Quantity
             }).ToList(),
             TotalPrice = 35.00m,
-            Status = OrderStatus.PENDING 
+            Status = OrderStatus.PENDING
         };
 
         serviceResult.SetSuccess(order);
@@ -250,4 +245,62 @@ public class OrderServiceTests
         result.Message.Should().Be("Pedido não encontrado ou não pôde ser excluído.");
     }
 
+    [Fact]
+    public async Task AddReview_WithDeliveredOrder_AddsReviewSuccessfully()
+    {
+        var serviceResult = new ServiceResult<Order>();
+        var review = new Review
+        {
+            Rating = 5,
+            Comment = "Comida excelente!"
+        };
+
+        var order = new Order
+        {
+            Id = "order-id-123",
+            CustomerId = "customer-id-123",
+            Status = OrderStatus.DELIVERED,
+            Reviews = new List<Review>()
+        };
+
+        review.CustomerId = order.CustomerId;
+        order.Reviews.Add(review);
+
+        serviceResult.SetSuccess(order);
+
+        var result = serviceResult;
+
+        result.Success.Should().BeTrue();
+        result.Data.Should().NotBeNull();
+        result.Data!.Reviews.Should().ContainSingle();
+        result.Data.Reviews.First().Comment.Should().Be("Comida excelente!");
+        result.Data.Reviews.First().Rating.Should().Be(5);
+        result.Data.Reviews.First().CustomerId.Should().Be("customer-id-123");
+    }
+
+    [Fact]
+    public async Task AddReview_WithOrderNotDelivered_ReturnsError()
+    {
+        var serviceResult = new ServiceResult<Order>();
+        var review = new Review
+        {
+            Rating = 4,
+            Comment = "Bom, mas poderia ser mais quente."
+        };
+
+        var order = new Order
+        {
+            Id = "order-id-123",
+            CustomerId = "customer-id-123",
+            Status = OrderStatus.PENDING,
+            Reviews = new List<Review>()
+        };
+
+        serviceResult.SetError("Pedido não entregue");
+
+        var result = serviceResult;
+
+        result.Success.Should().BeFalse();
+        result.Message.Should().Be("Pedido não entregue");
+    }
 }

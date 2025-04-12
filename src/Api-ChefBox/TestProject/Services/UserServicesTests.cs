@@ -1,7 +1,10 @@
 using ChefBox.Dtos;
+using ChefBox.Models;
+using ChefBox.Models.Enums;
 using ChefBox.Services.Users;
 using FluentAssertions;
-using ChefBox.Models.Enums;
+using MongoDB.Driver;
+using Moq;
 
 namespace TestProject.Services;
 
@@ -37,7 +40,7 @@ public class UserServicesTests
         factoryResult.Password.Should().NotBeNullOrEmpty().And.NotBe(password);
         BCrypt.Net.BCrypt.Verify(password, factoryResult.Password).Should().BeTrue();
     }
-    
+
     [Fact]
     public void PaymentInfoDto_WithValidPaymentInfo_ReturnsCorrectDto()
     {
@@ -55,7 +58,7 @@ public class UserServicesTests
         paymentInfoDto.PaymentType.Should().Be("PIX");
         paymentInfoDto.PaymentKey.Should().Be("test@example.com");
     }
-        
+
     [Fact]
     public void UserPaymentInfoListDto_WithUserHavingPaymentInfos_ReturnsCorrectDto()
     {
@@ -87,16 +90,16 @@ public class UserServicesTests
         userPaymentInfoListDto.UserName.Should().Be("Test User");
         userPaymentInfoListDto.PaymentInfos.Should().NotBeNull();
         userPaymentInfoListDto.PaymentInfos.Count.Should().Be(2);
-        
+
         userPaymentInfoListDto.PaymentInfos[0].Id.Should().Be("payment-id-1");
         userPaymentInfoListDto.PaymentInfos[0].PaymentType.Should().Be("PIX");
         userPaymentInfoListDto.PaymentInfos[0].PaymentKey.Should().Be("key1-cpf1111");
-        
+
         userPaymentInfoListDto.PaymentInfos[1].Id.Should().Be("payment-id-2");
         userPaymentInfoListDto.PaymentInfos[1].PaymentType.Should().Be("PIX");
         userPaymentInfoListDto.PaymentInfos[1].PaymentKey.Should().Be("key2@gmail.com");
     }
-    
+
     [Fact]
     public void ReplacePaymentInfosDto_WithInvalidData_ReturnsError()
     {
@@ -123,5 +126,67 @@ public class UserServicesTests
         result.Message.Should().Be(errorMessage);
         result.Data.Should().BeNull();
     }
-    
+    [Fact]
+    public async Task UpdateChefScheduleAsync_WithValidData_ReturnsTrue()
+    {
+        // Arrange
+        var chefId = "valid-chef-id";
+        var isOpen = true;
+        var operatingHours = new List<OperatingHours>
+        {
+            new OperatingHours { Id = "hour-id-1", DayOfWeek = DayOfWeek.Monday, OpeningTime = TimeSpan.Parse("08:00"), ClosingTime = TimeSpan.Parse("18:00") },
+            new OperatingHours { Id = "hour-id-2", DayOfWeek = DayOfWeek.Tuesday, OpeningTime = TimeSpan.Parse("08:00"), ClosingTime = TimeSpan.Parse("18:00") }
+        };
+
+        var mockCollection = new Mock<IMongoCollection<User>>();
+        var mockResult = new UpdateResult.Acknowledged(1, 1, null);
+
+        mockCollection
+            .Setup(c => c.UpdateOneAsync(
+                It.IsAny<FilterDefinition<User>>(),
+                It.IsAny<UpdateDefinition<User>>(),
+                null,
+                default))
+            .ReturnsAsync(mockResult);
+
+        var service = new UserService(mockCollection.Object);
+
+        // Act
+        var result = await service.UpdateChefScheduleAsync(chefId, isOpen, operatingHours);
+
+        // Assert
+        result.Should().BeTrue();
+    }
+
+    [Fact]
+    public async Task UpdateChefScheduleAsync_WithInvalidChefId_ReturnsFalse()
+    {
+        // Arrange
+        var chefId = "invalid-chef-id";
+        var isOpen = true;
+        var operatingHours = new List<OperatingHours>
+        {
+            new OperatingHours { Id = "hour-id-1", DayOfWeek = DayOfWeek.Monday, OpeningTime = TimeSpan.Parse("08:00"), ClosingTime = TimeSpan.Parse("18:00") }
+        };
+
+        var mockCollection = new Mock<IMongoCollection<User>>();
+        var mockResult = new UpdateResult.Acknowledged(0, 0, null);
+
+        mockCollection
+            .Setup(c => c.UpdateOneAsync(
+                It.IsAny<FilterDefinition<User>>(),
+                It.IsAny<UpdateDefinition<User>>(),
+                null,
+                default))
+            .ReturnsAsync(mockResult);
+
+        var service = new UserService(mockCollection.Object);
+
+        // Act
+        var result = await service.UpdateChefScheduleAsync(chefId, isOpen, operatingHours);
+
+        // Assert
+        result.Should().BeFalse();
+    }
+
 }
