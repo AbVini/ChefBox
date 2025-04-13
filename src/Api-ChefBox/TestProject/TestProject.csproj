@@ -24,8 +24,4 @@
         <ProjectReference Include="..\ChefBox\ChefBox.csproj" />
     </ItemGroup>
 
-    <ItemGroup>
-      <Folder Include="Dtos\" />
-    </ItemGroup>
-
 </Project>
