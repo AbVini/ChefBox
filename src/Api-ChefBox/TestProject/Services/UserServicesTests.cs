@@ -43,6 +43,64 @@ public class UserServicesTests
     }
 
     [Fact]
+    public void Handle_ShouldCreateUserWithCorrectProperties()
+    {
+        // Arrange
+        var dto = new CreateUserDto
+        {
+            Name = "John Doe",
+            Email = "john.doe@example.com",
+            Password = "securePassword123",
+            Address = "123 Main St",
+            About = "Software Developer"
+        };
+            
+        var userType = "Customer";
+        var expectedHashPattern = "$2a$";
+
+        // Act
+        var result = CreateUserFactory.Handle(dto, userType);
+
+        // Assert
+        Assert.NotNull(result);
+        Assert.Equal(dto.Name, result.Name);
+        Assert.Equal(dto.Email, result.Email);
+        Assert.StartsWith(expectedHashPattern, result.Password);
+        Assert.Equal(dto.Address, result.Address);
+        Assert.Equal(dto.About, result.About);
+        Assert.Equal(userType, result.Type);
+        Assert.NotEqual(default(DateTime), result.CreatedAt);
+        Assert.NotEqual(default(DateTime), result.UpdatedAt);
+        Assert.Equal(result.CreatedAt, result.UpdatedAt); 
+    }
+    
+    [Fact]
+    public void Handle_ShouldSetCurrentUtcTimeForTimestamps()
+    {
+        // Arrange
+        var dto = new CreateUserDto
+        {
+            Name = "Test User",
+            Email = "test@example.com",
+            Password = "password",
+            Address = null,
+            About = null
+        };
+            
+        var userType = "Admin";
+        var testStartTime = DateTime.UtcNow;
+
+        // Act
+        var result = CreateUserFactory.Handle(dto, userType);
+
+        // Assert
+        Assert.True(result.CreatedAt >= testStartTime);
+        Assert.True(result.UpdatedAt >= testStartTime);
+        Assert.Equal(DateTimeKind.Utc, result.CreatedAt.Kind);
+        Assert.Equal(DateTimeKind.Utc, result.UpdatedAt.Kind);
+    }
+    
+    [Fact]
     public void PaymentInfoDto_WithValidPaymentInfo_ReturnsCorrectDto()
     {
         var paymentInfo = new PaymentInfo
