@@ -285,9 +285,42 @@ Entregar um arquivo banco.sql contendo os scripts de criação das tabelas do ba
 
 ## Tecnologias Utilizadas
 
-Descreva aqui qual(is) tecnologias você vai usar para resolver o seu problema, ou seja, implementar a sua solução. Liste todas as tecnologias envolvidas, linguagens a serem utilizadas, serviços web, frameworks, bibliotecas, IDEs de desenvolvimento, e ferramentas.
+Para a implementação da solução, foi adotado um conjunto de tecnologias modernas e amplamente utilizadas no mercado, divididas entre backend e frontend, além de ferramentas auxiliares de desenvolvimento.
 
-Apresente também uma figura explicando como as tecnologias estão relacionadas ou como uma interação do usuário com o sistema vai ser conduzida, por onde ela passa até retornar uma resposta ao usuário.
+
+*Backend*
+
+- Linguagem: C#
+
+- Framework: .NET (ASP.NET Core)
+
+- Banco de Dados: MongoDB (NoSQL, orientado a documentos)
+
+- Containerização: Docker (facilitando o deploy e padronização do ambiente)
+
+- IDE: Visual Studio (para desenvolvimento e depuração)
+
+Essas tecnologias permitem a criação de uma API robusta, segura e escalável, que se comunica com o banco de dados MongoDB e é exposta via endpoints RESTful.
+
+
+*Frontend*
+
+- Linguagem: TypeScript
+
+- Framework: React (utilizando hooks e react-router para navegação)
+
+- Estilização: Tailwind CSS (framework utilitário de CSS)
+
+- UI Components: shadcn/ui (biblioteca de componentes acessível e estilizada)
+
+- Empacotador e Servidor de Desenvolvimento: Vite (rápido e moderno)
+
+- IDE: Visual Studio Code
+
+Essas tecnologias juntas permitem uma interface responsiva, rápida e moderna, garantindo uma boa experiência ao usuário.
+
+![image](https://github.com/user-attachments/assets/11eb7333-0067-470a-952c-68f876011c28)
+
 
 ## Hospedagem
 
