@@ -11,9 +11,9 @@ import {
 
 export function NavMain({
   items,
-  title
+  title,
 }: {
-  title: string,
+  title: string;
   items: {
     title: string;
     url: string;
@@ -29,14 +29,15 @@ export function NavMain({
           {items.map((item) => (
             <SidebarMenuItem
               key={item.title}
-              className="flex items-center gap-1"
+              className="flex items-center gap-1 hover:bg-[#DD2628]/10"
             >
-              {item.icon && <item.icon size={24} className="ml-5" />}
-
               <SidebarMenuButton
                 tooltip={item.title}
-                className="py-6 px-2 font-semibold"
+                className="py-6 px-2 font-semibold hover:bg-transparent text-lg"
               >
+                {item.icon && (
+                  <item.icon color="#888888" />
+                )}
                 <span>{item.title}</span>
               </SidebarMenuButton>
             </SidebarMenuItem>
