@@ -1,10 +1,10 @@
-import { Home } from "@/pages/home";
+import Page from "@/app/dashboard/page";
 import { Routes, Route } from "react-router";
 
 export function AppRoutes() {
 return (
   <Routes>
-    <Route path="/" element={<Home />} />
+    <Route path="/" element={<Page />} />
   </Routes>
 );
 }
