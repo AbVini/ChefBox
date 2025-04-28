@@ -34,8 +34,6 @@ export function NavDocuments({
                 <span>{item.name}</span>
               </a>
             </SidebarMenuButton>
-
-
           </SidebarMenuItem>
         ))}
       </SidebarMenu>

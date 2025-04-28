@@ -28,6 +28,19 @@ function CardHeader({ className, ...props }: React.ComponentProps<"div">) {
   )
 }
 
+function CardSection({ className, ...props }: React.ComponentProps<"section">) {
+  return (
+    <section
+      data-slot="card-section"
+      className={cn(
+        "@container/card-section flex gap-1 items-center",
+        className
+      )}
+      {...props}
+    />
+  )
+}
+
 function CardTitle({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
@@ -42,7 +55,7 @@ function CardDescription({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="card-description"
-      className={cn("text-muted-foreground text-sm", className)}
+      className={cn("text-sm font-semibold", className)}
       {...props}
     />
   )
@@ -89,4 +102,5 @@ export {
   CardAction,
   CardDescription,
   CardContent,
+  CardSection
 }

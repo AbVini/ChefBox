@@ -1,19 +1,16 @@
 import * as React from "react"
 import {
-  IconChartBar,
-  IconDashboard,
+  IconSoup,
+  IconHome,
   IconDatabase,
-  IconFolder,
-  IconHelp,
-  IconInnerShadowTop,
-  IconListDetails,
+  IconCirclePercentage,
+  IconChefHat,
+  IconShoppingCart,
   IconReport,
-  IconSearch,
-  IconSettings,
-  IconUsers,
+  IconCoin,
+  IconStar,
 } from "@tabler/icons-react"
 
-import { NavDocuments } from "@/components/nav-documents"
 import { NavMain } from "@/components/nav-main"
 import { NavUser } from "@/components/nav-user"
 import {
@@ -37,61 +34,43 @@ const data = {
     {
       title: "Dashboard",
       url: "#",
-      icon: IconDashboard,
+      icon: IconHome,
     },
     {
       title: "Pedidos",
       url: "#",
-      icon: IconListDetails,
+      icon: IconShoppingCart,
     },
     {
       title: "Pratos",
       url: "#",
-      icon: IconChartBar,
+      icon: IconSoup,
     },
     {
       title: "Ofertas",
       url: "#",
-      icon: IconFolder,
+      icon: IconCirclePercentage,
     },
     {
       title: "Pagamento",
       url: "#",
-      icon: IconUsers,
+      icon: IconCoin,
     },
     {
       title: "Avaliações",
       url: "#",
-      icon: IconUsers,
+      icon: IconStar,
     },
   ],
 
-  navSecondary: [
+  otherNav: [
     {
-      title: "Settings",
-      url: "#",
-      icon: IconSettings,
-    },
-    {
-      title: "Get Help",
-      url: "#",
-      icon: IconHelp,
-    },
-    {
-      title: "Search",
-      url: "#",
-      icon: IconSearch,
-    },
-  ],
-
-  documents: [
-    {
-      name: "Notificações",
+      title: "Notificações",
       url: "#",
       icon: IconDatabase,
     },
     {
-      name: "Perfil",
+      title: "Perfil",
       url: "#",
       icon: IconReport,
     },
@@ -109,8 +88,8 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
               className="data-[slot=sidebar-menu-button]:!p-1.5"
             >
               <a href="#">
-                <IconInnerShadowTop className="!size-5" />
-                <span className="text-base font-semibold">Chef Box</span>
+                <IconChefHat className="!size-5" />
+                <span className="text-base font-semibold">ChefBox</span>
               </a>
             </SidebarMenuButton>
           </SidebarMenuItem>
@@ -118,9 +97,10 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
       </SidebarHeader>
 
       <SidebarContent>
-        <NavMain items={data.navMain} />    
-        <NavDocuments items={data.documents} />
+        <NavMain items={data.navMain} title="Principal" />    
+        <NavMain items={data.otherNav} title="Outros" />
       </SidebarContent>
+
       <SidebarFooter>
         <NavUser user={data.user} />
       </SidebarFooter>
