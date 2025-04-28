@@ -1,10 +1,13 @@
-import { Home } from "@/pages/home";
+import DashboardPage from "@/app/dashboard/page";
+import DashboardLayout from "@/components/layouts/dashboard";
 import { Routes, Route } from "react-router";
 
 export function AppRoutes() {
-return (
-  <Routes>
-    <Route path="/" element={<Home />} />
-  </Routes>
-);
+  return (
+    <DashboardLayout>
+      <Routes>
+        <Route path="/" element={<DashboardPage />} />
+      </Routes>
+    </DashboardLayout>
+  );
 }
