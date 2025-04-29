@@ -1,54 +1,77 @@
 # Documentação do Projeto de Trabalho em Equipe
 
-Este é um exemplo de documento para a documentação das etapas e contribuição de cada membro. É importante salientar que todos os membros devem participar ativamente em todas as etapas e, nas etapas de desenvolvimento é impressindível que todos tenham atividades de desenvolvimento. <strong>Este arquivo deve refletir a execução das tarefas de cada aluno por etapa e estar em consonância com as ferramentas de gestão de tempo utilizadas pelo grupo, contando principalmente o tempo de início e termino de cada tarefa.</strong>
-
 ## Visão Geral
 
-Este documento detalha as etapas e responsabilidades do trabalho em equipe para o desenvolvimento de um projeto. O projeto está dividido em cinco etapas principais, cada uma com suas respectivas tarefas e prazos. Cada membro da equipe é responsável por completar as tarefas atribuídas e colaborar com os demais para garantir o sucesso do projeto.
+<div align="justify">
+
+Este documento detalha as etapas e responsabilidades do trabalho em equipe para o desenvolvimento do projeto **ChefBox**.  
+O ChefBox é uma plataforma que conecta clientes a chefs independentes, oferecendo uma alternativa acessível e personalizada para alimentação saudável e caseira.
+
+O projeto está dividido em etapas, com prazos, tarefas e responsáveis definidos. Todos os membros participaram ativamente, conforme as práticas de gestão de tempo estabelecidas, registrando início e término de suas atividades.
+
+</div>
 
 ## Etapa 1: Levantamento
 
 ### Objetivo
-
 Coletar e documentar todos os requisitos necessários para o desenvolvimento do projeto.
 
-### Tarefas
+### Tarefas Realizadas
+- Escolha do projeto: definição de desenvolver a aplicação ChefBox.
 
-- **Reunião com stakeholders**: Realizar reuniões com as partes interessadas para entender as necessidades e expectativas.
-- **Levantamento de requisitos**: Documentar os requisitos funcionais e não funcionais do projeto.
-- **Análise de viabilidade**: Avaliar a viabilidade técnica e econômica do projeto.
-
-### Responsáveis
-
-- **Analista de Requisitos**: Nome do analista
-- **Gerente de Projeto**: Nome do gerente
+| Tarefa | Responsável |
+| :--- | :--- |
+| Diagramas de gerenciamento de tempo e equipe (Gráficos de Gantt e PERT) | Carlos |
+| Documentação de contexto (introdução, objetivo, justificativa, problema e público-alvo) | Laura |
+| Criação de personas e histórias de usuários | Guilherme |
+| Levantamento de requisitos funcionais, não funcionais e restrições | Rodolfo |
+| Diagrama de casos de uso | Abraão |
+| Esquematização da logo, visual da marca, matriz de rastreabilidade e arquitetura da solução | Thiago |
 
 ### Prazo
-
-- **Data de conclusão**: YYYY-MM-DD
+- **Data de Conclusão**: `02-03-2025`
 
 ---
 
 ## Etapa 2: Desenvolvimento Backend
 
 ### Objetivo
-
 Desenvolver a lógica de negócio e os serviços de backend do projeto.
 
-### Tarefas
+### Ferramentas e Tecnologias
+- Linguagem: `C# (.NET)`
+- Banco de Dados: `MongoDB`
+- Contêineres: `Docker`
 
-- **Desenvolvimento da API**: Implementar as APIs necessárias para o funcionamento do sistema.
-- **Gestão de Banco de Dados**: Projetar e implementar o banco de dados.
-- **Testes Unitários**: Criar e executar testes unitários para garantir a qualidade do código backend.
+### Tarefas Realizadas
 
-### Responsáveis
+| ID | Descrição do Requisito | Prioridade | Responsável |
+| :--- | :--- | :--- | :--- |
+| RF-01 | Permitir cadastro e login de usuários (clientes e chefs) | Alta | Carlos |
+| RF-02 | Permitir edição de perfis de clientes e chefs | Média | Carlos |
+| RF-03 | Permitir que chefs cadastrem, editem e removam marmitas | Alta | Thiago |
+| RF-04 | Exibir cardápios dos chefs para os clientes | Alta | Thiago |
+| RF-05 | Permitir busca e uso de filtros para localizar chefs e marmitas | Média | Guilherme |
+| RF-06 | Permitir que o cliente faça pedidos com múltiplos itens e quantidades | Alta | Abraão |
+| RF-07 | Exibir informações de pagamento após pedido | Média | Rodolfo |
+| RF-08 | Gerenciar horário de funcionamento dos chefs | Baixa | Laura |
+| RF-09 | Manter histórico e permitir avaliações de pedidos | Alta | Laura |
+| RF-10 | Permitir que o chef aceite ou recuse pedidos | Alta | Guilherme |
+| RF-11 | Cadastro de ofertas de tempo limitado | Baixa | Abraão |
+| RF-12 | Notificações em tempo real de atualizações dos pedidos | Alta | Rodolfo |
 
-- **Desenvolvedor Backend**: Nome do desenvolvedor
-- **Engenheiro de Dados**: Nome do engenheiro
+### Outras Atividades Técnicas
+
+| Atividade Técnica | Responsável |
+| :--- | :--- |
+| Mapeamento inicial de classes | Thiago, Rodolfo |
+| Estruturação de CI/CD | Thiago |
+| Estruturação de infraestrutura (Docker e configuração inicial) | Thiago |
+| Estruturação de ReplicaSets no MongoDB | Rodolfo |
+| Documentação da estrutura do backend | Rodolfo |
 
 ### Prazo
-
-- **Data de conclusão**: YYYY-MM-DD
+- **Data de Conclusão**: `13-04-2025`
 
 ---
 
