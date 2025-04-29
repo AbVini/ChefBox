@@ -28,7 +28,7 @@ export function NavMain({
 
       <SidebarGroupContent className="flex flex-col gap-2">
         <SidebarMenu>
-          {items.map((item, i) => (
+          {items.map((item) => (
             <SidebarMenuItem
               key={item.title}
               className="flex items-center gap-2"
