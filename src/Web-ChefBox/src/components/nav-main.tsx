@@ -1,5 +1,3 @@
-import { type Icon } from "@tabler/icons-react";
-
 import {
   SidebarGroup,
   SidebarGroupContent,
@@ -16,8 +14,8 @@ export function NavMain({
   title: string;
   items: {
     title: string;
+    img: string,
     url: string;
-    icon?: Icon;
   }[];
 }) {
   return (
@@ -26,18 +24,18 @@ export function NavMain({
 
       <SidebarGroupContent className="flex flex-col gap-2">
         <SidebarMenu>
-          {items.map((item) => (
+          {items.map((item, i) => (
             <SidebarMenuItem
               key={item.title}
-              className="flex items-center gap-1 hover:bg-[#DD2628]/10"
+              className="flex items-center gap-2"
             >
               <SidebarMenuButton
                 tooltip={item.title}
-                className="py-6 px-2 font-semibold hover:bg-transparent text-lg"
+                isActive={i === 0}
+                className="py-6 px-2 font-semibold text-lg"
               >
-                {item.icon && (
-                  <item.icon color="#888888" />
-                )}
+
+                <img src={new URL(item.img + (i === 0 ? '-active' : '') +  '.png', import.meta.url).href} className="w-8"/>
                 <span>{item.title}</span>
               </SidebarMenuButton>
             </SidebarMenuItem>
