@@ -33,7 +33,7 @@ export default function DashboardPage() {
             <div className="w-full relative flex justify-end">
               <img
                 src={
-                  new URL("../../public/cozinheira-tech.png", import.meta.url)
+                  new URL("../../assets/cozinheira-tech.png", import.meta.url)
                     .href
                 }
                 className="max-h-[400px] absolute -right-20 -top-35"
@@ -74,7 +74,7 @@ export default function DashboardPage() {
                                   <img
                                     src={
                                       new URL(
-                                        "../../public/go-to.png",
+                                        "../../assets/go-to.png",
                                         import.meta.url,
                                       ).href
                                     }
@@ -113,7 +113,7 @@ export default function DashboardPage() {
                                     <img
                                       src={
                                         new URL(
-                                          "../../public/estrela.png",
+                                          "../../assets/estrela.png",
                                           import.meta.url,
                                         ).href
                                       }

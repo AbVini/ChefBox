@@ -15,32 +15,32 @@ const data = {
     {
       title: "Dashboard",
       url: "/",
-      img: "../public/dashboard",
+      img: "../assets/dashboard",
     },
     {
       title: "Pedidos",
       url: "/pedidos",
-      img: "../public/pedidos",
+      img: "../assets/pedidos",
     },
     {
       title: "Pratos",
       url: "/pratos",
-      img: "../public/pratos",
+      img: "../assets/pratos",
     },
     {
       title: "Ofertas",
       url: "/ofertas",
-      img: "../public/ofertas",
+      img: "../assets/ofertas",
     },
     {
       title: "Pagamento",
       url: "/pagamento",
-      img: "../public/cronograma",
+      img: "../assets/cronograma",
     },
     {
       title: "Avaliações",
       url: "/avaliacoes",
-      img: "../public/avaliacoes",
+      img: "../assets/avaliacoes",
     },
   ],
 
@@ -48,12 +48,12 @@ const data = {
     {
       title: "Notificações",
       url: "/notificacoes",
-      img: "../public/notificacoes",
+      img: "../assets/notificacoes",
     },
     {
       title: "Perfil",
       url: "/perfil",
-      img: "../public/perfil",
+      img: "../assets/perfil",
     },
   ],
 };
@@ -66,7 +66,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
           <SidebarMenuItem>
             <img
               src={
-                new URL("../public/chefbox-logo.png", import.meta.url).href
+                new URL("../assets/chefbox-logo.png", import.meta.url).href
               }
               className="h-14"
             />
