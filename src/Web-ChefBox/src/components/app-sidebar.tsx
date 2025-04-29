@@ -15,32 +15,32 @@ const data = {
   navMain: [
     {
       title: "Dashboard",
-      url: "#",
+      url: "/",
       img: "../public/dashboard",
     },
     {
       title: "Pedidos",
-      url: "#",
+      url: "/pedidos",
       img: "../public/pedidos",
     },
     {
       title: "Pratos",
-      url: "#",
+      url: "/pratos",
       img: "../public/pratos",
     },
     {
       title: "Ofertas",
-      url: "#",
+      url: "/ofertas",
       img: "../public/ofertas",
     },
     {
       title: "Pagamento",
-      url: "#",
+      url: "/pagamento",
       img: "../public/cronograma",
     },
     {
       title: "Avaliações",
-      url: "#",
+      url: "/avaliacoes",
       img: "../public/avaliacoes",
     },
   ],
@@ -48,12 +48,12 @@ const data = {
   otherNav: [
     {
       title: "Notificações",
-      url: "#",
+      url: "/notificacoes",
       img: "../public/notificacoes",
     },
     {
       title: "Perfil",
-      url: "#",
+      url: "/perfil",
       img: "../public/perfil",
     },
   ],
