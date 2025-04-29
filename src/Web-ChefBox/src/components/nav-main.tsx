@@ -42,7 +42,7 @@ export function NavMain({
                 <img
                   src={
                     new URL(
-                      item.img + (i === 0 ? "-active" : "") + ".png",
+                      item.img + (location.pathname === item.url ? "-active" : "") + ".png",
                       import.meta.url,
                     ).href
                   }
