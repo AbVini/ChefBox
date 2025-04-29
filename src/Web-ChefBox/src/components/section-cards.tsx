@@ -3,32 +3,32 @@ const data = {
     {
       title: "Pedidos",
       value: 145,
-      img: "../public/pedidos.png",
+      img: "../assets/pedidos.png",
     },
     {
       title: "Avaliações",
       value: 84,
-      img: "../public/avaliacoes.png",
+      img: "../assets/avaliacoes.png",
     },
     {
       title: "Nota média",
       value: '4.7',
-      img: "../public/avaliacao-estrela.png",
+      img: "../assets/avaliacao-estrela.png",
     },
     {
       title: "Pratos",
       value: 12,
-      img: "../public/pratos.png",
+      img: "../assets/pratos.png",
     },
     {
       title: "Ofertas",
       value: 6,
-      img: "../public/ofertas.png",
+      img: "../assets/ofertas.png",
     },
     {
       title: "Faturado",
       value: "R$8.750,12",
-      img: "../public/dinheiro.png",
+      img: "../assets/dinheiro.png",
     },
   ],
 };
