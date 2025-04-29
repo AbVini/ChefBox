@@ -1,7 +1,6 @@
 import * as React from "react";
 
 import { NavMain } from "@/components/nav-main";
-// import { NavUser } from "@/components/nav-user";
 import {
   Sidebar,
   SidebarContent,
