@@ -2,6 +2,7 @@ using ChefBox.Configurations;
 using ChefBox.Models;
 using ChefBox.Models.Enums;
 using Microsoft.Extensions.Options;
+using MongoDB.Bson;
 using MongoDB.Driver;
 using System.Collections.Generic;
 using System.Linq;
@@ -175,7 +176,12 @@ namespace ChefBox.Services.Seeders
 
             var dishes = new List<Dish>();
 
-            var chef = chefs.FirstOrDefault(c => c.Email == "leonardo@chefbox.com.br");
+            var chef = new
+            {
+                Id = chefs.FirstOrDefault(u => u.Name == "Leonardo Vilela Cardoso")?.Id,
+                Name = "Leonardo Vilela Cardoso",
+                FoodType = FoodType.BRAZILIAN
+            };
             if (chef != null)
             {
                 dishes.AddRange(new List<Dish>
@@ -331,6 +337,82 @@ namespace ChefBox.Services.Seeders
                         Description = "Panqueca recheada com espinafre e ricota, servida com molho de tomate fresco.",
                         Price = 27.90m,
                         ImageUrl = "https://blog.biglar.com.br/wp-content/uploads/2023/09/iStock-119446439.jpg",
+                        CreatedAt = DateTime.UtcNow,
+                        UpdatedAt = DateTime.UtcNow
+                    },
+                    new Dish {
+                        Id = ObjectId.GenerateNewId().ToString(),
+                        ChefId = ObjectId.GenerateNewId().ToString(),
+                        Name = "Cheeseburger Gourmet",
+                        FoodType = FoodType.HEALTHY,
+                        Description = "Hambúrguer artesanal com queijo cheddar e bacon.",
+                        Price = 29.99m,
+                        ImageUrl = "https://example.com/images/cheeseburger-gourmet.jpg",
+                        SpecialOffer = new SpecialOffer
+                        {
+                            Id = ObjectId.GenerateNewId().ToString(),
+                            ChefId = ObjectId.GenerateNewId().ToString(),
+                            DishId = ObjectId.GenerateNewId().ToString(),
+                            NewPrice = 24.99m,
+                            ExpiresAt = DateTime.UtcNow.AddDays(3)
+                        },
+                        CreatedAt = DateTime.UtcNow,
+                        UpdatedAt = DateTime.UtcNow
+                    },
+                    new Dish {
+                        Id = ObjectId.GenerateNewId().ToString(),
+                        ChefId = ObjectId.GenerateNewId().ToString(),
+                        Name = "Pizza Margherita",
+                        FoodType = FoodType.HEALTHY,
+                        Description = "Pizza com molho de tomate, mussarela e manjericão.",
+                        Price = 39.99m,
+                        ImageUrl = "https://example.com/images/pizza-margherita.jpg",
+                        SpecialOffer = new SpecialOffer
+                        {
+                            Id = ObjectId.GenerateNewId().ToString(),
+                            ChefId = ObjectId.GenerateNewId().ToString(),
+                            DishId = ObjectId.GenerateNewId().ToString(),
+                            NewPrice = 34.99m,
+                            ExpiresAt = DateTime.UtcNow.AddDays(3)
+                        },
+                        CreatedAt = DateTime.UtcNow,
+                        UpdatedAt = DateTime.UtcNow
+                    },
+                    new Dish {
+                        Id = ObjectId.GenerateNewId().ToString(),
+                        ChefId = ObjectId.GenerateNewId().ToString(),
+                        Name = "Sushi Variado",
+                        FoodType = FoodType.HEALTHY,
+                        Description = "Seleção de sushis frescos e sashimis.",
+                        Price = 49.99m,
+                        ImageUrl = "https://example.com/images/sushi-variado.jpg",
+                        SpecialOffer = new SpecialOffer
+                        {
+                            Id = ObjectId.GenerateNewId().ToString(),
+                            ChefId = ObjectId.GenerateNewId().ToString(),
+                            DishId = ObjectId.GenerateNewId().ToString(),
+                            NewPrice = 44.99m,
+                            ExpiresAt = DateTime.UtcNow.AddDays(3)
+                        },
+                        CreatedAt = DateTime.UtcNow,
+                        UpdatedAt = DateTime.UtcNow
+                    },
+                    new Dish {
+                        Id = ObjectId.GenerateNewId().ToString(),
+                        ChefId = ObjectId.GenerateNewId().ToString(),
+                        Name = "Salada Caesar",
+                        FoodType = FoodType.HEALTHY,
+                        Description = "Salada com alface romana, croutons e molho Caesar.",
+                        Price = 19.99m,
+                        ImageUrl = "https://example.com/images/salada-caesar.jpg",
+                        SpecialOffer = new SpecialOffer
+                        {
+                            Id = ObjectId.GenerateNewId().ToString(),
+                            ChefId = ObjectId.GenerateNewId().ToString(),
+                            DishId = ObjectId.GenerateNewId().ToString(),
+                            NewPrice = 14.99m,
+                            ExpiresAt = DateTime.UtcNow.AddDays(3)
+                        },
                         CreatedAt = DateTime.UtcNow,
                         UpdatedAt = DateTime.UtcNow
                     }
