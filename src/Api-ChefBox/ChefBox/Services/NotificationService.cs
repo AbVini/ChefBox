@@ -115,18 +115,34 @@ namespace ChefBox.Services
             
             return new ServiceResult<IEnumerable<Notification>>(unreadNotifications);
         }
+        
+        public async Task<ServiceResult<int>> GetUnreadNotificationsCount(string userId)
+        {
+            var filter = Builders<Notification>.Filter.And(
+                Builders<Notification>.Filter.Eq(n => n.UserId, userId),
+                Builders<Notification>.Filter.Eq(n => n.IsRead, false)
+            );
+    
+            var count = await _notificationsCollection.CountDocumentsAsync(filter);
+    
+            return new ServiceResult<int>((int)count);
+        }
 
         // Get all notifications for a user (with pagination)
         public async Task<ServiceResult<IEnumerable<Notification>>> GetUserNotifications(
             string userId, 
-            int skip = 0, 
-            int limit = 20)
+            int page, 
+            int pageSize)
         {
             var filter = Builders<Notification>.Filter.Eq(n => n.UserId, userId);
+            var sort = Builders<Notification>.Sort
+                .Ascending(n => n.IsRead)
+                .Descending(n => n.CreatedAt);
+                
             var userNotifications = await _notificationsCollection.Find(filter)
-                .SortByDescending(n => n.CreatedAt)
-                .Skip(skip)
-                .Limit(limit)
+                .Sort(sort)
+                .Skip((page - 1) * pageSize)
+                .Limit(pageSize)
                 .ToListAsync();
             
             return new ServiceResult<IEnumerable<Notification>>(userNotifications);
