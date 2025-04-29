@@ -25,8 +25,24 @@ public class SpecialOfferService
 
         var dish = await _collection.Find(d => d.SpecialOffer.Id == specialOfferId).FirstOrDefaultAsync();
         if (dish == null || dish.SpecialOffer == null)
-            return result.SetError("Promoção não encontrada."); 
+            return result.SetError("Promoção não encontrada.");
         return result.SetSuccess(dish.SpecialOffer);
+    }
+
+    public async Task<ServiceResult<IEnumerable<Dish>>> GetAllSpecialOffers(int pageNumber, int pageSize)
+    {
+        var result = new ServiceResult<IEnumerable<Dish>>();
+
+        if (pageNumber <= 0 || pageSize <= 0)
+            return result.SetError("Número da página e tamanho da página devem ser maiores que zero.");
+
+        var dishes = await _collection
+            .Find(d => d.SpecialOffer != null)
+            .Skip((pageNumber - 1) * pageSize) 
+            .Limit(pageSize) 
+            .ToListAsync();
+
+        return result.SetSuccess(dishes);
     }
 
     public async Task<ServiceResult<Dish>> CreateSpecialOffer(string dishId, string chefId, SpecialOfferDto specialOfferDto)
