@@ -1,65 +1,47 @@
-import * as React from "react"
-import {
-  IconSoup,
-  IconHome,
-  IconDatabase,
-  IconCirclePercentage,
-  IconChefHat,
-  IconShoppingCart,
-  IconReport,
-  IconCoin,
-  IconStar,
-} from "@tabler/icons-react"
+import * as React from "react";
 
-import { NavMain } from "@/components/nav-main"
-import { NavUser } from "@/components/nav-user"
+import { NavMain } from "@/components/nav-main";
+// import { NavUser } from "@/components/nav-user";
 import {
   Sidebar,
   SidebarContent,
   SidebarFooter,
   SidebarHeader,
   SidebarMenu,
-  SidebarMenuButton,
   SidebarMenuItem,
-} from "@/components/ui/sidebar"
+} from "@/components/ui/sidebar";
 
 const data = {
-  user: {
-    name: "shadcn",
-    email: "m@example.com",
-    avatar: "/avatars/shadcn.jpg",
-  },
-
   navMain: [
     {
       title: "Dashboard",
       url: "#",
-      icon: IconHome,
+      img: "../public/dashboard",
     },
     {
       title: "Pedidos",
       url: "#",
-      icon: IconShoppingCart,
+      img: "../public/pedidos",
     },
     {
       title: "Pratos",
       url: "#",
-      icon: IconSoup,
+      img: "../public/pratos",
     },
     {
       title: "Ofertas",
       url: "#",
-      icon: IconCirclePercentage,
+      img: "../public/ofertas",
     },
     {
       title: "Pagamento",
       url: "#",
-      icon: IconCoin,
+      img: "../public/cronograma",
     },
     {
       title: "Avaliações",
       url: "#",
-      icon: IconStar,
+      img: "../public/avaliacoes",
     },
   ],
 
@@ -67,15 +49,15 @@ const data = {
     {
       title: "Notificações",
       url: "#",
-      icon: IconDatabase,
+      img: "../public/notificacoes",
     },
     {
       title: "Perfil",
       url: "#",
-      icon: IconReport,
+      img: "../public/perfil",
     },
   ],
-}
+};
 
 export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
   return (
@@ -83,27 +65,24 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
       <SidebarHeader>
         <SidebarMenu>
           <SidebarMenuItem>
-            <SidebarMenuButton
-              asChild
-              className="data-[slot=sidebar-menu-button]:!p-1.5"
-            >
-              <a href="#">
-                <IconChefHat className="!size-5" />
-                <span className="text-base font-semibold">ChefBox</span>
-              </a>
-            </SidebarMenuButton>
+            <img
+              src={
+                new URL("../public/chefbox-logo.png", import.meta.url).href
+              }
+              className="h-14"
+            />
+
           </SidebarMenuItem>
         </SidebarMenu>
       </SidebarHeader>
 
       <SidebarContent>
-        <NavMain items={data.navMain} title="Principal" />    
+        <NavMain items={data.navMain} title="Principal" />
         <NavMain items={data.otherNav} title="Outros" />
       </SidebarContent>
 
       <SidebarFooter>
-        <NavUser user={data.user} />
       </SidebarFooter>
     </Sidebar>
-  )
+  );
 }
