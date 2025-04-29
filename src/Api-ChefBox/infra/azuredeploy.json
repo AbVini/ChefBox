@@ -239,41 +239,6 @@
     {
       "type": "Microsoft.ApiManagement/service/apis/operations",
       "apiVersion": "2022-08-01",
-      "name": "[concat(parameters('apiManagementName'), '/chefbox-api/notification-get')]",
-      "dependsOn": [
-        "[resourceId('Microsoft.ApiManagement/service/apis', parameters('apiManagementName'), 'chefbox-api')]"
-      ],
-      "properties": {
-        "displayName": "Get Notifications",
-        "method": "GET",
-        "urlTemplate": "/api/notification/{id}",
-        "description": "Obter notificações de um usuário",
-        "templateParameters": [
-          {
-            "name": "id",
-            "required": true,
-            "type": "string"
-          }
-        ]
-      }
-    },
-    {
-      "type": "Microsoft.ApiManagement/service/apis/operations",
-      "apiVersion": "2022-08-01",
-      "name": "[concat(parameters('apiManagementName'), '/chefbox-api/notification-send')]",
-      "dependsOn": [
-        "[resourceId('Microsoft.ApiManagement/service/apis', parameters('apiManagementName'), 'chefbox-api')]"
-      ],
-      "properties": {
-        "displayName": "Send Notification",
-        "method": "POST",
-        "urlTemplate": "/api/notification/send",
-        "description": "Enviar uma notificação"
-      }
-    },
-    {
-      "type": "Microsoft.ApiManagement/service/apis/operations",
-      "apiVersion": "2022-08-01",
       "name": "[concat(parameters('apiManagementName'), '/chefbox-api/seed-users')]",
       "dependsOn": [
         "[resourceId('Microsoft.ApiManagement/service/apis', parameters('apiManagementName'), 'chefbox-api')]"
@@ -409,6 +374,34 @@
         "method": "GET",
         "urlTemplate": "/api/search",
         "description": "Pesquisar pratos ou chefs"
+      }
+    },
+    {
+      "type": "Microsoft.ApiManagement/service/apis/operations",
+      "apiVersion": "2022-08-01",
+      "name": "[concat(parameters('apiManagementName'), '/chefbox-api/get-notifications')]",
+      "dependsOn": [
+        "[resourceId('Microsoft.ApiManagement/service/apis', parameters('apiManagementName'), 'chefbox-api')]"
+      ],
+      "properties": {
+        "displayName": "Get Notifications",
+        "method": "GET",
+        "urlTemplate": "/api/notification",
+        "description": "Obter notificações do usuário com paginação"
+      }
+    },
+    {
+      "type": "Microsoft.ApiManagement/service/apis/operations",
+      "apiVersion": "2022-08-01",
+      "name": "[concat(parameters('apiManagementName'), '/chefbox-api/get-unread-notifications-count')]",
+      "dependsOn": [
+        "[resourceId('Microsoft.ApiManagement/service/apis', parameters('apiManagementName'), 'chefbox-api')]"
+      ],
+      "properties": {
+        "displayName": "Get Unread Notifications Count",
+        "method": "GET",
+        "urlTemplate": "/api/notification/unread-count",
+        "description": "Obter quantidade de notificações não lidas do usuário"
       }
     }
   ],

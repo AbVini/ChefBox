@@ -4,6 +4,7 @@ using ChefBox.Dtos;
 using ChefBox.Models;
 using ChefBox.Models.Enums;
 using ChefBox.Services;
+using ChefBox.Utils;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Options;
 using MongoDB.Driver;
@@ -34,10 +35,25 @@ public class NotificationController : CustomController
         _ordersCollection = database.GetCollection<Order>("Order");
     }
     
-    [HttpGet, Route("{id}")]
-    public async Task<IActionResult> Get(string id, [FromQuery] int page = 0, [FromQuery] int pageSize = 20)
+    [HttpGet]
+    public async Task<IActionResult> Get([FromQuery] int page = 0, [FromQuery] int pageSize = 20)
     {
-        var result = await _notificationService.GetUserNotifications(id, page, pageSize);
+        var userId = UserClaims.Id(User);
+        var result = await _notificationService.GetUserNotifications(userId, page, pageSize);
+        return Ok(result.Data);
+    }
+    
+    [HttpGet("unread-count")]
+    public async Task<IActionResult> GetUnreadCount()
+    {
+        var userId = UserClaims.Id(User);
+        var result = await _notificationService.GetUnreadNotificationsCount(userId);
+        
+        if (!result.Success)
+        {
+            return BadRequest(result.Message);
+        }
+        
         return Ok(result.Data);
     }
     
