@@ -7,8 +7,10 @@ import {
   CarouselContent,
   CarouselItem,
 } from "@/components/ui/carousel";
+import { useNavigate } from "react-router";
 
 export default function DashboardPage() {
+  const navigate = useNavigate()
   return (
     <div className="flex flex-1 flex-col">
       <div className="@container/main flex flex-1 flex-col gap-2">
@@ -25,7 +27,7 @@ export default function DashboardPage() {
                 dos números!
               </p>
 
-              <Button size="xl">Gerenciar meus pedidos</Button>
+              <Button size="xl" onClick={() => navigate("/pedidos")}>Gerenciar meus pedidos</Button>
             </section>
 
             <div className="w-full relative flex justify-end">

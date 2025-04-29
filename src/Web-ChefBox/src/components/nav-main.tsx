@@ -6,6 +6,7 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
 } from "@/components/ui/sidebar";
+import { useLocation, useNavigate } from "react-router";
 
 export function NavMain({
   items,
@@ -14,10 +15,13 @@ export function NavMain({
   title: string;
   items: {
     title: string;
-    img: string,
+    img: string;
     url: string;
   }[];
 }) {
+  const location = useLocation();
+  const navigate = useNavigate();
+
   return (
     <SidebarGroup>
       <SidebarGroupLabel>{title}</SidebarGroupLabel>
@@ -31,11 +35,19 @@ export function NavMain({
             >
               <SidebarMenuButton
                 tooltip={item.title}
-                isActive={i === 0}
+                isActive={location.pathname === item.url}
                 className="py-6 px-2 font-semibold text-lg"
+                onClick={() => navigate(item.url)}
               >
-
-                <img src={new URL(item.img + (i === 0 ? '-active' : '') +  '.png', import.meta.url).href} className="w-8"/>
+                <img
+                  src={
+                    new URL(
+                      item.img + (i === 0 ? "-active" : "") + ".png",
+                      import.meta.url,
+                    ).href
+                  }
+                  className="w-8"
+                />
                 <span>{item.title}</span>
               </SidebarMenuButton>
             </SidebarMenuItem>
