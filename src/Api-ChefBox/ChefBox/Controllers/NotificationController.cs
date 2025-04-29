@@ -36,7 +36,7 @@ public class NotificationController : CustomController
     }
     
     [HttpGet]
-    public async Task<IActionResult> Get([FromQuery] int page = 0, [FromQuery] int pageSize = 20)
+    public async Task<IActionResult> Get([FromQuery] int page = 1, [FromQuery] int pageSize = 10)
     {
         var userId = UserClaims.Id(User);
         var result = await _notificationService.GetUserNotifications(userId, page, pageSize);

@@ -131,8 +131,8 @@ namespace ChefBox.Services
         // Get all notifications for a user (with pagination)
         public async Task<ServiceResult<IEnumerable<Notification>>> GetUserNotifications(
             string userId, 
-            int page = 0, 
-            int pageSize = 20)
+            int page, 
+            int pageSize)
         {
             var filter = Builders<Notification>.Filter.Eq(n => n.UserId, userId);
             var sort = Builders<Notification>.Sort
