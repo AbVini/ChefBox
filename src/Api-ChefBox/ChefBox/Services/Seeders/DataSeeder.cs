@@ -451,7 +451,7 @@ namespace ChefBox.Services.Seeders
                         new OrderItem { DishId = dishes[0].Id, Quantity = 2 },
                         new OrderItem { DishId = dishes[1].Id, Quantity = 1 }
                     },
-                    TotalPrice = dishes[0].Price * 2 + dishes[1].Price,
+                    TotalPrice = 39.99m,
                     Status = OrderStatus.ACCEPTED,
                     CreatedAt = DateTime.UtcNow,
                     UpdatedAt = DateTime.UtcNow,
@@ -475,10 +475,10 @@ namespace ChefBox.Services.Seeders
                         new OrderItem { DishId = dishes[2].Id, Quantity = 1 },
                         new OrderItem { DishId = dishes[3].Id, Quantity = 3 }
                     },
-                    TotalPrice = dishes[2].Price + dishes[3].Price * 3,
+                    TotalPrice = 59.99m,
                     Status = OrderStatus.ACCEPTED,
-                    CreatedAt = DateTime.UtcNow.AddDays(-2),
-                    UpdatedAt = DateTime.UtcNow.AddDays(-1),
+                    CreatedAt = DateTime.UtcNow,
+                    UpdatedAt = DateTime.UtcNow,
                     Reviews = new List<Review>
                     {
                         new Review
@@ -486,7 +486,7 @@ namespace ChefBox.Services.Seeders
                             CustomerId = users[1].Id,
                             Rating = ReviewRating.FOUR,
                             Comment = "Bom, mas poderia ser mais temperado.",
-                            CreatedAt = DateTime.UtcNow.AddDays(-1)
+                            CreatedAt = DateTime.UtcNow
                         }
                     }
                 },
@@ -498,10 +498,10 @@ namespace ChefBox.Services.Seeders
                     {
                         new OrderItem { DishId = dishes[4].Id, Quantity = 2 }
                     },
-                    TotalPrice = dishes[4].Price * 2,
+                    TotalPrice = 19.99m,
                     Status = OrderStatus.ACCEPTED,
-                    CreatedAt = DateTime.UtcNow.AddDays(-3),
-                    UpdatedAt = DateTime.UtcNow.AddDays(-2),
+                    CreatedAt = DateTime.UtcNow,
+                    UpdatedAt = DateTime.UtcNow,
                     Reviews = new List<Review>
                     {
                         new Review
@@ -509,7 +509,7 @@ namespace ChefBox.Services.Seeders
                             CustomerId = users[2].Id,
                             Rating = ReviewRating.THREE,
                             Comment = "A comida chegou fria e não estava tão saborosa.",
-                            CreatedAt = DateTime.UtcNow.AddDays(-2)
+                            CreatedAt = DateTime.UtcNow
                         }
                     }
                 }
