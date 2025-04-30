@@ -4,9 +4,6 @@ using ChefBox.Models.Enums;
 using Microsoft.Extensions.Options;
 using MongoDB.Bson;
 using MongoDB.Driver;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
 
 namespace ChefBox.Services.Seeders
 {
@@ -14,6 +11,7 @@ namespace ChefBox.Services.Seeders
     {
         private readonly IMongoCollection<User> _userCollection;
         private readonly IMongoCollection<Dish> _dishCollection;
+        private readonly IMongoCollection<Order> _orderCollection;
 
         public DataSeeder(IOptions<MongoDbSettings> settings)
         {
@@ -21,6 +19,7 @@ namespace ChefBox.Services.Seeders
             var db = client.GetDatabase(settings.Value.DatabaseName);
             _userCollection = db.GetCollection<User>("User");
             _dishCollection = db.GetCollection<Dish>("Dish");
+            _orderCollection = db.GetCollection<Order>("Order");
         }
 
         public async Task SeedAll()
@@ -273,7 +272,7 @@ namespace ChefBox.Services.Seeders
                         ImageUrl = "https://minhasreceitinhas.com.br/wp-content/uploads/2017/03/Depositphotos_130912744_m-2015-300x300.jpg",
                         CreatedAt = DateTime.UtcNow,
                         UpdatedAt = DateTime.UtcNow
-                    },                   
+                    },
                     new Dish
                     {
                         ChefId = chef.Id,
@@ -424,5 +423,100 @@ namespace ChefBox.Services.Seeders
                 await _dishCollection.InsertManyAsync(dishes);
             }
         }
+
+        public async Task SeedOrders()
+        {
+            if (await _orderCollection.CountDocumentsAsync(FilterDefinition<Order>.Empty) > 0)
+            {
+                return;
+            }
+
+            var users = await _userCollection.Find(u => u.Type == "CUSTOMER").ToListAsync();
+            var chefs = await _userCollection.Find(u => u.Type == "CHEF").ToListAsync();
+            var dishes = await _dishCollection.Find(FilterDefinition<Dish>.Empty).ToListAsync();
+
+            if (users.Count == 0 || chefs.Count == 0 || dishes.Count == 0)
+            {
+                return;
+            }
+
+            var orders = new List<Order>
+            {
+                new Order
+                {
+                    CustomerId = users[0].Id,
+                    ChefId = chefs[0].Id,
+                    Items = new List<OrderItem>
+                    {
+                        new OrderItem { DishId = dishes[0].Id, Quantity = 2 },
+                        new OrderItem { DishId = dishes[1].Id, Quantity = 1 }
+                    },
+                    TotalPrice = dishes[0].Price * 2 + dishes[1].Price,
+                    Status = OrderStatus.ACCEPTED,
+                    CreatedAt = DateTime.UtcNow,
+                    UpdatedAt = DateTime.UtcNow,
+                    Reviews = new List<Review>
+                    {
+                        new Review
+                        {
+                            CustomerId = users[0].Id,
+                            Rating = ReviewRating.FIVE,
+                            Comment = "A comida estava deliciosa, super recomendo!",
+                            CreatedAt = DateTime.UtcNow
+                        }
+                    }
+                },
+                new Order
+                {
+                    CustomerId = users[1].Id,
+                    ChefId = chefs[1].Id,
+                    Items = new List<OrderItem>
+                    {
+                        new OrderItem { DishId = dishes[2].Id, Quantity = 1 },
+                        new OrderItem { DishId = dishes[3].Id, Quantity = 3 }
+                    },
+                    TotalPrice = dishes[2].Price + dishes[3].Price * 3,
+                    Status = OrderStatus.ACCEPTED,
+                    CreatedAt = DateTime.UtcNow.AddDays(-2),
+                    UpdatedAt = DateTime.UtcNow.AddDays(-1),
+                    Reviews = new List<Review>
+                    {
+                        new Review
+                        {
+                            CustomerId = users[1].Id,
+                            Rating = ReviewRating.FOUR,
+                            Comment = "Bom, mas poderia ser mais temperado.",
+                            CreatedAt = DateTime.UtcNow.AddDays(-1)
+                        }
+                    }
+                },
+                new Order
+                {
+                    CustomerId = users[2].Id,
+                    ChefId = chefs[2].Id,
+                    Items = new List<OrderItem>
+                    {
+                        new OrderItem { DishId = dishes[4].Id, Quantity = 2 }
+                    },
+                    TotalPrice = dishes[4].Price * 2,
+                    Status = OrderStatus.ACCEPTED,
+                    CreatedAt = DateTime.UtcNow.AddDays(-3),
+                    UpdatedAt = DateTime.UtcNow.AddDays(-2),
+                    Reviews = new List<Review>
+                    {
+                        new Review
+                        {
+                            CustomerId = users[2].Id,
+                            Rating = ReviewRating.THREE,
+                            Comment = "A comida chegou fria e não estava tão saborosa.",
+                            CreatedAt = DateTime.UtcNow.AddDays(-2)
+                        }
+                    }
+                }
+            };
+
+            await _orderCollection.InsertManyAsync(orders);
+        }
+
     }
 }
