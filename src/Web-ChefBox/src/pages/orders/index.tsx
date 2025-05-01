@@ -11,12 +11,15 @@ import { JSX, useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { useOrdersContext } from "@/context/OrdersContext";
 import { useNavigate } from "react-router";
+// import orders from "../orders/orders.json"; 
 
 export default function Orders() {
 
+    //para usar o json local, descomente o import 
+
     const [currentPage, setCurrentPage] = useState(1);
     const itemsPerPage = 2;
-    const { fetchOrders, orders, setSelectedOrder, selectedOrder } = useOrdersContext();
+    const { fetchOrders, orders,setSelectedOrder, selectedOrder } = useOrdersContext();
     const navigate = useNavigate();
 
 
