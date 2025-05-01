@@ -1,6 +1,6 @@
+using ChefBox.Models.Enums;
 using MongoDB.Bson;
 using MongoDB.Bson.Serialization.Attributes;
-using ChefBox.Models.Enums;
 
 
 namespace ChefBox.Models;
@@ -13,6 +13,12 @@ public class Order
     [BsonElement("customerId")]
     [BsonRepresentation(BsonType.ObjectId)]
     public string CustomerId { get; set; } = string.Empty;
+
+    [BsonElement("customerName")]
+    public string CustomerName { get; set; } = string.Empty;
+
+    [BsonElement("customerAddress")]
+    public string CustomerAddress { get; set; } = string.Empty;
 
     [BsonElement("chefId")]
     [BsonRepresentation(BsonType.ObjectId)]
@@ -46,6 +52,9 @@ public class OrderItem
 
     [BsonElement("quantity")]
     public int Quantity { get; set; }
+
+    [BsonElement("dishName")]
+    public string DishName { get; set; } = string.Empty; 
 }
 
 public class Review
@@ -55,7 +64,7 @@ public class Review
     public string CustomerId { get; set; } = string.Empty;
 
     [BsonElement("rating")]
-    public int Rating { get; set; } // Nota de 1 a 5
+    public ReviewRating Rating { get; set; }
 
     [BsonElement("comment")]
     public string Comment { get; set; } = string.Empty;
