@@ -11,6 +11,7 @@ const api = axios.create({
 export default api;
 
 api.interceptors.request.use((config) => {
-    config.headers.Authorization = "Bearer ";
+    config.headers.Authorization = "Bearer "; // Adicione o token de autenticação aqui, se necessário
+    //faça autenticação no swagger e coloque o token aqui
     return config;
 });
