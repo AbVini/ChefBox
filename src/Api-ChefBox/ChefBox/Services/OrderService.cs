@@ -11,6 +11,7 @@ public class OrderService
 {
     private readonly IMongoCollection<Order> _ordersCollection;
     private readonly IMongoCollection<Dish> _dishCollection;
+    private readonly IMongoCollection<User> _userCollection;
 
     public OrderService(IOptions<MongoDbSettings> settings)
     {
@@ -18,6 +19,7 @@ public class OrderService
         var db = client.GetDatabase(settings.Value.DatabaseName);
         _ordersCollection = db.GetCollection<Order>("Order");
         _dishCollection = db.GetCollection<Dish>("Dish");
+        _userCollection = db.GetCollection<User>("User");
     }
 
     public async Task<ServiceResult<List<Order>>> GetOrderHistory(string customerId)
@@ -83,17 +85,28 @@ public class OrderService
             return dish != null ? dish.SpecialOffer.NewPrice * item.Quantity : 0;
         });
 
+        var customer = await _userCollection.Find(u => u.Id == customerId).FirstOrDefaultAsync();
+        if (customer == null)
+            return result.SetError("Cliente não encontrado.");
+
         var order = new Order
         {
             CustomerId = customerId,
+            CustomerName = customer.Name,
+            CustomerAddress = customer.Address,
             ChefId = chefId,
-            Items = createOrderDto.Items.Select(i => new OrderItem
+            Items = createOrderDto.Items.Select(i =>
             {
-                DishId = i.DishId,
-                Quantity = i.Quantity
+                var dish = dishes.FirstOrDefault(d => d.Id == i.DishId);
+                return new OrderItem
+                {
+                    DishId = i.DishId,
+                    Quantity = i.Quantity,
+                    DishName = dish?.Name ?? "Prato não encontrado"
+                };
             }).ToList(),
             TotalPrice = totalPrice,
-            Status = OrderStatus.PENDING, // Uso do enum corrigido
+            Status = OrderStatus.PENDING,
             CreatedAt = DateTime.UtcNow,
             UpdatedAt = DateTime.UtcNow
         };
