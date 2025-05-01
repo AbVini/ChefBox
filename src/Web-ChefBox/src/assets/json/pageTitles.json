@@ -10,6 +10,11 @@
       "pageSubtitle": "Gerencie seus pedidos aqui."
     },
     {
+      "path": "/pedidos/detalhes",
+      "pageTitle": "Detalhe do Pedido",
+      "pageSubtitle": "Acompanhar seus pedidos nunca foi tão fácil"
+    },
+    {
       "path": "/avaliacoes",
       "pageTitle": "Avaliações",
       "pageSubtitle": "Veja as avaliações dos seus pratos."

@@ -14,6 +14,12 @@ public class Order
     [BsonRepresentation(BsonType.ObjectId)]
     public string CustomerId { get; set; } = string.Empty;
 
+    [BsonElement("customerName")]
+    public string CustomerName { get; set; } = string.Empty;
+
+    [BsonElement("customerAddress")]
+    public string CustomerAddress { get; set; } = string.Empty;
+
     [BsonElement("chefId")]
     [BsonRepresentation(BsonType.ObjectId)]
     public string ChefId { get; set; } = string.Empty;
@@ -46,6 +52,9 @@ public class OrderItem
 
     [BsonElement("quantity")]
     public int Quantity { get; set; }
+
+    [BsonElement("dishName")]
+    public string DishName { get; set; } = string.Empty; 
 }
 
 public class Review
