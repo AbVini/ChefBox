@@ -403,6 +403,48 @@
         "urlTemplate": "/api/notification/unread-count",
         "description": "Obter quantidade de notificações não lidas do usuário"
       }
+    },
+    {
+      "type": "Microsoft.ApiManagement/service/apis/operations",
+      "apiVersion": "2022-08-01",
+      "name": "[concat(parameters('apiManagementName'), '/chefbox-api/orderHistory')]",
+      "dependsOn": [
+        "[resourceId('Microsoft.ApiManagement/service/apis', parameters('apiManagementName'), 'chefbox-api')]"
+      ],
+      "properties": {
+        "displayName": "Get Orders",
+        "method": "GET",
+        "urlTemplate": "/api/notification/orderHistory",
+        "description": "Lista todos os pedidos"
+      }
+    },
+    {
+      "type": "Microsoft.ApiManagement/service/apis/operations",
+      "apiVersion": "2022-08-01",
+      "name": "[concat(parameters('apiManagementName'), '/chefbox-api/{orderId}/review')]",
+      "dependsOn": [
+        "[resourceId('Microsoft.ApiManagement/service/apis', parameters('apiManagementName'), 'chefbox-api')]"
+      ],
+      "properties": {
+        "displayName": "Create a review order",
+        "method": "POST",
+        "urlTemplate": "/api/notification/{orderId}/review",
+        "description": "Cria avaliação para um pedido"
+      }
+    },
+    {
+      "type": "Microsoft.ApiManagement/service/apis/operations",
+      "apiVersion": "2022-08-01",
+      "name": "[concat(parameters('apiManagementName'), '/chefbox-api/update-schedule')]",
+      "dependsOn": [
+        "[resourceId('Microsoft.ApiManagement/service/apis', parameters('apiManagementName'), 'chefbox-api')]"
+      ],
+      "properties": {
+        "displayName": "Update chef schedule",
+        "method": "PUT",
+        "urlTemplate": "/api/notification/update-schedule",
+        "description": "Atualiza horário do chef"
+      }
     }
   ],
   "outputs": {

@@ -1,6 +1,6 @@
+using ChefBox.Models.Enums;
 using MongoDB.Bson;
 using MongoDB.Bson.Serialization.Attributes;
-using ChefBox.Models.Enums;
 
 
 namespace ChefBox.Models;
@@ -64,7 +64,7 @@ public class Review
     public string CustomerId { get; set; } = string.Empty;
 
     [BsonElement("rating")]
-    public int Rating { get; set; } // Nota de 1 a 5
+    public ReviewRating Rating { get; set; }
 
     [BsonElement("comment")]
     public string Comment { get; set; } = string.Empty;
