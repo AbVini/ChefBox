@@ -1,0 +1,134 @@
+[
+  {
+    "orderId": "order-001",
+    "customerName": "Carlos Roberto",
+    "chefName": "João Mendes",
+    "items": [
+      { "dishName": "Feijoada Tradicional", "quantity": 2, "price": 38.90 },
+      { "dishName": "Tropeiro Especial", "quantity": 1, "price": 35.50 },
+      { "dishName": "Quiche de Espinafre", "quantity": 2, "price": 28.00 },
+      { "dishName": "Torta de Legumes", "quantity": 1, "price": 35.00 },
+      { "dishName": "Quiche de Espinafre", "quantity": 2, "price": 28.00 },
+      { "dishName": "Torta de Legumes", "quantity": 1, "price": 35.00 }
+    ],
+    "totalPrice": 113.30,
+    "status": "PENDING",
+    "createdAt": "2025-04-28T14:30:00Z",
+    "updatedAt": "2025-04-28T14:30:00Z"
+  },
+  {
+    "orderId": "order-002",
+    "customerName": "Gabriela Silva",
+    "chefName": "Mariana Oliveira",
+    "items": [
+      { "dishName": "Moqueca de Peixe", "quantity": 1, "price": 42.90 },
+      { "dishName": "Escondidinho de Carne Seca", "quantity": 2, "price": 36.50 }
+    ],
+    "totalPrice": 115.90,
+    "status": "DELIVERED",
+    "createdAt": "2025-04-27T10:00:00Z",
+    "updatedAt": "2025-04-27T12:00:00Z"
+  },
+  {
+    "orderId": "order-003",
+    "customerName": "Thiago Santos",
+    "chefName": "Laura Almeida",
+    "items": [
+      { "dishName": "Curry de Grão-de-Bico", "quantity": 3, "price": 30.90 }
+    ],
+    "totalPrice": 92.70,
+    "status": "OUT_FOR_DELIVERY",
+    "createdAt": "2025-04-28T08:00:00Z",
+    "updatedAt": "2025-04-28T09:30:00Z"
+  },
+  {
+    "orderId": "order-004",
+    "customerName": "Ana Paula",
+    "chefName": "Ricardo Lima",
+    "items": [
+      { "dishName": "Picanha na Brasa", "quantity": 2, "price": 50.00 },
+      { "dishName": "Arroz de Carreteiro", "quantity": 3, "price": 25.00 }
+    ],
+    "totalPrice": 175.00,
+    "status": "ACCEPTED",
+    "createdAt": "2025-04-26T18:00:00Z",
+    "updatedAt": "2025-04-26T18:30:00Z"
+  },
+  {
+    "orderId": "order-005",
+    "customerName": "João Pedro",
+    "chefName": "Fernanda Souza",
+    "items": [
+      { "dishName": "Salada Caesar", "quantity": 1, "price": 20.00 },
+      { "dishName": "Batata Frita", "quantity": 2, "price": 15.00 }
+    ],
+    "totalPrice": 50.00,
+    "status": "REJECTED",
+    "createdAt": "2025-04-25T12:00:00Z",
+    "updatedAt": "2025-04-25T12:15:00Z"
+  },
+  {
+    "orderId": "order-006",
+    "customerName": "Mariana Costa",
+    "chefName": "Lucas Almeida",
+    "items": [
+      { "dishName": "Bobó de Camarão", "quantity": 2, "price": 45.00 },
+      { "dishName": "Farofa de Banana", "quantity": 1, "price": 18.00 }
+    ],
+    "totalPrice": 108.00,
+    "status": "DELIVERED",
+    "createdAt": "2025-04-24T14:00:00Z",
+    "updatedAt": "2025-04-24T15:00:00Z"
+  },
+  {
+    "orderId": "order-007",
+    "customerName": "Ricardo Pereira",
+    "chefName": "Ana Clara",
+    "items": [
+      { "dishName": "Camarão ao Alho e Óleo", "quantity": 3, "price": 55.00 }
+    ],
+    "totalPrice": 165.00,
+    "status": "PENDING",
+    "createdAt": "2025-04-23T16:00:00Z",
+    "updatedAt": "2025-04-23T16:00:00Z"
+  },
+  {
+    "orderId": "order-008",
+    "customerName": "Fernanda Lima",
+    "chefName": "Carlos Eduardo",
+    "items": [
+      { "dishName": "Quiche de Espinafre", "quantity": 2, "price": 28.00 },
+      { "dishName": "Torta de Legumes", "quantity": 1, "price": 35.00 }
+    ],
+    "totalPrice": 91.00,
+    "status": "ACCEPTED",
+    "createdAt": "2025-04-22T11:00:00Z",
+    "updatedAt": "2025-04-22T11:30:00Z"
+  },
+  {
+    "orderId": "order-009",
+    "customerName": "Paulo Henrique",
+    "chefName": "Juliana Martins",
+    "items": [
+      { "dishName": "Sopa de Lentilha", "quantity": 3, "price": 25.00 },
+      { "dishName": "Batata Assada", "quantity": 4, "price": 18.00 }
+    ],
+    "totalPrice": 147.00,
+    "status": "OUT_FOR_DELIVERY",
+    "createdAt": "2025-04-21T09:00:00Z",
+    "updatedAt": "2025-04-21T10:00:00Z"
+  },
+  {
+    "orderId": "order-010",
+    "customerName": "Juliana Souza",
+    "chefName": "Pedro Henrique",
+    "items": [
+      { "dishName": "Arroz de Carreteiro", "quantity": 2, "price": 25.00 },
+      { "dishName": "Picanha na Brasa", "quantity": 1, "price": 50.00 }
+    ],
+    "totalPrice": 100.00,
+    "status": "DELIVERED",
+    "createdAt": "2025-04-20T13:00:00Z",
+    "updatedAt": "2025-04-20T14:00:00Z"
+  }
+]
