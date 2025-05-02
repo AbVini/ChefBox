@@ -28,7 +28,7 @@ export function NavMain({
 
       <SidebarGroupContent className="flex flex-col gap-2">
         <SidebarMenu>
-          {items.map((item, i) => (
+          {items.map((item) => (
             <SidebarMenuItem
               key={item.title}
               className="flex items-center gap-2"
@@ -42,7 +42,7 @@ export function NavMain({
                 <img
                   src={
                     new URL(
-                      item.img + (i === 0 ? "-active" : "") + ".png",
+                      item.img + (location.pathname === item.url ? "-active" : "") + ".png",
                       import.meta.url,
                     ).href
                   }
