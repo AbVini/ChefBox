@@ -7,22 +7,31 @@ import Orders from "@/pages/orders";
 import Dishes from "@/pages/dishes";
 import DishDetails from "@/pages/dishes/details";
 import { Routes, Route } from "react-router";
+import { NotificationsProvider } from "@/context/NotificationContext";
+import { Toaster } from "sonner";
 
 export function AppRoutes() {
+  {/* TODO: modificar abaixo para usar o id do usuario logado */}
+  const userId = "67e44f09505fdc8595ba1631";
+  
   return (
-    <OrdersProvider>
-      <DishesProvider>
-        <DashboardLayout>
-          <Routes>
-            <Route path="/" element={<DashboardPage />} />
-            <Route path="/pedidos" element={<Orders />} />
-            <Route path="/pedidos/detalhes" element={<OrderDetails />} />
-            <Route path="/pratos" element={<Dishes />} />
-            <Route path="/pratos/detalhes/:dishId" element={<DishDetails />} />
-          </Routes>
-        </DashboardLayout>
-      </DishesProvider>
-    </OrdersProvider>
+    <>
+      <Toaster richColors position="top-right" />
+      <NotificationsProvider userId={userId || ""}>
+        <OrdersProvider>
+          <DishesProvider>
+            <DashboardLayout>
+              <Routes>
+                <Route path="/" element={<DashboardPage />} />
+                <Route path="/pedidos" element={<Orders />} />
+                <Route path="/pedidos/detalhes" element={<OrderDetails />} />
+                <Route path="/pratos" element={<Dishes />} />
+                <Route path="/pratos/detalhes/:dishId" element={<DishDetails />} />
+              </Routes>
+            </DashboardLayout>
+          </DishesProvider>
+        </OrdersProvider>
+      </NotificationsProvider>
+    </>
   );
 }
-
