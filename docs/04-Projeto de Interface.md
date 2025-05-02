@@ -2,13 +2,61 @@
 
 ## Diagrama de Fluxo
 
-O diagrama apresenta o estudo do fluxo de interação do usuário com o sistema interativo e muitas vezes sem a necessidade do desenho do design das telas da interface. Isso permite que o design das interações seja bem planejado e gere impacto na qualidade no design do wireframe interativo que será desenvolvido logo em seguida.
+Para a diagramação do fluxo de telas, foi utilizado o Mermaid, uma linguagem de marcação para diagramação de fluxos de processos, fluxos de dados, diagramas de entidade-relacionamento e diagramas de sequência.
 
-O diagrama de fluxo pode ser desenvolvido com “boxes” que possuem internamente a indicação dos principais elementos de interface - tais como menus e acessos - e funcionalidades, tais como editar, pesquisar, filtrar, configurar - e a conexão entre esses boxes a partir do processo de interação. Você pode ver mais explicações e exemplos https://www.lucidchart.com/blog/how-to-make-a-user-flow-diagram.
+```mermaid
+flowchart TD
+    Start((Início)) --> SplitUser{Tipo de Usuário}
 
-![Exemplo de Diagrama de Fluxo](img/diagramafluxo2.jpg)
+    SplitUser -->|Chef - Web| ChefLogin[Tela de Login/Registro]
+    ChefLogin --> ChefAuth{Autenticado?}
+    ChefAuth -->|Não| ChefLogin
+    ChefAuth -->|Sim| ChefDashboard[Dashboard do Chef]
 
----
+    ChefDashboard --> ChefManageDishes[Cadastrar/Editar Pratos]
+    ChefDashboard --> ChefManageOffers[Gerenciar Ofertas Especiais]
+    ChefDashboard --> ChefManageOrders[Gerenciar Pedidos]
+    ChefDashboard --> ChefProfile[Gerenciar Perfil]
+    ChefDashboard --> ChefSchedule[Configurar Horário de Funcionamento]
+
+    ChefManageOrders --> ChefOrderReceived[Receber Novo Pedido]
+    ChefOrderReceived --> ChefDecision{Aceitar Pedido?}
+    ChefDecision -->|Sim| ChefPrepare[Preparar Pedido]
+    ChefDecision -->|Não| ChefReject[Rejeitar Pedido]
+    ChefReject --> ChefNotifyReject[Notificar Cliente]
+    ChefPrepare --> ChefDelivery[Marcar como 'Saiu para Entrega']
+    ChefDelivery --> ChefPayment[Receber Pagamento]
+    ChefPayment --> ChefComplete[Marcar Pedido como Entregue]
+    ChefComplete --> ChefEnd((Fim do Fluxo do Chef))
+
+    SplitUser -->|Cliente - Mobile| ClientLogin[Tela de Login/Registro]
+    ClientLogin --> ClientAuth{Autenticado?}
+    ClientAuth -->|Não| ClientLogin
+    ClientAuth -->|Sim| ClientHome[Tela Inicial]
+
+    ClientHome --> ClientSearch[Buscar Pratos/Chefs]
+    ClientHome --> ClientFilters[Aplicar Filtros]
+    ClientHome --> ClientViewProfile[Ver Perfil do Chef]
+    ClientHome --> ClientHistory[Histórico de Pedidos]
+    ClientHome --> ClientProfile[Gerenciar Perfil]
+
+    ClientSearch --> ClientViewDish[Visualizar Detalhes do Prato]
+    ClientViewDish --> ClientAddCart[Adicionar ao Carrinho]
+    ClientAddCart --> ClientCart[Carrinho de Compras]
+    ClientCart --> ClientCheckout[Finalizar Pedido]
+    ClientCheckout --> ClientWait[Aguardar Confirmação do Chef]
+
+    %% Interação entre os fluxos
+    ClientWait --> ChefOrderReceived
+    ChefNotifyReject --> ClientRejected[Pedido Rejeitado]
+    ChefDelivery --> ClientTracking[Acompanhar Entrega]
+    ClientTracking --> ClientReceive[Receber Pedido]
+    ClientReceive --> ClientPay[Realizar Pagamento]
+    ClientPay --> ChefPayment
+    ClientPay --> ClientComplete[Pedido Completo]
+    ClientComplete --> ClientRate[Avaliar Pedido]
+    ClientRate --> ClientEnd((Fim do Fluxo do Cliente))
+```
 
 ## Wireframes
 
