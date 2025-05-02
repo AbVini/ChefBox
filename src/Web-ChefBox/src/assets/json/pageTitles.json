@@ -1,52 +1,58 @@
 [
-    {
-      "path": "/",
-      "pageTitle": "Dashboard",
-      "pageSubtitle": "Olá @user, bem-vindo(a) de volta!"
-    },
-    {
-      "path": "/pedidos",
-      "pageTitle": "Pedidos",
-      "pageSubtitle": "Gerencie seus pedidos aqui."
-    },
-    {
-      "path": "/pedidos/detalhes",
-      "pageTitle": "Detalhe do Pedido",
-      "pageSubtitle": "Acompanhar seus pedidos nunca foi tão fácil"
-    },
-    {
-      "path": "/avaliacoes",
-      "pageTitle": "Avaliações",
-      "pageSubtitle": "Veja as avaliações dos seus pratos."
-    },
-    {
-      "path": "/perfil",
-      "pageTitle": "Perfil",
-      "pageSubtitle": "Monte sua escala e só receba pedidos quando estiver ativo"
-    },
-    {
-      "path": "/ofertas",
-      "pageTitle": "Ofertas",
-      "pageSubtitle": "Defina condições especiais para seus pratos"
-    },
-    {
-      "path": "/pratos",
-      "pageTitle": "Pratos",
-      "pageSubtitle": "Mostre para o mundo o que você faz de melhor"
-    },
-    {
-      "path": "/cronograma",
-      "pageTitle": "Cronograma",
-      "pageSubtitle": "Monte sua escala e só receba pedidos quando estiver ativo"
-    },
-    {
-      "path": "/pagamento",
-      "pageTitle": "Pagamento",
-      "pageSubtitle": "Gerencie as formas de pagamento que seus clientes poderão utilizar"
-    },
-    {
-      "path": "/notificacoes",
-      "pageTitle": "Notificações",
-      "pageSubtitle": "Seus alertas de atualizações de pedidos entre outros comunicados ficam aqui"
-    }
-  ]
+  {
+    "path": "/",
+    "pageTitle": "Dashboard",
+    "pageSubtitle": "Olá @user, bem-vindo(a) de volta!"
+  },
+  {
+    "path": "/pedidos",
+    "pageTitle": "Pedidos",
+    "pageSubtitle": "Gerencie seus pedidos aqui."
+  },
+  {
+    "path": "/pedidos/detalhes",
+    "pageTitle": "Detalhe do Pedido",
+    "pageSubtitle": "Acompanhar seus pedidos nunca foi tão fácil"
+  },
+  {
+    "path": "/avaliacoes",
+    "pageTitle": "Avaliações",
+    "pageSubtitle": "Veja as avaliações dos seus pratos."
+  },
+  {
+    "path": "/perfil",
+    "pageTitle": "Perfil",
+    "pageSubtitle": "Monte sua escala e só receba pedidos quando estiver ativo"
+  },
+  {
+    "path": "/ofertas",
+    "pageTitle": "Ofertas",
+    "pageSubtitle": "Defina condições especiais para seus pratos"
+  },
+  {
+    "path": "/pratos",
+    "pageTitle": "Pratos",
+    "pageSubtitle": "Mostre para o mundo o que você faz de melhor"
+  },
+  {
+    "path": "/pratos/detalhes",
+    "pageTitle": "Pratos",
+    "pageSubtitle": "Mostre para o mundo o que você faz de melhor"
+  },
+  {
+    "path": "/cronograma",
+    "pageTitle": "Cronograma",
+    "pageSubtitle": "Monte sua escala e só receba pedidos quando estiver ativo"
+  },
+  {
+    "path": "/pagamento",
+    "pageTitle": "Pagamento",
+    "pageSubtitle": "Gerencie as formas de pagamento que seus clientes poderão utilizar"
+  },
+  {
+    "path": "/notificacoes",
+    "pageTitle": "Notificações",
+    "pageSubtitle": "Seus alertas de atualizações de pedidos entre outros comunicados ficam aqui"
+  }
+]
+

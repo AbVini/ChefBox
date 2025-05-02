@@ -1,0 +1,51 @@
+[
+  {
+    "id": "67ec6d61a3079ad6beddf73e",
+    "chefId": "67ec6d61a3079ad6beddf73a",
+    "name": "Feijoada Tradicional Mineira",
+    "foodType": "BRAZILIAN",
+    "description": "Feijoada completa com todas as carnes (costela, lombo, linguiça, paio e carne seca), acompanha arroz branco, couve refogada, farofa, laranja e molho de pimenta caseiro.",
+    "price": 38.9,
+    "imageUrl": "https://minhasreceitinhas.com.br/wp-content/uploads/2022/09/feijoada-facil-300x300.jpg",
+    "specialOffer": {
+      "id": "67ec6d61a3079ad6beddf741",
+      "chefId": "67ec6d61a3079ad6beddf73a",
+      "dishId": "67ec6d61a3079ad6beddf73e",
+      "newPrice": 35.01,
+      "expiresAt": "2025-04-30T23:59:59.999Z"
+    },
+    "createdAt": "2025-04-01T22:49:05.674Z",
+    "updatedAt": "2025-04-01T22:49:05.674Z"
+  },
+  {
+    "id": "67ec6d61a3079ad6beddf73f",
+    "chefId": "67ec6d61a3079ad6beddf73a",
+    "name": "Tropeiro Especial",
+    "foodType": "BRAZILIAN",
+    "description": "Feijão tropeiro preparado com feijão de corda, bacon, linguiça, torresmo, couve, farinha e ovos. Acompanha arroz branco, vinagrete e bisteca suína grelhada.",
+    "price": 35.5,
+    "imageUrl": "https://minhasreceitinhas.com.br/wp-content/uploads/2024/11/receita-de-feijao-tropeiro-perfeito-300x300.jpg",
+    "specialOffer": null,
+    "createdAt": "2025-04-01T22:49:05.674Z",
+    "updatedAt": "2025-04-01T22:49:05.674Z"
+  },
+  {
+    "id": "67ec6d61a3079ad6beddf740",
+    "chefId": "67ec6d61a3079ad6beddf73a",
+    "name": "Frango com Quiabo",
+    "foodType": "BRAZILIAN",
+    "description": "Frango caipira cozido com quiabo na panela de barro, temperado com alho, cebola e cheiro verde. Acompanha angu, arroz branco e tutu de feijão.",
+    "price": 32.9,
+    "imageUrl": "https://minhasreceitinhas.com.br/wp-content/uploads/2022/11/Frango-com-quiabo-mineiro-Conheca-Minas-300x300.jpg",
+    "specialOffer": {
+      "id": "67ec6d61a3079ad6beddf742",
+      "chefId": "67ec6d61a3079ad6beddf73a",
+      "dishId": "67ec6d61a3079ad6beddf740",
+      "newPrice": 27.97,
+      "expiresAt": "2025-04-15T23:59:59.999Z"
+    },
+    "createdAt": "2025-04-01T22:49:05.674Z",
+    "updatedAt": "2025-04-01T22:49:05.674Z"
+  }
+]
+
