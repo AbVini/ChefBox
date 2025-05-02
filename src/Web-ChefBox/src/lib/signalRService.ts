@@ -27,6 +27,7 @@ class SignalRService {
         }
       })
       .withAutomaticReconnect()
+      .configureLogging(signalR.LogLevel.Error)
       .build();
 
     this.connection.on("ReceiveNotification", (notification: Notification) => {
