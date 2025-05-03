@@ -68,7 +68,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
               src={
                 new URL("../assets/chefbox-logo.png", import.meta.url).href
               }
-              className="h-14"
+              className="h-14 ml-4"
             />
 
           </SidebarMenuItem>

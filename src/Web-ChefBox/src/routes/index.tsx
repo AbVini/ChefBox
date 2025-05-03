@@ -9,6 +9,7 @@ import DishDetails from "@/pages/dishes/details";
 import { Routes, Route } from "react-router";
 import { NotificationsProvider } from "@/context/NotificationContext";
 import { Toaster } from "sonner";
+import Notifications from "@/pages/notifications";
 
 export function AppRoutes() {
   {/* TODO: modificar abaixo para usar o id do usuario logado */}
@@ -27,6 +28,7 @@ export function AppRoutes() {
                 <Route path="/pedidos/detalhes" element={<OrderDetails />} />
                 <Route path="/pratos" element={<Dishes />} />
                 <Route path="/pratos/detalhes/:dishId" element={<DishDetails />} />
+                <Route path="/notificacoes" element={<Notifications />} />
               </Routes>
             </DashboardLayout>
           </DishesProvider>

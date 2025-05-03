@@ -7,9 +7,13 @@ import { IconBell } from "@tabler/icons-react";
 
 interface NotificationsContextType {
   notifications: Notification[];
+  unreadNotifications: Notification[];
   unreadCount: number;
   currentPage: number;
+  totalRecords: number;
+  totalUnreadRecords: number;
   fetchNotifications: (page?: number, pageSize?: number) => Promise<void>;
+  fetchUnreadNotifications: (page?: number, pageSize?: number) => Promise<void>;
   fetchUnreadCount: () => Promise<void>;
 }
 
@@ -23,6 +27,9 @@ export const NotificationsProvider = ({
   userId: string;
 }) => {
   const [notifications, setNotifications] = useState<Notification[]>([]);
+  const [totalRecords, setTotalRecords] = useState<number>(0);
+  const [unreadNotifications, setUnreadNotifications] = useState<Notification[]>([]);
+  const [totalUnreadRecords, setTotalUnreadRecords] = useState<number>(0);
   const [unreadCount, setUnreadCount] = useState<number>(0);
   const [currentPage, setCurrentPage] = useState<number>(1);
   const [pageSize] = useState<number>(10);
@@ -86,13 +93,24 @@ export const NotificationsProvider = ({
   // Busca as notificações com paginação
   const fetchNotifications = async (page: number = 1, pageSize: number = 10) => {
     try {
-      const fetchedNotifications = await notificationService.getAllNotifications(page, pageSize, userId);
+      const {notifications: fetchedNotifications, totalRecords} = await notificationService.getAllNotifications(page, pageSize);
       
-      if (page === 1) {
-        setNotifications(fetchedNotifications);
-      } else {
-        setNotifications(prev => [...prev, ...fetchedNotifications]);
-      }
+      setTotalRecords(totalRecords)
+      setNotifications(fetchedNotifications);
+      
+      setCurrentPage(page);
+    } catch (error) {
+      console.error("Erro ao buscar notificações:", error);
+    }
+  };
+  
+  const fetchUnreadNotifications = async (page: number = 1, pageSize: number = 10) => {
+    try {
+      console.log(`Chamando API com page=${page}, pageSize=${pageSize}`);
+      const {notifications: fetchedNotifications, totalRecords} = await notificationService.getAllUnreadNotifications(page, pageSize);
+    
+      setTotalUnreadRecords(totalRecords);
+      setUnreadNotifications(fetchedNotifications);
       
       setCurrentPage(page);
     } catch (error) {
@@ -113,9 +131,13 @@ export const NotificationsProvider = ({
     <NotificationsContext.Provider
       value={{
         notifications,
+        unreadNotifications,  
         unreadCount,
         currentPage,
+        totalRecords,
+        totalUnreadRecords,
         fetchNotifications,
+        fetchUnreadNotifications,
         fetchUnreadCount
       }}
     >
