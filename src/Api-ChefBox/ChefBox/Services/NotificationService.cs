@@ -133,12 +133,14 @@ namespace ChefBox.Services
         }
 
         // Get all notifications for a user (with pagination)
-        public async Task<ServiceResult<IEnumerable<Notification>>> GetUserNotifications(
+        public async Task<PaginatedServiceResult<IEnumerable<Notification>>> GetUserNotifications(
             string userId, 
             int page, 
             int pageSize)
         {
             var filter = Builders<Notification>.Filter.Eq(n => n.UserId, userId);
+            
+            var totalRecords = await _notificationsCollection.CountDocumentsAsync(filter);
             var sort = Builders<Notification>.Sort
                 .Ascending(n => n.IsRead)
                 .Descending(n => n.CreatedAt);
@@ -149,7 +151,7 @@ namespace ChefBox.Services
                 .Limit(pageSize)
                 .ToListAsync();
             
-            return new ServiceResult<IEnumerable<Notification>>(userNotifications);
+            return new PaginatedServiceResult<IEnumerable<Notification>>(userNotifications, (int)totalRecords);
         }    
         
         //  Start monitoring order changes to notify (Change Stream)
