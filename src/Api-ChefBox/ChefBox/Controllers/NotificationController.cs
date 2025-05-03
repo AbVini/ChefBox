@@ -43,6 +43,28 @@ public class NotificationController : CustomController
         return Ok(result.Data);
     }
     
+    [HttpGet("unread")]
+    public async Task<IActionResult> GetUnreadNotifications([FromQuery] int page = 1, [FromQuery] int pageSize = 10)
+    {
+        
+        Console.WriteLine($"Controller: Recebidos page={page}, pageSize={pageSize}");
+        var userId = UserClaims.Id(User);
+        var result = await _notificationService.GetUnreadNotifications(userId, page, pageSize);
+        
+        var resultJson = System.Text.Json.JsonSerializer.Serialize(result.Data);
+        Console.WriteLine($"Controller: Result: {resultJson}");
+        
+        if (!result.Success)
+        {
+            return BadRequest(result.Message);
+        }
+        
+        return Ok(new {
+            data = result.Data,
+            totalRecords = result.TotalRecords
+            });
+    }
+    
     [HttpGet("unread-count")]
     public async Task<IActionResult> GetUnreadCount()
     {
