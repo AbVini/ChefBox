@@ -75,21 +75,17 @@ public class OrderService
             return result.SetError("Nenhuma avaliação encontrada para este chef.");
         }
 
-        // Coletar todos os DishIds únicos usados nos pedidos
         var allDishIds = orders
             .SelectMany(o => o.Items.Select(i => i.DishId))
             .Distinct()
             .ToList();
 
-        // Buscar os pratos no banco de dados
         var dishes = await _dishCollection
             .Find(dish => allDishIds.Contains(dish.Id))
             .ToListAsync();
 
-        // Criar um dicionário de prato para consulta rápida
         var dishDict = dishes.ToDictionary(d => d.Id, d => d.Name);
 
-        // Montar a resposta com os nomes corretos
         var reviewsWithOrders = orders
             .SelectMany(order => order.Reviews.Select(review => new
             {
