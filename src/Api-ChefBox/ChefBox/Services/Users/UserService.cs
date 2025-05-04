@@ -1,4 +1,4 @@
-using ChefBox.Configurations;
+﻿using ChefBox.Configurations;
 using ChefBox.Dtos;
 using ChefBox.Models;
 using Microsoft.Extensions.Options;
@@ -157,34 +157,66 @@ public class UserService
         return new ServiceResult<IEnumerable<User>>(chefs);
     }
 
-    public async Task<bool> UpdateChefScheduleAsync(string chefId, bool isOpen, List<OperatingHours> operatingHours)
+    public async Task<bool> UpdateChefScheduleAsync(
+    string chefId,
+    bool isOpen,
+    List<OperatingHours> operatingHours)
     {
+        var userObjectId = ObjectId.Parse(chefId);
 
-        foreach (var item in operatingHours)
+        // ① Gera Ids válidos para cada dia
+        foreach (var dayItem in operatingHours)
         {
-            if (string.IsNullOrWhiteSpace(item.Id) || !ObjectId.TryParse(item.Id, out _))
-                item.Id = ObjectId.GenerateNewId().ToString();
+            if (string.IsNullOrWhiteSpace(dayItem.Id)
+                || !ObjectId.TryParse(dayItem.Id, out _))
+            {
+                dayItem.Id = ObjectId.GenerateNewId().ToString();
+            }
         }
 
-        var update = Builders<User>.Update
+        // ② Filtro correto: compara ObjectId com ObjectId
+        var filterByUser = Builders<User>.Filter
+            .Eq(u => u.Id, userObjectId.ToString())    // converte de volta para string
+            & Builders<User>.Filter.Eq(u => u.Type, "CHEF");
+
+
+        // atualiza apenas o flag IsOpen
+        var updateIsOpen = Builders<User>.Update
             .Set(u => u.IsOpen, isOpen)
-            .Set(u => u.OperatingHours, operatingHours)
             .Set(u => u.UpdatedAt, DateTime.UtcNow);
+        await _collection.UpdateOneAsync(filterByUser, updateIsOpen);
 
-        var result = await _collection.UpdateOneAsync(
-            u => u.Id.ToString().Trim() == chefId.Trim() && u.Type.ToUpper() == "CHEF",
-            update
-        );
+        // para cada dia: tenta update posicional; se não achar, faz push
+        foreach (var dayItem in operatingHours)
+        {
+            var filterElem = filterByUser &
+                Builders<User>.Filter.Eq("OperatingHours.DayOfWeek", dayItem.DayOfWeek);
 
-        return result.ModifiedCount > 0;
+            var updateElem = Builders<User>.Update
+                .Set("OperatingHours.$.OpeningTime", dayItem.OpeningTime)
+                .Set("OperatingHours.$.ClosingTime", dayItem.ClosingTime)
+                .Set(u => u.UpdatedAt, DateTime.UtcNow);
+
+            var result = await _collection.UpdateOneAsync(filterElem, updateElem);
+            if (result.MatchedCount == 0)
+            {
+                var push = Builders<User>.Update
+                    .Push(u => u.OperatingHours, dayItem)
+                    .Set(u => u.UpdatedAt, DateTime.UtcNow);
+                await _collection.UpdateOneAsync(filterByUser, push);
+            }
+        }
+
+        return true;
     }
+
 
     public async Task<ServiceResult<List<OperatingHours>>> GetOperatingHoursAsync(string userId)
     {
         var user = await _collection.Find(u => u.Id == userId && u.Type.ToUpper() == "CHEF").FirstOrDefaultAsync();
 
         if (user == null)
-            return new ServiceResult<List<OperatingHours>>().SetError("Chef n�o encontrado.");
+            return new ServiceResult<List<OperatingHours>>().SetError("Chef não encontrado.");
 
         return new ServiceResult<List<OperatingHours>>(user.OperatingHours);
     }
