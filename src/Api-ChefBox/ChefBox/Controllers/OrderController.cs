@@ -50,6 +50,20 @@ namespace ChefBox.Controllers
             return Ok(result.Data);
         }
 
+        [HttpGet("chef/reviews")]
+        public async Task<IActionResult> GetReviewsByChef()
+        {
+            var chefId = UserClaims.Id(User);
+            if (string.IsNullOrEmpty(chefId))
+                return Unauthorized("Usuário não autenticado.");
+
+            var result = await _orderService.GetReviewsByChef(chefId);
+            if (!result.Success)
+                return NotFound(result.Message);
+
+            return Ok(result.Data);
+        }
+
         /// <summary>
         /// Cria um novo pedido.
         /// </summary>

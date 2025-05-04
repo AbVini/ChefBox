@@ -3,6 +3,7 @@ using ChefBox.Dtos;
 using ChefBox.Models;
 using ChefBox.Models.Enums;
 using Microsoft.Extensions.Options;
+using MongoDB.Bson;
 using MongoDB.Driver;
 
 namespace ChefBox.Services;
@@ -27,7 +28,7 @@ public class OrderService
         var result = new ServiceResult<List<Order>>();
 
         var orders = await _ordersCollection
-            .Find(order => order.CustomerId.Trim().Equals(customerId))
+            .Find(order => order.CustomerId.ToString().Trim().Equals(customerId))
             .ToListAsync();
 
         if (orders == null || orders.Count == 0)
@@ -39,7 +40,7 @@ public class OrderService
 
     public async Task<ServiceResult<Order>> AddReview(string orderId, string customerId, Review review)
     {
-        var order = await _ordersCollection.Find(o => o.Id.ToString().Equals(orderId) && o.CustomerId.Trim().Equals(customerId)).FirstOrDefaultAsync();
+        var order = await _ordersCollection.Find(o => o.Id.ToString().Equals(orderId) && o.CustomerId.ToString().Trim().Equals(customerId)).FirstOrDefaultAsync();
         if (order == null)
             return new ServiceResult<Order>().SetError("Pedido não encontrado");
 
@@ -54,6 +55,31 @@ public class OrderService
 
         return new ServiceResult<Order>(order);
 
+    }
+
+    public async Task<ServiceResult<List<Review>>> GetReviewsByChef(string chefId)
+    {
+        var result = new ServiceResult<List<Review>>();
+
+        if (!ObjectId.TryParse(chefId, out _))
+        {
+            return result.SetError("Invalid chef ID format");
+        }
+
+        var orders = await _ordersCollection
+            .Find(order => order.ChefId == chefId)
+            .ToListAsync();
+
+        if (orders == null || !orders.Any())
+        {
+            return result.SetError("Nenhuma avaliação encontrada para este chef.");
+        }
+
+        var reviews = orders
+            .SelectMany(order => order.Reviews)
+            .ToList();
+
+        return result.SetSuccess(reviews);
     }
 
     public async Task<ServiceResult<Order>> CreateOrder(CreateOrderDto createOrderDto, string customerId)
