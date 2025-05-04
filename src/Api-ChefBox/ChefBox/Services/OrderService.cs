@@ -57,9 +57,9 @@ public class OrderService
 
     }
 
-    public async Task<ServiceResult<List<Review>>> GetReviewsByChef(string chefId)
+    public async Task<ServiceResult<List<object>>> GetReviewsByChef(string chefId)
     {
-        var result = new ServiceResult<List<Review>>();
+        var result = new ServiceResult<List<object>>();
 
         if (!ObjectId.TryParse(chefId, out _))
         {
@@ -75,11 +75,35 @@ public class OrderService
             return result.SetError("Nenhuma avaliação encontrada para este chef.");
         }
 
-        var reviews = orders
-            .SelectMany(order => order.Reviews)
+        // Coletar todos os DishIds únicos usados nos pedidos
+        var allDishIds = orders
+            .SelectMany(o => o.Items.Select(i => i.DishId))
+            .Distinct()
             .ToList();
 
-        return result.SetSuccess(reviews);
+        // Buscar os pratos no banco de dados
+        var dishes = await _dishCollection
+            .Find(dish => allDishIds.Contains(dish.Id))
+            .ToListAsync();
+
+        // Criar um dicionário de prato para consulta rápida
+        var dishDict = dishes.ToDictionary(d => d.Id, d => d.Name);
+
+        // Montar a resposta com os nomes corretos
+        var reviewsWithOrders = orders
+            .SelectMany(order => order.Reviews.Select(review => new
+            {
+                Review = review,
+                OrderItems = order.Items.Select(item => new
+                {
+                    item.DishId,
+                    DishName = dishDict.ContainsKey(item.DishId) ? dishDict[item.DishId] : "",
+                    item.Quantity
+                }).ToList()
+            }))
+            .ToList();
+
+        return result.SetSuccess(reviewsWithOrders.Cast<object>().ToList());
     }
 
     public async Task<ServiceResult<Order>> CreateOrder(CreateOrderDto createOrderDto, string customerId)
