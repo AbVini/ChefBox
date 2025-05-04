@@ -9,7 +9,7 @@ import {
 } from "@/components/ui/carousel";
 import { useNavigate } from "react-router";
 
-export default function DashboardPage() {
+export default function Dashboard() {
   const navigate = useNavigate()
   return (
     <div className="flex flex-1 flex-col">
