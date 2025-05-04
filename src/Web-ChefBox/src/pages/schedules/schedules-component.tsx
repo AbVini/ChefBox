@@ -23,9 +23,9 @@ export const SchedulesComponent = () => {
 
   return (
     <div className="m-12">
-      <div className=" bg-white p-4 rounded-lg shadow-md border border-[var(--color-border-gray)]">
+      <div className="h-full bg-white p-4 rounded-lg shadow-md border border-[var(--color-border-gray)]">
         <div className="p-5">
-          <h2 className="  text-xl text-[#3c3f42] font-semibold mb-4">
+          <h2 className="text-xl text-[#3c3f42] font-semibold mb-4">
             Horário de Funcionamento diário
           </h2>
         </div>
