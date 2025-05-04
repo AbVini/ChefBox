@@ -1,14 +1,15 @@
+import { Routes, Route } from "react-router";
+import { Toaster } from "sonner";
 import DashboardPage from "@/app/dashboard/page";
 import DashboardLayout from "@/components/layouts/dashboard";
 import { OrdersProvider } from "@/context/OrdersContext";
 import { DishesProvider } from "@/context/DishesContext";
+import { NotificationsProvider } from "@/context/NotificationContext";
 import OrderDetails from "@/pages/orderDetails";
 import Orders from "@/pages/orders";
 import Dishes from "@/pages/dishes";
 import DishDetails from "@/pages/dishes/details";
-import { Routes, Route } from "react-router";
-import { NotificationsProvider } from "@/context/NotificationContext";
-import { Toaster } from "sonner";
+import { SchedulesComponent } from "@/pages/schedules";
 
 export function AppRoutes() {
   {/* TODO: modificar abaixo para usar o id do usuario logado */}
@@ -26,6 +27,7 @@ export function AppRoutes() {
                 <Route path="/pedidos" element={<Orders />} />
                 <Route path="/pedidos/detalhes" element={<OrderDetails />} />
                 <Route path="/pratos" element={<Dishes />} />
+                <Route path="/cronograma" element={<SchedulesComponent />} />
                 <Route path="/pratos/detalhes/:dishId" element={<DishDetails />} />
               </Routes>
             </DashboardLayout>
