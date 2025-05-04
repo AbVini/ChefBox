@@ -164,7 +164,6 @@ public class UserService
     {
         var userObjectId = ObjectId.Parse(chefId);
 
-        // ① Gera Ids válidos para cada dia
         foreach (var dayItem in operatingHours)
         {
             if (string.IsNullOrWhiteSpace(dayItem.Id)
@@ -174,19 +173,16 @@ public class UserService
             }
         }
 
-        // ② Filtro correto: compara ObjectId com ObjectId
         var filterByUser = Builders<User>.Filter
-            .Eq(u => u.Id, userObjectId.ToString())    // converte de volta para string
+            .Eq(u => u.Id, userObjectId.ToString())
             & Builders<User>.Filter.Eq(u => u.Type, "CHEF");
 
 
-        // atualiza apenas o flag IsOpen
         var updateIsOpen = Builders<User>.Update
             .Set(u => u.IsOpen, isOpen)
             .Set(u => u.UpdatedAt, DateTime.UtcNow);
         await _collection.UpdateOneAsync(filterByUser, updateIsOpen);
 
-        // para cada dia: tenta update posicional; se não achar, faz push
         foreach (var dayItem in operatingHours)
         {
             var filterElem = filterByUser &
@@ -209,7 +205,6 @@ public class UserService
 
         return true;
     }
-
 
     public async Task<ServiceResult<List<OperatingHours>>> GetOperatingHoursAsync(string userId)
     {
