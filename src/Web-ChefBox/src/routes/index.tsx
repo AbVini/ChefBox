@@ -1,4 +1,4 @@
-import DashboardPage from "@/app/dashboard/page";
+import Dashboard from "@/pages/dashboard";
 import DashboardLayout from "@/components/layouts/dashboard";
 import { OrdersProvider } from "@/context/OrdersContext";
 import { DishesProvider } from "@/context/DishesContext";
@@ -22,7 +22,7 @@ export function AppRoutes() {
           <DishesProvider>
             <DashboardLayout>
               <Routes>
-                <Route path="/" element={<DashboardPage />} />
+                <Route path="/" element={<Dashboard />} />
                 <Route path="/pedidos" element={<Orders />} />
                 <Route path="/pedidos/detalhes" element={<OrderDetails />} />
                 <Route path="/pratos" element={<Dishes />} />
