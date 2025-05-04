@@ -37,9 +37,9 @@ export const NotificationsProvider = ({
   useEffect(() => {
     if (userId) {
       // Conecta ao SignalR hub
-      signalRService.init(userId).catch(error => {
-        console.error("Falha ao inicializar SignalR:", error);
-      });
+      // signalRService.init(userId).catch(error => {
+      //   console.error("Falha ao inicializar SignalR:", error);
+      // });
 
       const handleNewNotification = (notification: Notification) => {
         // Adiciona a nova notificação ao estado
