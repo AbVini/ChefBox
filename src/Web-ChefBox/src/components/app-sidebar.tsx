@@ -28,6 +28,11 @@ const data = {
       img: "../assets/pratos",
     },
     {
+      title: "Cronograma",
+      url: "/cronograma",
+      img: "../assets/cronograma",
+    },
+    {
       title: "Ofertas",
       url: "/ofertas",
       img: "../assets/ofertas",
@@ -65,12 +70,9 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
         <SidebarMenu>
           <SidebarMenuItem>
             <img
-              src={
-                new URL("../assets/chefbox-logo.png", import.meta.url).href
-              }
+              src={new URL("../assets/chefbox-logo.png", import.meta.url).href}
               className="h-14"
             />
-
           </SidebarMenuItem>
         </SidebarMenu>
       </SidebarHeader>
@@ -80,8 +82,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
         <NavMain items={data.otherNav} title="Outros" />
       </SidebarContent>
 
-      <SidebarFooter>
-      </SidebarFooter>
+      <SidebarFooter></SidebarFooter>
     </Sidebar>
   );
 }
