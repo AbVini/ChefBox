@@ -43,7 +43,7 @@ public class UserService
         {
             return result.SetError("email_in_use");
         }
-        
+
         _collection.InsertOne(CreateUserFactory.Handle(dto, type));
 
         var newUser = _collection.Find(u => u.Email == dto.Email).FirstOrDefault();
@@ -159,9 +159,10 @@ public class UserService
 
     public async Task<bool> UpdateChefScheduleAsync(string chefId, bool isOpen, List<OperatingHours> operatingHours)
     {
+
         foreach (var item in operatingHours)
         {
-            if (string.IsNullOrWhiteSpace(item.Id))
+            if (string.IsNullOrWhiteSpace(item.Id) || !ObjectId.TryParse(item.Id, out _))
                 item.Id = ObjectId.GenerateNewId().ToString();
         }
 
@@ -171,48 +172,61 @@ public class UserService
             .Set(u => u.UpdatedAt, DateTime.UtcNow);
 
         var result = await _collection.UpdateOneAsync(
-            u => u.Id == chefId && u.Type.ToUpper() == "CHEF", update);
+            u => u.Id.ToString().Trim() == chefId.Trim() && u.Type.ToUpper() == "CHEF",
+            update
+        );
 
         return result.ModifiedCount > 0;
     }
-    
+
+    public async Task<ServiceResult<List<OperatingHours>>> GetOperatingHoursAsync(string userId)
+    {
+        var user = await _collection.Find(u => u.Id == userId && u.Type.ToUpper() == "CHEF").FirstOrDefaultAsync();
+
+        if (user == null)
+            return new ServiceResult<List<OperatingHours>>().SetError("Chef não encontrado.");
+
+        return new ServiceResult<List<OperatingHours>>(user.OperatingHours);
+    }
+
+
     public async Task<ServiceResult<UserPaymentInfoListDto>> GetPaymentInfosByUserIdAsync(string userId)
     {
         var user = await _collection.Find(u => u.Id == userId).FirstOrDefaultAsync();
-        
+
         if (user == null)
             return new ServiceResult<UserPaymentInfoListDto>().SetError($"User with ID {userId} not found");
-            
+
         return new ServiceResult<UserPaymentInfoListDto>(new UserPaymentInfoListDto(user));
     }
-    
+
     public async Task<ServiceResult<PaymentInfoDto>> GetPaymentInfoByIdAsync(string userId, string paymentInfoId)
     {
         var user = await _collection.Find(u => u.Id == userId).FirstOrDefaultAsync();
-        
+
         if (user == null)
             return new ServiceResult<PaymentInfoDto>().SetError($"User with ID {userId} not found");
-            
+
         var paymentInfo = user.PaymentInfo.FirstOrDefault(p => p.Id == paymentInfoId);
-        
+
         if (paymentInfo == null)
             return new ServiceResult<PaymentInfoDto>().SetError($"Payment info with ID {paymentInfoId} not found for user {userId}");
-            
+
         return new ServiceResult<PaymentInfoDto>(new PaymentInfoDto(paymentInfo));
     }
-    
+
     //with this approach we are replacing the entire list of payment infos, so its not necessary secundary methods to add or remove
     //if you want to add or remove a payment info, you can just call this method with the new list of payment infos
     public async Task<ServiceResult<List<PaymentInfoDto>>> UpdatePaymentInfosAsync(string userId, UpdatePaymentInfosDto updatePaymentInfoDto)
     {
         var user = await _collection.Find(u => u.Id == userId).FirstOrDefaultAsync();
-        
+
         if (user == null)
             return new ServiceResult<List<PaymentInfoDto>>().SetError($"User with ID {userId} not found");
-        
-        
+
+
         var newPaymentInfos = new List<PaymentInfo>();
-        
+
         foreach (var itemDto in updatePaymentInfoDto.PaymentInfos)
         {
             var paymentInfo = new PaymentInfo
@@ -221,16 +235,16 @@ public class UserService
                 PaymentType = itemDto.PaymentType,
                 PaymentKey = itemDto.PaymentKey
             };
-            
+
             newPaymentInfos.Add(paymentInfo);
         }
-        
+
         // replace the entire list of payment infos and update the updatedAt field
         user.PaymentInfo = newPaymentInfos;
         user.UpdatedAt = DateTime.UtcNow;
-        
+
         await _collection.ReplaceOneAsync(u => u.Id == userId, user);
-        
+
         return new ServiceResult<List<PaymentInfoDto>>(
             newPaymentInfos.Select(p => new PaymentInfoDto(p)).ToList()
         );
