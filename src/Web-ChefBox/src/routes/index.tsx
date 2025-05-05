@@ -6,34 +6,49 @@ import OrderDetails from "@/pages/orderDetails";
 import Orders from "@/pages/orders";
 import Dishes from "@/pages/dishes";
 import DishDetails from "@/pages/dishes/details";
-import { Routes, Route } from "react-router";
+import { Routes, Route, Navigate, useLocation } from "react-router";
 import { NotificationsProvider } from "@/context/NotificationContext";
 import { Toaster } from "sonner";
+import { useAuthContext } from "@/context/AuthContext";
+import Login from "@/pages/login";
+import Register from "@/pages/register";
 import Notifications from "@/pages/notifications";
 
 export function AppRoutes() {
-  {/* TODO: modificar abaixo para usar o id do usuario logado */}
-  const userId = "67e44f09505fdc8595ba1631";
-  
+  const { isAuth, userId } = useAuthContext();
+  const location = useLocation();
+
   return (
     <>
       <Toaster richColors position="top-right" />
-      <NotificationsProvider userId={userId || ""}>
-        <OrdersProvider>
-          <DishesProvider>
-            <DashboardLayout>
-              <Routes>
-                <Route path="/" element={<Dashboard />} />
-                <Route path="/pedidos" element={<Orders />} />
-                <Route path="/pedidos/detalhes" element={<OrderDetails />} />
-                <Route path="/pratos" element={<Dishes />} />
-                <Route path="/pratos/detalhes/:dishId" element={<DishDetails />} />
-                <Route path="/notificacoes" element={<Notifications />} />
-              </Routes>
-            </DashboardLayout>
-          </DishesProvider>
-        </OrdersProvider>
-      </NotificationsProvider>
+      {location && isAuth ? (
+        <NotificationsProvider userId={userId || ""}>
+          <OrdersProvider>
+            <DishesProvider>
+              <DashboardLayout>
+                <Routes>
+                  <Route path="/" element={<Dashboard />} />
+                  <Route path="/pedidos" element={<Orders />} />
+                  <Route path="/pedidos/detalhes" element={<OrderDetails />} />
+                  <Route path="/pratos" element={<Dishes />} />
+                  <Route
+                    path="/pratos/detalhes/:dishId"
+                    element={<DishDetails />}
+                  />
+                  <Route path="/notificacoes" element={<Notifications />} />
+                  <Route path="*" element={<Navigate to="/" />} />
+                </Routes>
+              </DashboardLayout>
+            </DishesProvider>
+          </OrdersProvider>
+        </NotificationsProvider>
+      ) : (
+        <Routes>
+          <Route path="/login" element={<Login />} />
+          <Route path="/register" element={<Register />} />
+          <Route path="*" element={<Navigate to="/login" />} />
+        </Routes>
+      )}
     </>
   );
 }
