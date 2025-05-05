@@ -16,6 +16,7 @@ import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useState } from "react";
 import { useAuthContext } from "@/context/AuthContext";
+import { useNavigate } from "react-router";
 
 const loginSchema = z.object({
   email: z.string().email("E-mail inválido").min(1, "E-mail é obrigatório"),
@@ -29,7 +30,8 @@ export function LoginForm({
   ...props
 }: React.ComponentProps<"form">) {
   const { login } = useAuthContext();
-  const [isFetching, setIsFetching] = useState(false)
+  const [isFetching, setIsFetching] = useState(false);
+  const navigate = useNavigate();
 
   const form = useForm<LoginFormData>({
     resolver: zodResolver(loginSchema),
@@ -40,9 +42,13 @@ export function LoginForm({
   });
 
   const onSubmit = async (data: LoginFormData) => {
-    setIsFetching(true)
-    await login!(data);
-    setIsFetching(false)
+    setIsFetching(true);
+
+    if (login) {
+      await login(data);
+    }
+
+    setIsFetching(false);
   };
 
   return (
@@ -51,12 +57,12 @@ export function LoginForm({
         <CardTitle>
           <div className="flex items-center">
             Acessar
-            <a
-              href="#"
+            <button
+              onClick={() => navigate("/register")}
               className="ml-auto text-sm font-normal underline-offset-4 hover:underline"
             >
               Criar nova conta →
-            </a>
+            </button>
           </div>
         </CardTitle>
       </CardHeader>
@@ -101,6 +107,13 @@ export function LoginForm({
             </Button>
           </form>
         </Form>
+
+        <button
+          onClick={() => navigate("/register")}
+          className="ml-auto text-sm font-normal underline-offset-4 hover:underline text-center w-full mt-4"
+        >
+          Esqueci minha senha!
+        </button>
       </CardContent>
     </Card>
   );

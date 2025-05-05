@@ -6,15 +6,23 @@ import { toast } from "sonner";
 type AuthContextType = {
   isAuth: boolean;
   jwt: string;
-  userId: string;
+  user: UserAuthContext;
   login?: (dto: LoginDto) => Promise<void>;
   logout?: () => void;
 };
 
+type UserAuthContext = {
+  id: string;
+  nome: string;
+};
+
 const AuthContext = createContext<AuthContextType>({
-  isAuth: false,
   jwt: "",
-  userId: "",
+  user: {
+    id: "",
+    nome: "",
+  },
+  isAuth: false,
 });
 
 export const useAuthContext = () => useContext(AuthContext);
@@ -28,7 +36,11 @@ export const AuthProvider = ({
 
   const [isAuth, setIsAuth] = useState(false);
   const [jwt, setJwt] = useState("");
-  const [userId] = useState("67e44f09505fdc8595ba1631");
+
+  const [user] = useState<UserAuthContext>({
+    id: "67e44f09505fdc8595ba1631",
+    nome: "",
+  });
 
   const login = async (dto: LoginDto) => {
     try {
@@ -53,7 +65,7 @@ export const AuthProvider = ({
   const logout = () => {
     setJwt("");
     sessionStorage.removeItem("jwt");
-    setIsAuth(false)
+    setIsAuth(false);
 
     navigate("/login");
   };
@@ -67,7 +79,7 @@ export const AuthProvider = ({
   }, []);
 
   return (
-    <AuthContext.Provider value={{ jwt, isAuth, userId, login, logout }}>
+    <AuthContext.Provider value={{ jwt, isAuth, login, logout, user }}>
       {children}
     </AuthContext.Provider>
   );

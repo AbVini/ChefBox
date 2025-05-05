@@ -3,23 +3,26 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardHeader, CardTitle } from "./ui/card";
+import { useNavigate } from "react-router";
 
 export function RegisterForm({
   className,
   ...props
 }: React.ComponentProps<"form">) {
+  const navigate = useNavigate();
+
   return (
     <Card className="w-full">
       <CardHeader>
         <CardTitle>
           <div className="flex items-center">
             Criar nova conta
-            <a
-              href="#"
+            <button
+              onClick={() => navigate("/login")}
               className="ml-auto text-sm font-normal underline-offset-4 hover:underline"
             >
               ← Voltar para acesso
-            </a>
+            </button>
           </div>
         </CardTitle>
       </CardHeader>
@@ -29,15 +32,21 @@ export function RegisterForm({
           <div className="grid gap-6">
             <div className="grid gap-3">
               <Label htmlFor="name">Nome completo</Label>
+              <Input id="name" type="string" required />
+            </div>
+
+            <div className="grid gap-3">
+              <Label htmlFor="email">Email</Label>
               <Input
-                id="name"
-                type="string"
+                id="email"
+                type="email"
+                placeholder="nome@exemplo.com"
                 required
               />
             </div>
 
             <div className="grid gap-3">
-              <Label htmlFor="email">Email</Label>
+              <Label htmlFor="confirmEmail">Confirmação de Email</Label>
               <Input
                 id="email"
                 type="email"

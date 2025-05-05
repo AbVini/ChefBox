@@ -10,7 +10,7 @@ import {
 import { useNavigate } from "react-router";
 
 export default function Dashboard() {
-  const navigate = useNavigate()
+  const navigate = useNavigate();
   return (
     <div className="flex flex-1 flex-col">
       <div className="@container/main flex flex-1 flex-col gap-2">
@@ -27,7 +27,9 @@ export default function Dashboard() {
                 dos números!
               </p>
 
-              <Button size="xl" onClick={() => navigate("/pedidos")}>Gerenciar meus pedidos</Button>
+              <Button size="xl" onClick={() => navigate("/pedidos")}>
+                Gerenciar meus pedidos
+              </Button>
             </section>
 
             <div className="w-full relative flex justify-end">
@@ -37,7 +39,7 @@ export default function Dashboard() {
                     .href
                 }
                 className="max-h-[400px] absolute -right-20 -top-35"
-                style={{ pointerEvents: 'none' }}
+                style={{ pointerEvents: "none" }}
               />
             </div>
           </div>
@@ -108,7 +110,7 @@ export default function Dashboard() {
                         <Card className="w-full bg-[#F7F7F7]">
                           <CardContent className="text-[#434343] flex flex-col gap-4">
                             <section className="relative flex flex-col ">
-                              <p className="text-lg font-bold flex items-center gap-1 mb-2">
+                              <section className="text-lg font-bold flex items-center gap-1 mb-2">
                                 <section className="flex">
                                   {[1, 2, 3, 4, 5].map(() => (
                                     <img
@@ -122,8 +124,8 @@ export default function Dashboard() {
                                     />
                                   ))}
                                 </section>
-                                5.0
-                              </p>
+                                <p>5.0</p>
+                              </section>
                               <p className="text-sm">
                                 Acho que foi o melhor camarão ao molho pesto
                                 comi nos últimos tempos!
