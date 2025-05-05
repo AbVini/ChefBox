@@ -37,6 +37,7 @@ export default function Dashboard() {
                     .href
                 }
                 className="max-h-[400px] absolute -right-20 -top-35"
+                style={{ pointerEvents: 'none' }}
               />
             </div>
           </div>
