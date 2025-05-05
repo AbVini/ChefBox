@@ -11,16 +11,25 @@ import { JSX, useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { useOrdersContext } from "@/context/OrdersContext";
 import { useNavigate } from "react-router";
-// import orders from "../orders/orders.json"; 
+//import orders from "../orders/orders.json"; 
+//import { Order } from "@/types";
 
 export default function Orders() {
 
     //para usar o json local, descomente o import 
-
+    //basicamente vc precisa fazer dois passos simples, blz?
+    //ta rodando o projeto? agora to
+    
     const [currentPage, setCurrentPage] = useState(1);
     const itemsPerPage = 2;
     const { fetchOrders, orders,setSelectedOrder, selectedOrder } = useOrdersContext();
     const navigate = useNavigate();
+
+
+    //const [currentPage, setCurrentPage] = useState(1);
+    //const itemsPerPage = 10;// aqui vc muda os itens por pagin, dps eu vou subir uma melhoria pq isso aqui ta mto ruim kkkk
+    //const { fetchOrders,setSelectedOrder, selectedOrder } = useOrdersContext();
+    //const navigate = useNavigate();
 
 
     useEffect(() => {
@@ -45,7 +54,24 @@ export default function Orders() {
         return statusIcons[status] || <span>❓ DESCONHECIDO</span>;
     };
 
-    const tableHeaders = ['ID', 'STATUS', 'CRIADO EM', 'RESUMO', 'CLIENTE', 'TOTAL', 'AÇÃO']
+    const tableHeaders = ['ID', 'STATUS', 'CRIADO EM', 'RESUMO', 'CLIENTE', 'TOTAL', 'AÇÃO'];
+
+    //const localOrders: Order[] = orders.map(order => ({
+    //    id: order.orderId,
+    //    customerId: Math.random().toString(10).substring(2, 9),
+    //    customerName: order.customerName,
+    //    customerAddress: "Endereço não disponível nos dados locais",
+    //    chefId: "local-chef",
+    //    items: order.items.map(orderItem => ({
+            //dishId: `dish-${Math.random().toString(36).substring(2, 9)}`,
+           // quantity: orderItem.quantity,
+            //dishName: orderItem.dishName
+        //})),
+        //totalPrice: order.totalPrice,
+        //status: order.status as any,
+    //    createdAt: order.createdAt,
+    //    updatedAt: order.updatedAt
+    //}));
 
     return (
         
