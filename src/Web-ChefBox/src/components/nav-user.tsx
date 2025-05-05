@@ -1,15 +1,9 @@
-import {
-  IconCreditCard,
-  IconLogout,
-  IconUserCircle,
-  IconBell
-} from "@tabler/icons-react";
+import { IconLogout, IconBell } from "@tabler/icons-react";
 import { useNavigate } from "react-router";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import {
   DropdownMenu,
   DropdownMenuContent,
-  DropdownMenuGroup,
   DropdownMenuItem,
   DropdownMenuLabel,
   DropdownMenuSeparator,
@@ -17,6 +11,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { useSidebar } from "@/components/ui/sidebar";
 import { useNotifications } from "@/context/NotificationContext";
+import { useAuthContext } from "@/context/AuthContext";
 
 export function NavUser({
   user,
@@ -27,6 +22,7 @@ export function NavUser({
     avatar: string;
   };
 }) {
+  const { logout } = useAuthContext();
   const { isMobile } = useSidebar();
   const { unreadCount } = useNotifications();
   const navigate = useNavigate();
@@ -38,19 +34,19 @@ export function NavUser({
 
   return (
     <div className="flex items-center gap-4">
-      <div 
-        className="relative cursor-pointer" 
+      <div
+        className="relative cursor-pointer"
         onClick={handleNotificationClick}
       >
-        <IconBell 
-          size={24} 
-          className="text-gray-800 stroke-red-500 fill-white" 
-          strokeWidth={1.5} 
+        <IconBell
+          size={24}
+          className="text-gray-800 stroke-red-500 fill-white"
+          strokeWidth={1.5}
         />
-        
+
         {unreadCount > 0 && (
           <div className="absolute -top-2 -right-2 rounded-full bg-red-500 text-white text-xs min-w-5 h-5 flex items-center justify-center px-1">
-            {unreadCount > 99 ? '99+' : unreadCount}
+            {unreadCount > 99 ? "99+" : unreadCount}
           </div>
         )}
       </div>
@@ -85,21 +81,12 @@ export function NavUser({
               </div>
             </div>
           </DropdownMenuLabel>
+
           <DropdownMenuSeparator />
-          <DropdownMenuGroup>
-            <DropdownMenuItem>
-              <IconUserCircle />
-              Account
-            </DropdownMenuItem>
-            <DropdownMenuItem>
-              <IconCreditCard />
-              Billing
-            </DropdownMenuItem>
-          </DropdownMenuGroup>
-          <DropdownMenuSeparator />
-          <DropdownMenuItem>
+
+          <DropdownMenuItem onClick={logout}>
             <IconLogout />
-            Log out
+            Sair
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
