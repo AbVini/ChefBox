@@ -1,5 +1,5 @@
 import { useOrdersContext } from "@/context/OrdersContext";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { useNavigate } from "react-router";
 import {
@@ -14,6 +14,7 @@ import {
 export default function OrderDetails() {
     const { selectedOrder, updateOrderStatus } = useOrdersContext();
     const navigate = useNavigate();
+    const [observations, setObservations] = useState("");
 
     useEffect(() => {
         if (!selectedOrder) {
@@ -54,6 +55,10 @@ export default function OrderDetails() {
         if (selectedOrder) {
             await updateOrderStatus(selectedOrder.id, "DELIVERED");
         }
+    };
+
+    const handleSaveObservations = () => {
+        console.log("Observações salvas:", observations);
     };
 
     if (!selectedOrder) {
@@ -169,6 +174,24 @@ export default function OrderDetails() {
                     </Button>
                 )}
             </div>
+
+            {(selectedOrder.status === "DELIVERED" || selectedOrder.status === "REJECTED") && (
+                <div className="mt-8 border-t pt-6">
+                    <h2 className="text-lg font-semibold mb-4">Observações</h2>
+                    <textarea
+                        placeholder="Adicione observações sobre este pedido"
+                        className="w-full mb-4"
+                        value={observations}
+                        onChange={(e: React.ChangeEvent<HTMLTextAreaElement>) => setObservations(e.target.value)}
+                    />
+                    <Button 
+                        onClick={handleSaveObservations}
+                        className="bg-blue-500 hover:bg-blue-600"
+                    >
+                        Salvar Observações
+                    </Button>
+                </div>
+            )}
         </div>
     );
 }

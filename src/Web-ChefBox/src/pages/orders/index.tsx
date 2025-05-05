@@ -88,7 +88,7 @@ export default function Orders() {
                 </TableHeader>
                 <TableBody>
                     {currentData.map((order) => (
-                        <TableRow key={order.id}>
+                        <TableRow key={order.}>
                             <TableCell className="py-5">{order.id}</TableCell>
                             <TableCell>{renderStatusIcon(order.status)}</TableCell>
                             <TableCell>
