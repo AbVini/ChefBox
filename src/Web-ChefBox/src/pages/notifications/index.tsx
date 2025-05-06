@@ -107,29 +107,31 @@ export default function Notifications() {
           });
     };
 
-    const NotificationTable = ({ data, isEmpty }: { data: Notification[], isEmpty: boolean }) => (
+    const NotificationTable = ({ data, isEmpty, showMarkAllButton }: { data: Notification[], isEmpty: boolean, showMarkAllButton?: boolean }) => (
         <>
             {isEmpty ? (
                 <div className="text-center py-12 text-gray-500">
                     <IconBell size={48} className="mx-auto mb-4 opacity-30" />
-                    <p>Você não tem notificações.</p>
+                    <p>Você não tem notificações{showMarkAllButton ? " não lidas" : ""}.</p>
                 </div>
             ) : (
               <>
-              <div className="flex justify-end mb-4">
-                  <Button 
-                      onClick={handleMarkAllAsRead}
-                      variant="outline"
-                      className="flex items-center gap-2"
-                  >
-                      <img 
-                          src="/src/assets/notificacao-lida.png" 
-                          alt="Marcar como lida" 
-                          className="w-4 h-4 object-contain" 
-                      />
-                      Marcar todas como lidas
-                  </Button>
-              </div>
+              {showMarkAllButton && (
+                <div className="flex justify-end mb-4">
+                    <Button 
+                        onClick={handleMarkAllAsRead}
+                        variant="outline"
+                        className="flex items-center gap-2"
+                    >
+                        <img 
+                            src="/src/assets/notificacao-lida.png" 
+                            alt="Marcar como lida" 
+                            className="w-4 h-4 object-contain" 
+                        />
+                        Marcar todas como lidas
+                    </Button>
+                </div>
+              )}
               <Table>
                     <TableHeader>
                         <TableRow>
@@ -188,6 +190,7 @@ export default function Notifications() {
                     <NotificationTable 
                         data={unreadNotifications} 
                         isEmpty={unreadNotifications.length === 0} 
+                        showMarkAllButton={true}
                     />
                     <PaginationControls 
                         currentPage={unreadPage} 
