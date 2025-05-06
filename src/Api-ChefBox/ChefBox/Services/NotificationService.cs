@@ -96,7 +96,7 @@ namespace ChefBox.Services
             {
                 Id = ObjectId.GenerateNewId().ToString(),
                 UserId = userId,
-                NotificationNumber = await _databaseSequenceService.GetNextOrderNumberAsync("NotificationNumber"),
+                NotificationNumber = await _databaseSequenceService.GetNextOrderNumberAsync("notificationId"),
                 OrderId = orderId,
                 Message = message,
                 Type = type,
