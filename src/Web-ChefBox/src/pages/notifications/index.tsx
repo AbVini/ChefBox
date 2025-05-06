@@ -3,6 +3,7 @@ import { useNotifications } from "@/context/NotificationContext";
 import { IconBell } from "@tabler/icons-react";
 import { Notification } from "@/types/notification";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Button } from "@/components/ui/button";
 import {
     Table,
     TableBody,
@@ -22,7 +23,7 @@ export default function Notifications() {
     const [allPage, setAllPage] = useState(1);
     
     const itemsPerPage = 3;
-    const { notifications, unreadNotifications, unreadCount, fetchNotifications, fetchUnreadNotifications, totalUnreadRecords, totalRecords } = useNotifications();
+    const { notifications, unreadNotifications, unreadCount, fetchNotifications, fetchUnreadNotifications, totalUnreadRecords, totalRecords, markAllNotificationsAsRead } = useNotifications();
     
     const totalUnreadPages = Math.ceil(totalUnreadRecords / itemsPerPage);
     const totalAllPages = Math.ceil(totalRecords / itemsPerPage);
@@ -92,6 +93,19 @@ export default function Notifications() {
         );
       }
     };
+    
+    // Função para marcar todas as notificações como lidas
+    const handleMarkAllAsRead = () => {
+      markAllNotificationsAsRead()
+          .then(() => {
+              // Atualizar as listas após marcar como lidas
+              fetchNotifications(allPage, itemsPerPage);
+              fetchUnreadNotifications(unreadPage, itemsPerPage);
+          })
+          .catch(error => {
+              console.error("Erro ao marcar notificações como lidas:", error);
+          });
+    };
 
     const NotificationTable = ({ data, isEmpty }: { data: Notification[], isEmpty: boolean }) => (
         <>
@@ -101,7 +115,22 @@ export default function Notifications() {
                     <p>Você não tem notificações.</p>
                 </div>
             ) : (
-                <Table>
+              <>
+              <div className="flex justify-end mb-4">
+                  <Button 
+                      onClick={handleMarkAllAsRead}
+                      variant="outline"
+                      className="flex items-center gap-2"
+                  >
+                      <img 
+                          src="/src/assets/notificacao-lida.png" 
+                          alt="Marcar como lida" 
+                          className="w-4 h-4 object-contain" 
+                      />
+                      Marcar todas como lidas
+                  </Button>
+              </div>
+              <Table>
                     <TableHeader>
                         <TableRow>
                             {tableHeaders.map((header) => (
@@ -133,6 +162,7 @@ export default function Notifications() {
                         ))}
                     </TableBody>
                 </Table>
+              </>
             )}
         </>
     );
