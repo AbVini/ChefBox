@@ -8,10 +8,17 @@ public class Notification
     [BsonId]
     [BsonRepresentation(BsonType.ObjectId)]
     public string Id { get; set; } = string.Empty;
+    
+    [BsonElement("notificationNumber")]
+    public int NotificationNumber { get; set; }
 
     [BsonElement("userId")]
     [BsonRepresentation(BsonType.ObjectId)]
     public string UserId { get; set; } = string.Empty; // CustomerId or ChefId
+    
+    [BsonElement("orderId")]
+    [BsonRepresentation(BsonType.ObjectId)]
+    public string OrderId { get; set; } = string.Empty; // OrderId if applicable
 
     [BsonElement("message")]
     public string Message { get; set; } = string.Empty;

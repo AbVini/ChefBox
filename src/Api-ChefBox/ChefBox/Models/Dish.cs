@@ -9,6 +9,9 @@ public class Dish
     [BsonId]
     [BsonRepresentation(BsonType.ObjectId)]
     public string Id { get; set; } = string.Empty;
+    
+    [BsonElement("dishNumber")]
+    public int DishNumber { get; set; }
 
     [BsonElement("chefId")]
     [BsonRepresentation(BsonType.ObjectId)]

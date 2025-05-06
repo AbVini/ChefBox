@@ -17,7 +17,7 @@ import Offers from "@/pages/offers";
 import { OfferProvider } from "@/context/OfferContext";
 
 export function AppRoutes() {
-  const { isAuth, userId } = useAuthContext();
+  const { isAuth, user } = useAuthContext();
   const location = useLocation();
 
   return (
@@ -25,7 +25,7 @@ export function AppRoutes() {
       <Toaster richColors position="top-right" />
       {location && isAuth ? (
         <OrdersProvider>
-          <NotificationsProvider userId={userId || ""}>
+          <NotificationsProvider userId={user.id || ""}>
             <DishesProvider>
               <OfferProvider>
                 <DashboardLayout>
