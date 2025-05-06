@@ -1,10 +1,11 @@
-import React, { createContext, useContext, useState, useEffect, ReactNode } from "react";
+import { createContext, useContext, useState, useEffect, ReactNode } from "react";
 import { notificationService } from "@/lib/notificationService";
 import { signalRService } from "@/lib/signalRService";
 import { Notification } from "@/types/notification";
 import { toast } from "sonner";
 import { IconBell } from "@tabler/icons-react";
 import { useOrdersContext } from "./OrdersContext";
+import { useNavigate } from "react-router";
 
 interface NotificationsContextType {
   notifications: Notification[];
@@ -16,6 +17,8 @@ interface NotificationsContextType {
   fetchNotifications: (page?: number, pageSize?: number) => Promise<void>;
   fetchUnreadNotifications: (page?: number, pageSize?: number) => Promise<void>;
   fetchUnreadCount: () => Promise<void>;
+  markAllNotificationsAsRead: () => Promise<void>;
+  markNotificationAsRead: (notificationId: string) => Promise<void>;
 }
 
 const NotificationsContext = createContext<NotificationsContextType | undefined>(undefined);
@@ -34,15 +37,17 @@ export const NotificationsProvider = ({
   const [unreadCount, setUnreadCount] = useState<number>(0);
   const [currentPage, setCurrentPage] = useState<number>(1);
   const [pageSize] = useState<number>(10);
-  const { fetchOrders } = useOrdersContext();
+  const { fetchOrders, fetchOrderById } = useOrdersContext();
+  const navigate = useNavigate();
+  
 
 
   useEffect(() => {
     if (userId) {
       // Conecta ao SignalR hub
-      // signalRService.init(userId).catch(error => {
-      //   console.error("Falha ao inicializar SignalR:", error);
-      // });
+      signalRService.init(userId).catch(error => {
+        console.error("Falha ao inicializar SignalR:", error);
+      });
 
       const handleNewNotification = (notification: Notification) => {
         // Adiciona a nova notificação ao estado
@@ -78,7 +83,9 @@ export const NotificationsProvider = ({
       action: {
         label: "Ver",
         onClick: () => {
-          //TODO: pode ser feito um redirecionamento dependendo do tipo de notificacao
+          markNotificationAsRead(notification.id);
+          fetchOrderById(notification.orderId);
+          navigate(`/pedidos/detalhes`);
         },
       },
     });
@@ -131,6 +138,34 @@ export const NotificationsProvider = ({
       console.error("Erro ao buscar contagem de não lidas:", error);
     }
   };
+  
+  const markNotificationAsRead = async (notificationId: string) => {
+    try {
+      const response = await notificationService.markNotificationAsRead(notificationId);
+      if (response.success) {
+        setNotifications(prev => prev.filter(notification => notification.id !== notificationId));
+        setUnreadCount(prev => prev - 1);
+      } else {
+        toast.error(response.message);
+      }
+    } catch (error) {
+      console.error("Erro ao marcar notificação como lida:", error);
+    }
+  };
+  
+  const markAllNotificationsAsRead = async () => {
+    try {
+      const response = await notificationService.markAllNotificationsAsRead();
+      if (response.success) {
+        setUnreadNotifications([]);
+        setUnreadCount(0);
+      } else {
+        toast.error(response.message);
+      }
+    } catch (error) {
+      console.error("Erro ao marcar todas as notificações como lidas:", error);
+    }
+  }
 
   return (
     <NotificationsContext.Provider
@@ -143,7 +178,9 @@ export const NotificationsProvider = ({
         totalUnreadRecords,
         fetchNotifications,
         fetchUnreadNotifications,
-        fetchUnreadCount
+        fetchUnreadCount,
+        markAllNotificationsAsRead,
+        markNotificationAsRead
       }}
     >
       {children}
