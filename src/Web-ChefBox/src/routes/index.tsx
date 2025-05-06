@@ -10,11 +10,14 @@ import Orders from "@/pages/orders";
 import Dishes from "@/pages/dishes";
 import DishDetails from "@/pages/dishes/details";
 import { SchedulesComponent } from "@/pages/schedules";
+import { ChefReviewsComponent } from "@/pages/reviews";
 
 export function AppRoutes() {
-  {/* TODO: modificar abaixo para usar o id do usuario logado */}
+  {
+    /* TODO: modificar abaixo para usar o id do usuario logado */
+  }
   const userId = "67e44f09505fdc8595ba1631";
-  
+
   return (
     <>
       <Toaster richColors position="top-right" />
@@ -28,7 +31,11 @@ export function AppRoutes() {
                 <Route path="/pedidos/detalhes" element={<OrderDetails />} />
                 <Route path="/pratos" element={<Dishes />} />
                 <Route path="/cronograma" element={<SchedulesComponent />} />
-                <Route path="/pratos/detalhes/:dishId" element={<DishDetails />} />
+                <Route
+                  path="/pratos/detalhes/:dishId"
+                  element={<DishDetails />}
+                />
+                <Route path="/avaliacoes" element={<ChefReviewsComponent />} />
               </Routes>
             </DashboardLayout>
           </DishesProvider>
