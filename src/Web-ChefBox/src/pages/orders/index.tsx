@@ -1,4 +1,6 @@
+import { Button } from "@/components/ui/button";
 import { Pagination, PaginationContent, PaginationItem, PaginationLink, PaginationNext, PaginationPrevious } from "@/components/ui/pagination";
+import { Select, SelectContent, SelectItem } from "@/components/ui/select";
 import {
     Table,
     TableBody,
@@ -7,55 +9,80 @@ import {
     TableHeader,
     TableRow,
 } from "@/components/ui/table";
-import { JSX, useEffect, useState } from "react";
-import { Button } from "@/components/ui/button";
 import { useOrdersContext } from "@/context/OrdersContext";
+import { OrderStatus, renderStatusIcon, STATUS_CONFIG } from "@/utils/status-config";
+import { SelectTrigger } from "@radix-ui/react-select";
+import { ChevronDown } from "lucide-react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router";
-// import orders from "../orders/orders.json"; 
+// import orders  from "../orders/orders.json"; 
 
 export default function Orders() {
 
     //para usar o json local, descomente o import 
-
+    //basicamente vc precisa fazer dois passos simples, blz?
+    //ta rodando o projeto? agora to
+    
     const [currentPage, setCurrentPage] = useState(1);
-    const itemsPerPage = 2;
-    const { fetchOrders, orders,setSelectedOrder, selectedOrder } = useOrdersContext();
+    const [isSelectOpen, setIsSelectOpen] = useState(false);
+    const itemsPerPage = 10;
+    const { setSelectedOrder, orders} = useOrdersContext();
+    const [filteredOrders, setFilteredOrders] = useState(orders);
     const navigate = useNavigate();
-
-
-    useEffect(() => {
-        fetchOrders();
-    }, [fetchOrders]);
 
 
     const startIndex = (currentPage - 1) * itemsPerPage;
     const endIndex = startIndex + itemsPerPage;
-    const currentData = orders.slice(startIndex, endIndex);
+    const currentData = filteredOrders.slice(startIndex, endIndex);
 
-    const totalPages = Math.ceil(orders.length / itemsPerPage);
+    useEffect(() => {
+        setFilteredOrders(orders);
+    }, [orders]);
 
-    const renderStatusIcon = (status: string) => {
-        const statusIcons: Record<string, JSX.Element> = {
-            PENDING: <span className="text-yellow-500">🟡 PENDENTE</span>,
-            ACCEPTED: <span className="text-green-500">🟢 ACEITO</span>,
-            OUT_FOR_DELIVERY: <span className="text-purple-500">🟣 SAIU PARA ENTREGA</span>,
-            DELIVERED: <span className="text-blue-500">🔵 ENTREGUE</span>,
-            REJECTED: <span className="text-red-500">🔴 REJEITADO</span>,
-        };
-        return statusIcons[status] || <span>❓ DESCONHECIDO</span>;
+    const totalPages = Math.ceil(filteredOrders.length / itemsPerPage);
+
+
+    const tableHeaders = ['ID', 'STATUS', 'CRIADO EM', 'RESUMO', 'CLIENTE', 'TOTAL', 'AÇÃO'];
+
+    const handleToggle = () => {
+        setIsSelectOpen((prev) => !prev); 
     };
 
-    const tableHeaders = ['ID', 'STATUS', 'CRIADO EM', 'RESUMO', 'CLIENTE', 'TOTAL', 'AÇÃO']
+    const handleChange = (value: OrderStatus) => {
+        setFilteredOrders(orders.filter((order) => order.status === value));
+    }
+        
 
     return (
-        
+
         <div className="bg-white p-4 rounded-lg shadow-md m-12 border border-[var(--color-border-gray)]">
             <Table>
                 <TableHeader>
                     <TableRow>
                         {tableHeaders.map((header) => (
                             <TableHead key={header} className="text-[var(--color-font-color-tertiary)] font-semibold">
-                                {header}
+                                {header === "STATUS" ? (
+
+                                    <Select onOpenChange={handleToggle} onValueChange={handleChange}>
+                                        <SelectTrigger className="flex items-center gap-1">
+                                            {header}
+                                            <ChevronDown
+                                                size={16}
+                                                className={`text-gray-500 transition-transform duration-300 ${isSelectOpen ? "rotate-180" : "rotate-360"}`}
+                                            />
+                                        </SelectTrigger>
+                                        <SelectContent>
+                                            {Object.keys(STATUS_CONFIG).map((status) => (
+                                                <SelectItem key={status} value={status}>
+                                                    {renderStatusIcon(status)}
+                                                </SelectItem>
+                                            ))}
+                                        </SelectContent>
+                                    </Select>
+
+                                ) : (
+                                    header
+                                )}
                             </TableHead>
                         ))}
                     </TableRow>

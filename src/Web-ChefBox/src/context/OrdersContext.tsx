@@ -1,14 +1,14 @@
-import React, { createContext, useContext, useState, ReactNode } from "react";
+import React, { createContext, useContext, useState, ReactNode, useEffect } from "react";
 import { orderService } from "@/lib/orderService";
 import { Order, OrderStatus } from "@/types/order";
 
 interface OrdersContextType {
-  orders: Order[]; 
+  orders: Order[];
   selectedOrder: Order | null;
-  fetchOrders: (customerId?: string, status?: OrderStatus) => Promise<void>; 
-  fetchOrderById: (orderId: string) => Promise<void>; 
-  updateOrderStatus: (orderId: string, status: OrderStatus) => Promise<void>; 
-  deleteOrder: (orderId: string) => Promise<void>; 
+  fetchOrders: (customerId?: string, status?: OrderStatus) => Promise<void>;
+  fetchOrderById: (orderId: string) => Promise<void>;
+  updateOrderStatus: (orderId: string, status: OrderStatus) => Promise<Order>;
+  deleteOrder: (orderId: string) => Promise<void>;
   setSelectedOrder: (order: Order | null) => void;
 }
 
@@ -28,6 +28,10 @@ export const OrdersProvider = ({ children }: { children: ReactNode }) => {
     }
   };
 
+  useEffect(() => {
+    fetchOrders();
+  }, []);
+
   // Buscar um pedido pelo ID
   const fetchOrderById = async (orderId: string) => {
     try {
@@ -39,14 +43,16 @@ export const OrdersProvider = ({ children }: { children: ReactNode }) => {
   };
 
   // Atualizar o status de um pedido
-  const updateOrderStatus = async (orderId: string, status: OrderStatus) => {
+  const updateOrderStatus = async (orderId: string, status: OrderStatus): Promise<Order> => {
     try {
       const updatedOrder = await orderService.updateOrderStatus(orderId, status);
       setOrders((prevOrders) =>
         prevOrders.map((order) => (order.id === updatedOrder.id ? updatedOrder : order))
       );
+      return updatedOrder;
     } catch (error) {
       console.error("Erro ao atualizar status do pedido:", error);
+      throw error;
     }
   };
 

@@ -3,6 +3,7 @@ import { useNotifications } from "@/context/NotificationContext";
 import { IconBell } from "@tabler/icons-react";
 import { Notification } from "@/types/notification";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Button } from "@/components/ui/button";
 import {
     Table,
     TableBody,
@@ -13,6 +14,8 @@ import {
 } from "@/components/ui/table";
 import PaginationControls from "@/components/pagination.tsx";
 import { formatDate } from "@/lib/utils";
+import { useNavigate } from "react-router";
+import { useOrdersContext } from "@/context/OrdersContext";
 
 export default function Notifications() {
     
@@ -21,8 +24,10 @@ export default function Notifications() {
     const [unreadPage, setUnreadPage] = useState(1);
     const [allPage, setAllPage] = useState(1);
     
-    const itemsPerPage = 3;
-    const { notifications, unreadNotifications, unreadCount, fetchNotifications, fetchUnreadNotifications, totalUnreadRecords, totalRecords } = useNotifications();
+    const itemsPerPage = 10;
+    const { notifications, unreadNotifications, unreadCount, fetchNotifications, fetchUnreadNotifications, totalUnreadRecords, totalRecords, markAllNotificationsAsRead, markNotificationAsRead } = useNotifications();
+    const { fetchOrderById } = useOrdersContext();
+    const navigate = useNavigate();
     
     const totalUnreadPages = Math.ceil(totalUnreadRecords / itemsPerPage);
     const totalAllPages = Math.ceil(totalRecords / itemsPerPage);
@@ -92,16 +97,69 @@ export default function Notifications() {
         );
       }
     };
+    
+    const handleMarkAllAsRead = () => {
+      markAllNotificationsAsRead()
+          .then(() => {
+              // Atualizar as listas após marcar como lidas
+              fetchNotifications(allPage, itemsPerPage);
+              fetchUnreadNotifications(unreadPage, itemsPerPage);
+          })
+          .catch(error => {
+              console.error("Erro ao marcar notificações como lidas:", error);
+          });
+    };
+    
+    const handleNotificationClick = (notification: Notification) => {
 
-    const NotificationTable = ({ data, isEmpty }: { data: Notification[], isEmpty: boolean }) => (
+      if (!notification.isRead) {
+        markNotificationAsRead(notification.id)
+            .then(() => {
+                // Atualizar contadores de notificações não lidas
+                fetchUnreadNotifications(unreadPage, itemsPerPage);
+            })
+            .catch(error => {
+                console.error("Erro ao marcar notificação como lida:", error);
+          });
+    }
+      
+      if (notification.orderId) {        
+          fetchOrderById(notification.orderId)
+              .then(() => {
+                  navigate(`/pedidos/detalhes`);
+              })
+              .catch(error => {
+                  console.error("Erro ao buscar detalhes do pedido:", error);
+              })
+      }
+    };
+
+    const NotificationTable = ({ data, isEmpty, showMarkAllButton }: { data: Notification[], isEmpty: boolean, showMarkAllButton?: boolean }) => (
         <>
             {isEmpty ? (
                 <div className="text-center py-12 text-gray-500">
                     <IconBell size={48} className="mx-auto mb-4 opacity-30" />
-                    <p>Você não tem notificações.</p>
+                    <p>Você não tem notificações{showMarkAllButton ? " não lidas" : ""}.</p>
                 </div>
             ) : (
-                <Table>
+              <>
+              {showMarkAllButton && (
+                <div className="flex justify-end mb-4">
+                    <Button 
+                        onClick={handleMarkAllAsRead}
+                        variant="outline"
+                        className="flex items-center gap-2"
+                    >
+                        <img 
+                            src="/src/assets/notificacao-lida.png" 
+                            alt="Marcar como lida" 
+                            className="w-4 h-4 object-contain" 
+                        />
+                        Marcar todas como lidas
+                    </Button>
+                </div>
+              )}
+              <Table>
                     <TableHeader>
                         <TableRow>
                             {tableHeaders.map((header) => (
@@ -116,7 +174,11 @@ export default function Notifications() {
                     </TableHeader>
                     <TableBody>
                         {data.map((notification: Notification) => (
-                            <TableRow key={notification.id} className={notification.isRead ? 'opacity-60' : ''}>
+                            <TableRow 
+                              key={notification.id} 
+                              className={`${notification.isRead ? 'opacity-60' : ''} ${notification.orderId ? 'cursor-pointer hover:bg-gray-50' : ''}`}
+                              onClick={() => notification.orderId && handleNotificationClick(notification)}
+                            >
                                 <TableCell className="text-center">
                                     <div className="flex justify-center">
                                         {getNotificationStatusIcon(notification.isRead)}
@@ -133,6 +195,7 @@ export default function Notifications() {
                         ))}
                     </TableBody>
                 </Table>
+              </>
             )}
         </>
     );
@@ -158,6 +221,7 @@ export default function Notifications() {
                     <NotificationTable 
                         data={unreadNotifications} 
                         isEmpty={unreadNotifications.length === 0} 
+                        showMarkAllButton={true}
                     />
                     <PaginationControls 
                         currentPage={unreadPage} 

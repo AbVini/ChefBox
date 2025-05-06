@@ -10,13 +10,15 @@ public class DishService
 {
     private readonly IMongoCollection<Dish> _collection;
     private readonly IMongoCollection<User> _userCollection;
+    private readonly DatabaseSequenceService _databaseSequenceService;
 
-    public DishService(IOptions<MongoDbSettings> settings)
+    public DishService(IOptions<MongoDbSettings> settings, DatabaseSequenceService databaseSequenceService)
     {
         var client = new MongoClient(settings.Value.ConnectionString);
         var db = client.GetDatabase(settings.Value.DatabaseName);
         _collection = db.GetCollection<Dish>("Dish");
         _userCollection = db.GetCollection<User>("User");
+        _databaseSequenceService = databaseSequenceService;
     }
 
     public async Task<ServiceResult<IEnumerable<Dish>>> GetAll()
@@ -56,6 +58,7 @@ public class DishService
         var dish = new Dish
         {
             ChefId = chefId,
+            DishNumber = await _databaseSequenceService.GetNextOrderNumberAsync("DishNumber"),
             Name = dishDto.Name,
             Description = dishDto.Description,
             Price = dishDto.Price,

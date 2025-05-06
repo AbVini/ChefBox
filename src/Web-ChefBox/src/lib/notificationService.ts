@@ -41,9 +41,23 @@ export const notificationService = {
     };
   },
   
-  //recupera a quantidade de notificacoes nao lidas do chef
+  // Recupera a quantidade de notificacoes nao lidas do chef
   async getUnreadNotificationsCount(chefId?: string): Promise<number> {
     const response = await api.get<number>(`${BASE_URL}/unread-count`, { params: { chefId } });
+    return response.data;
+  },
+  
+  // Marca uma notificação como lida
+  async markNotificationAsRead(notificationId: string): Promise<{success: boolean, message: string}> {
+    const response = await api.put<{success: boolean, message: string}>(`${BASE_URL}/${notificationId}/read`);
+    return response.data;
+  },
+  
+  // Marca todas as notificações não lidas como lidas
+  async markAllNotificationsAsRead(): Promise<{success: boolean, message: string, count: number}> {
+    const response = await api.put<{success: boolean, message: string, count: number}>(
+      `${BASE_URL}/mark-all-read`
+    );
     return response.data;
   }
 };

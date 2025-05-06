@@ -15,15 +15,15 @@ import Register from "@/pages/register";
 import Notifications from "@/pages/notifications";
 
 export function AppRoutes() {
-  const { isAuth, userId } = useAuthContext();
+  const { isAuth, user } = useAuthContext();
   const location = useLocation();
 
   return (
     <>
       <Toaster richColors position="top-right" />
       {location && isAuth ? (
-        <NotificationsProvider userId={userId || ""}>
-          <OrdersProvider>
+        <OrdersProvider>
+          <NotificationsProvider userId={user.id || ""}>
             <DishesProvider>
               <DashboardLayout>
                 <Routes>
@@ -40,8 +40,8 @@ export function AppRoutes() {
                 </Routes>
               </DashboardLayout>
             </DishesProvider>
-          </OrdersProvider>
-        </NotificationsProvider>
+          </NotificationsProvider>
+        </OrdersProvider>
       ) : (
         <Routes>
           <Route path="/login" element={<Login />} />
