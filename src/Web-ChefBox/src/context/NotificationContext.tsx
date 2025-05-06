@@ -4,6 +4,7 @@ import { signalRService } from "@/lib/signalRService";
 import { Notification } from "@/types/notification";
 import { toast } from "sonner";
 import { IconBell } from "@tabler/icons-react";
+import { useOrdersContext } from "./OrdersContext";
 
 interface NotificationsContextType {
   notifications: Notification[];
@@ -33,6 +34,8 @@ export const NotificationsProvider = ({
   const [unreadCount, setUnreadCount] = useState<number>(0);
   const [currentPage, setCurrentPage] = useState<number>(1);
   const [pageSize] = useState<number>(10);
+  const { fetchOrders } = useOrdersContext();
+
 
   useEffect(() => {
     if (userId) {
@@ -50,6 +53,8 @@ export const NotificationsProvider = ({
         
         // Exibe um toast para a notificação usando Sonner
         showNotificationToast(notification);
+
+        fetchOrders(); // Atualiza a lista de pedidos após receber uma nova notificação
       };
 
       signalRService.onNotification(handleNewNotification);
