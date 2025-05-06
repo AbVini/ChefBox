@@ -29,17 +29,12 @@ public class SpecialOfferService
         return result.SetSuccess(dish.SpecialOffer);
     }
 
-    public async Task<ServiceResult<IEnumerable<Dish>>> GetAllSpecialOffers(int pageNumber, int pageSize)
+    public async Task<ServiceResult<IEnumerable<Dish>>> GetAllSpecialOffers()
     {
         var result = new ServiceResult<IEnumerable<Dish>>();
 
-        if (pageNumber <= 0 || pageSize <= 0)
-            return result.SetError("Número da página e tamanho da página devem ser maiores que zero.");
-
         var dishes = await _collection
             .Find(d => d.SpecialOffer != null)
-            .Skip((pageNumber - 1) * pageSize) 
-            .Limit(pageSize) 
             .ToListAsync();
 
         return result.SetSuccess(dishes);
@@ -49,7 +44,7 @@ public class SpecialOfferService
     {
         var result = new ServiceResult<Dish>();
 
-        if (DateTime.UtcNow <= specialOfferDto.ExpiresAt)
+        if (DateTime.UtcNow >= specialOfferDto.ExpiresAt)
             return result.SetError("A data de expiração deve ser maior que a data atual.");
 
         var chefValidation = await ValidateChef(chefId);
