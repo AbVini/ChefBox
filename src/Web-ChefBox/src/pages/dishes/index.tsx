@@ -18,6 +18,7 @@ import {
   PaginationNext,
   PaginationPrevious,
 } from "@/components/ui/pagination";
+import { translateFoodType } from "@/lib/translations";
 
 export default function Dishes() {
   const [currentPage, setCurrentPage] = useState(1);
@@ -80,7 +81,7 @@ export default function Dishes() {
                     />
                   </TableCell>
                   <TableCell>{dish.name}</TableCell>
-                  <TableCell>{dish.foodType}</TableCell>
+                  <TableCell>{translateFoodType(dish.foodType)}</TableCell>
                   <TableCell>
                     R$ {dish.price.toFixed(2).replace(".", ",")}
                   </TableCell>

@@ -2,9 +2,17 @@ namespace ChefBox.Models.Enums;
 
 public enum FoodType
 {
-    HEALTHY,
     BRAZILIAN,
+    JAPANESE,
+    ITALIAN,
+    FRENCH,
     VEGAN,
     VEGETARIAN,
+    HEALTHY,
+    DESSERT,
+    ARABIC,
+    MEXICAN,
+    MEDITERRANEAN,
+    INDIAN,
     OTHER
 }

@@ -5,6 +5,31 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Dish } from "@/types/dish";
+import { toast } from "sonner";
+import { translateFoodType } from "@/lib/translations";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+
+const foodTypes = [
+  "BRAZILIAN",
+  "JAPANESE",
+  "ITALIAN",
+  "FRENCH",
+  "VEGAN",
+  "VEGETARIAN",
+  "HEALTHY",
+  "DESSERT",
+  "ARABIC",
+  "MEXICAN",
+  "MEDITERRANEAN",
+  "INDIAN",
+  "OTHER",
+] as const;
 
 export default function DishDetails() {
   const { dishId } = useParams();
@@ -12,6 +37,7 @@ export default function DishDetails() {
   const { selectedDish, fetchDishById, updateDish, createDish, deleteDish } =
     useDishesContext();
   const [isEditing, setIsEditing] = useState(!dishId);
+  const [isLoading, setIsLoading] = useState(false);
   const [formData, setFormData] = useState<Partial<Dish>>({
     name: "",
     foodType: "",
@@ -22,9 +48,12 @@ export default function DishDetails() {
 
   useEffect(() => {
     if (dishId) {
-      fetchDishById(dishId);
+      fetchDishById(dishId).catch(() => {
+        toast.error("Não foi possível carregar os detalhes do prato.");
+        navigate("/pratos");
+      });
     }
-  }, [dishId, fetchDishById]);
+  }, [dishId, fetchDishById, navigate]);
 
   useEffect(() => {
     if (selectedDish) {
@@ -50,28 +79,46 @@ export default function DishDetails() {
     }));
   };
 
+  const handleFoodTypeChange = (value: string) => {
+    setFormData((prev) => ({
+      ...prev,
+      foodType: value,
+    }));
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setIsLoading(true);
     try {
       if (dishId) {
         await updateDish(dishId, formData);
+        toast.success("Prato atualizado com sucesso!");
       } else {
-        await createDish(formData as Dish);
+        await createDish(
+          formData as Omit<Dish, "id" | "createdAt" | "updatedAt">,
+        );
+        toast.success("Prato criado com sucesso!");
       }
       navigate("/pratos");
-    } catch (error) {
-      console.error("Erro ao salvar prato:", error);
+    } catch {
+      toast.error("Não foi possível salvar o prato. Tente novamente.");
+    } finally {
+      setIsLoading(false);
     }
   };
 
   const handleDelete = async () => {
-    if (dishId) {
-      try {
-        await deleteDish(dishId);
-        navigate("/pratos");
-      } catch (error) {
-        console.error("Erro ao deletar prato:", error);
-      }
+    if (!dishId) return;
+
+    setIsLoading(true);
+    try {
+      await deleteDish(dishId);
+      toast.success("Prato excluído com sucesso!");
+      navigate("/pratos");
+    } catch {
+      toast.error("Não foi possível excluir o prato. Tente novamente.");
+    } finally {
+      setIsLoading(false);
     }
   };
 
@@ -99,9 +146,10 @@ export default function DishDetails() {
                   name="name"
                   value={formData.name}
                   onChange={handleInputChange}
-                  disabled={!isEditing}
+                  disabled={!isEditing || isLoading}
                   className="h-10 text-base w-full"
                   placeholder="Digite o nome do prato"
+                  required
                 />
               </div>
               <div>
@@ -111,15 +159,22 @@ export default function DishDetails() {
                 >
                   Categoria
                 </Label>
-                <Input
-                  id="foodType"
-                  name="foodType"
+                <Select
                   value={formData.foodType}
-                  onChange={handleInputChange}
-                  disabled={!isEditing}
-                  className="h-10 text-base w-full"
-                  placeholder="Ex: Saudável, Comida Caseira, etc."
-                />
+                  onValueChange={handleFoodTypeChange}
+                  disabled={!isEditing || isLoading}
+                >
+                  <SelectTrigger className="h-10 text-base w-full">
+                    <SelectValue placeholder="Selecione uma categoria" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {foodTypes.map((type) => (
+                      <SelectItem key={type} value={type}>
+                        {translateFoodType(type)}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
               </div>
               <div>
                 <Label
@@ -135,9 +190,10 @@ export default function DishDetails() {
                   step="0.01"
                   value={formData.price}
                   onChange={handlePriceChange}
-                  disabled={!isEditing}
+                  disabled={!isEditing || isLoading}
                   className="h-10 text-base w-full"
                   placeholder="Digite o preço do prato"
+                  required
                 />
               </div>
               <div>
@@ -152,9 +208,10 @@ export default function DishDetails() {
                   name="imageUrl"
                   value={formData.imageUrl}
                   onChange={handleInputChange}
-                  disabled={!isEditing}
+                  disabled={!isEditing || isLoading}
                   className="h-10 text-base w-full"
                   placeholder="Cole aqui a URL da imagem do prato"
+                  required
                 />
               </div>
               <div>
@@ -169,9 +226,10 @@ export default function DishDetails() {
                   name="description"
                   value={formData.description}
                   onChange={handleInputChange}
-                  disabled={!isEditing}
+                  disabled={!isEditing || isLoading}
                   className="w-full h-28 p-3 border rounded-md focus:outline-none focus:ring-2 focus:ring-[#D73035] disabled:opacity-50 text-base"
                   placeholder="Descreva o prato, ingredientes, acompanhamentos, etc."
+                  required
                 />
               </div>
             </div>
@@ -190,14 +248,16 @@ export default function DishDetails() {
                       }
                     }}
                     className="h-10 px-8 text-sm"
+                    disabled={isLoading}
                   >
                     Cancelar
                   </Button>
                   <Button
                     type="submit"
                     className="bg-[#D73035] hover:bg-[#D73035]/90 text-white h-10 px-8 text-sm"
+                    disabled={isLoading}
                   >
-                    Salvar
+                    {isLoading ? "Salvando..." : "Salvar"}
                   </Button>
                 </>
               ) : (
@@ -206,6 +266,7 @@ export default function DishDetails() {
                     type="button"
                     className="bg-[#D73035] hover:bg-[#D73035]/90 text-white h-10 px-8 text-sm"
                     onClick={() => setIsEditing(true)}
+                    disabled={isLoading}
                   >
                     Editar
                   </Button>
@@ -214,8 +275,9 @@ export default function DishDetails() {
                     variant="destructive"
                     className="h-10 px-8 text-sm"
                     onClick={handleDelete}
+                    disabled={isLoading}
                   >
-                    Excluir
+                    {isLoading ? "Excluindo..." : "Excluir"}
                   </Button>
                 </>
               )}
