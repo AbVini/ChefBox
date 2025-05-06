@@ -22,8 +22,8 @@ export function AppRoutes() {
     <>
       <Toaster richColors position="top-right" />
       {location && isAuth ? (
-        <NotificationsProvider userId={userId || ""}>
-          <OrdersProvider>
+        <OrdersProvider>
+          <NotificationsProvider userId={userId || ""}>
             <DishesProvider>
               <DashboardLayout>
                 <Routes>
@@ -40,8 +40,8 @@ export function AppRoutes() {
                 </Routes>
               </DashboardLayout>
             </DishesProvider>
-          </OrdersProvider>
-        </NotificationsProvider>
+          </NotificationsProvider>
+        </OrdersProvider>
       ) : (
         <Routes>
           <Route path="/login" element={<Login />} />
