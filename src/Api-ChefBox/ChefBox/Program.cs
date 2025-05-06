@@ -49,6 +49,8 @@ builder.Services.AddSingleton<SearchService>();
 builder.Services.AddScoped<SpecialOfferService>();
 builder.Services.AddSingleton<NotificationService>();
 builder.Services.AddSingleton<AcceptanceService>();
+builder.Services.AddSingleton<DashboardService>();
+builder.Services.AddSingleton<DatabaseSequenceService>();
 builder.Services.AddHostedService<NotificationBackgroundService>();
 builder.Services.AddHostedService<ExpiredOfferCleanupService>();
 builder.Services.AddSignalR();

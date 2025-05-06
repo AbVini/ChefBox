@@ -13,14 +13,16 @@ public class OrderService
     private readonly IMongoCollection<Order> _ordersCollection;
     private readonly IMongoCollection<Dish> _dishCollection;
     private readonly IMongoCollection<User> _userCollection;
+    private readonly DatabaseSequenceService _databaseSequenceService;
 
-    public OrderService(IOptions<MongoDbSettings> settings)
+    public OrderService(IOptions<MongoDbSettings> settings, DatabaseSequenceService databaseSequenceService)
     {
         var client = new MongoClient(settings.Value.ConnectionString);
         var db = client.GetDatabase(settings.Value.DatabaseName);
         _ordersCollection = db.GetCollection<Order>("Order");
         _dishCollection = db.GetCollection<Dish>("Dish");
         _userCollection = db.GetCollection<User>("User");
+        _databaseSequenceService = databaseSequenceService;
     }
 
     public async Task<ServiceResult<List<Order>>> GetOrderHistory(string customerId)
@@ -120,6 +122,7 @@ public class OrderService
             CustomerId = customerId,
             CustomerName = customer.Name,
             CustomerAddress = customer.Address,
+            OrderNumber = await _databaseSequenceService.GetNextOrderNumberAsync("orderId"),
             ChefId = chefId,
             Items = createOrderDto.Items.Select(i =>
             {
@@ -289,7 +292,7 @@ public class OrderService
 
         return new ServiceResult<Order>().SetSuccess(order);
     }
-
+    
 }
 
 
