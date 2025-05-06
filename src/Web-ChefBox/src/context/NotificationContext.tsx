@@ -118,7 +118,6 @@ export const NotificationsProvider = ({
   
   const fetchUnreadNotifications = async (page: number = 1, pageSize: number = 10) => {
     try {
-      console.log(`Chamando API com page=${page}, pageSize=${pageSize}`);
       const {notifications: fetchedNotifications, totalRecords} = await notificationService.getAllUnreadNotifications(page, pageSize);
     
       setTotalUnreadRecords(totalRecords);
