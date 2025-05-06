@@ -10,7 +10,7 @@ import {
     TableRow,
 } from "@/components/ui/table";
 import { useOrdersContext } from "@/context/OrdersContext";
-import { OrderStatus, renderStatusIcon, STATUS_CONFIG } from "@/utils/STATUS-CONFIG";
+import { OrderStatus, renderStatusIcon, STATUS_CONFIG } from "@/utils/status-config";
 import { SelectTrigger } from "@radix-ui/react-select";
 import { ChevronDown } from "lucide-react";
 import { useEffect, useState } from "react";
@@ -20,7 +20,9 @@ import { useNavigate } from "react-router";
 export default function Orders() {
 
     //para usar o json local, descomente o import 
-
+    //basicamente vc precisa fazer dois passos simples, blz?
+    //ta rodando o projeto? agora to
+    
     const [currentPage, setCurrentPage] = useState(1);
     const [isSelectOpen, setIsSelectOpen] = useState(false);
     const itemsPerPage = 10;
