@@ -10,7 +10,7 @@ import {
     TableRow,
 } from "@/components/ui/table";
 import { useOrdersContext } from "@/context/OrdersContext";
-import { OrderStatus, renderStatusIcon, STATUS_CONFIG } from "@/utils/STATUS-CONFIG";
+import { OrderStatus, renderStatusIcon, STATUS_CONFIG } from "@/utils/status-config";
 import { SelectTrigger } from "@radix-ui/react-select";
 import { ChevronDown } from "lucide-react";
 import { useEffect, useState } from "react";
@@ -89,7 +89,7 @@ export default function Orders() {
                 </TableHeader>
                 <TableBody>
                     {currentData.map((order) => (
-                        <TableRow key={order.}>
+                        <TableRow key={order.id}>
                             <TableCell className="py-5">{order.id}</TableCell>
                             <TableCell>{renderStatusIcon(order.status)}</TableCell>
                             <TableCell>

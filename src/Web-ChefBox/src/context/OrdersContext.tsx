@@ -7,7 +7,7 @@ interface OrdersContextType {
   selectedOrder: Order | null;
   fetchOrders: (customerId?: string, status?: OrderStatus) => Promise<void>;
   fetchOrderById: (orderId: string) => Promise<void>;
-  updateOrderStatus: (orderId: string, status: OrderStatus) => Promise<void>;
+  updateOrderStatus: (orderId: string, status: OrderStatus) => Promise<Order>;
   deleteOrder: (orderId: string) => Promise<void>;
   setSelectedOrder: (order: Order | null) => void;
 }
@@ -43,14 +43,16 @@ export const OrdersProvider = ({ children }: { children: ReactNode }) => {
   };
 
   // Atualizar o status de um pedido
-  const updateOrderStatus = async (orderId: string, status: OrderStatus) => {
+  const updateOrderStatus = async (orderId: string, status: OrderStatus): Promise<Order> => {
     try {
       const updatedOrder = await orderService.updateOrderStatus(orderId, status);
       setOrders((prevOrders) =>
         prevOrders.map((order) => (order.id === updatedOrder.id ? updatedOrder : order))
       );
+      return updatedOrder;
     } catch (error) {
       console.error("Erro ao atualizar status do pedido:", error);
+      throw error;
     }
   };
 

@@ -12,7 +12,7 @@ import {
 } from "@/components/ui/table";
 
 export default function OrderDetails() {
-    const { selectedOrder, updateOrderStatus } = useOrdersContext();
+    const { selectedOrder, updateOrderStatus, setSelectedOrder } = useOrdersContext();
     const navigate = useNavigate();
     const [observations, setObservations] = useState("");
 
@@ -35,25 +35,45 @@ export default function OrderDetails() {
 
     const handleAcceptOrder = async () => {
         if (selectedOrder) {
-            await updateOrderStatus(selectedOrder.id, "ACCEPTED");
+            try {
+                const updatedOrder = await updateOrderStatus(selectedOrder.id, "ACCEPTED");
+                setSelectedOrder(updatedOrder);
+            } catch (error) {
+                console.error("Erro ao aceitar pedido:", error);
+            }
         }
     };
 
     const handleRejectOrder = async () => {
         if (selectedOrder) {
-            await updateOrderStatus(selectedOrder.id, "REJECTED");
+            try {
+                const updatedOrder = await updateOrderStatus(selectedOrder.id, "REJECTED");
+                setSelectedOrder(updatedOrder);
+            } catch (error) {
+                console.error("Erro ao rejeitar pedido:", error);
+            }
         }
     };
 
     const handleDeliverOrder = async () => {
         if (selectedOrder) {
-            await updateOrderStatus(selectedOrder.id, "OUT_FOR_DELIVERY");
+            try {
+                const updatedOrder = await updateOrderStatus(selectedOrder.id, "OUT_FOR_DELIVERY");
+                setSelectedOrder(updatedOrder);
+            } catch (error) {
+                console.error("Erro ao atualizar status para entrega:", error);
+            }
         }
     };
 
     const handleCompleteOrder = async () => {
         if (selectedOrder) {
-            await updateOrderStatus(selectedOrder.id, "DELIVERED");
+            try {
+                const updatedOrder = await updateOrderStatus(selectedOrder.id, "DELIVERED");
+                setSelectedOrder(updatedOrder);
+            } catch (error) {
+                console.error("Erro ao marcar pedido como entregue:", error);
+            }
         }
     };
 
@@ -64,7 +84,7 @@ export default function OrderDetails() {
     if (!selectedOrder) {
         return null;
     }
-
+    
     return (
         <div className="bg-white p-4 rounded-lg shadow-md m-12 border border-[var(--color-border-gray)]">
             <h1 className="text-2xl font-semibold mb-2">Detalhe do Pedido</h1>
