@@ -1,39 +1,56 @@
-import { Routes, Route } from "react-router";
+import { Routes, Route, Navigate, useLocation } from "react-router";
 import { Toaster } from "sonner";
-import DashboardPage from "@/app/dashboard/page";
+import Dashboard from "@/pages/dashboard";
 import DashboardLayout from "@/components/layouts/dashboard";
 import { OrdersProvider } from "@/context/OrdersContext";
 import { DishesProvider } from "@/context/DishesContext";
-import { NotificationsProvider } from "@/context/NotificationContext";
 import OrderDetails from "@/pages/orderDetails";
 import Orders from "@/pages/orders";
 import Dishes from "@/pages/dishes";
 import DishDetails from "@/pages/dishes/details";
+import { NotificationsProvider } from "@/context/NotificationContext";
+import { useAuthContext } from "@/context/AuthContext";
+import Login from "@/pages/login";
+import Register from "@/pages/register";
+import Notifications from "@/pages/notifications";
 import { SchedulesComponent } from "@/pages/schedules";
 
 export function AppRoutes() {
-  {/* TODO: modificar abaixo para usar o id do usuario logado */}
-  const userId = "67e44f09505fdc8595ba1631";
-  
+  const { isAuth, user } = useAuthContext();
+  const location = useLocation();
+
   return (
     <>
       <Toaster richColors position="top-right" />
-      <NotificationsProvider userId={userId || ""}>
+      {location && isAuth ? (
         <OrdersProvider>
-          <DishesProvider>
-            <DashboardLayout>
-              <Routes>
-                <Route path="/" element={<DashboardPage />} />
-                <Route path="/pedidos" element={<Orders />} />
-                <Route path="/pedidos/detalhes" element={<OrderDetails />} />
-                <Route path="/pratos" element={<Dishes />} />
-                <Route path="/cronograma" element={<SchedulesComponent />} />
-                <Route path="/pratos/detalhes/:dishId" element={<DishDetails />} />
-              </Routes>
-            </DashboardLayout>
-          </DishesProvider>
+          <NotificationsProvider userId={user.id || ""}>
+            <DishesProvider>
+              <DashboardLayout>
+                <Routes>
+                  <Route path="/" element={<Dashboard />} />
+                  <Route path="/pedidos" element={<Orders />} />
+                  <Route path="/pedidos/detalhes" element={<OrderDetails />} />
+                  <Route path="/pratos" element={<Dishes />} />
+                  <Route path="/cronograma" element={<SchedulesComponent />} />
+                  <Route
+                    path="/pratos/detalhes/:dishId"
+                    element={<DishDetails />}
+                  />
+                  <Route path="/notificacoes" element={<Notifications />} />
+                  <Route path="*" element={<Navigate to="/" />} />
+                </Routes>
+              </DashboardLayout>
+            </DishesProvider>
+          </NotificationsProvider>
         </OrdersProvider>
-      </NotificationsProvider>
+      ) : (
+        <Routes>
+          <Route path="/login" element={<Login />} />
+          <Route path="/register" element={<Register />} />
+          <Route path="*" element={<Navigate to="/login" />} />
+        </Routes>
+      )}
     </>
   );
 }

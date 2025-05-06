@@ -18,10 +18,12 @@ namespace ChefBox.Services
         private readonly IHubContext<NotificationHub> _hubContext;
         private readonly IMongoClient _mongoClient;
         private readonly IOptions<MongoDbSettings> _mongoDbSettings;
+        private readonly DatabaseSequenceService _databaseSequenceService;
         
         public NotificationService(
             IOptions<MongoDbSettings> mongoDbSettings,
-            IHubContext<NotificationHub> hubContext)
+            IHubContext<NotificationHub> hubContext,
+            DatabaseSequenceService databaseSequenceService)
         {
             _mongoDbSettings = mongoDbSettings;
             _mongoClient = new MongoClient(mongoDbSettings.Value.ConnectionString);
@@ -32,6 +34,7 @@ namespace ChefBox.Services
             _usersCollection = database.GetCollection<User>("User");
             _dishesCollection = database.GetCollection<Dish>("Dish");
             _hubContext = hubContext;
+            _databaseSequenceService = databaseSequenceService;
         }
        
         // Notify chef about new order - Chef notification
@@ -39,7 +42,7 @@ namespace ChefBox.Services
         {          
             // It is necessary provide order details in the notification?
             string message = $"Novo pedido recebido!";
-            await CreateAndSendNotification(order.ChefId, message, "NEW_ORDER");
+            await CreateAndSendNotification(order.Id,order.ChefId, message, "NEW_ORDER");
         }
 
         // Handle order status changes and send appropriate notifications
@@ -50,6 +53,7 @@ namespace ChefBox.Services
                 case OrderStatus.ACCEPTED:
                     // Notify customer that their order was accepted
                     await CreateAndSendNotification(
+                        order.Id,
                         order.CustomerId, 
                         "Seu pedido foi aceito e está sendo preparado", 
                         "order_update");
@@ -61,6 +65,7 @@ namespace ChefBox.Services
                     
                 case OrderStatus.OUT_FOR_DELIVERY:
                      await CreateAndSendNotification(
+                        order.Id,
                         order.CustomerId, 
                         "Seu pedido saiu para a entrega. Aguarde!", 
                         "order_update");
@@ -68,11 +73,13 @@ namespace ChefBox.Services
                     
                 case OrderStatus.DELIVERED:
                     await CreateAndSendNotification(
+                        order.Id,
                         order.CustomerId, 
                         "Entrega realizada! Não se esqueça de avaliar o pedido!", 
                         "order_update");
                     
                     await CreateAndSendNotification(
+                        order.Id,
                         order.ChefId, 
                         "Pedido entregue com sucesso!", 
                         "order_update");
@@ -82,13 +89,15 @@ namespace ChefBox.Services
         }
         
         // Creates notification for a new order and send notification to the user
-        public async Task CreateAndSendNotification(string userId, string message, string type)
+        public async Task CreateAndSendNotification(string orderId, string userId, string message, string type)
         {
             // Create notification record
             var notification = new Notification
             {
                 Id = ObjectId.GenerateNewId().ToString(),
                 UserId = userId,
+                NotificationNumber = await _databaseSequenceService.GetNextOrderNumberAsync("notificationId"),
+                OrderId = orderId,
                 Message = message,
                 Type = type,
                 IsRead = false,
@@ -102,18 +111,22 @@ namespace ChefBox.Services
         }
         
         // Get unread notifications for a user
-        public async Task<ServiceResult<IEnumerable<Notification>>> GetUnreadNotifications(string userId)
+        public async Task<PaginatedServiceResult<IEnumerable<Notification>>> GetUnreadNotifications(string userId, int page, int pageSize)
         {
-            var unread = Builders<Notification>.Filter.And(
+            var filter = Builders<Notification>.Filter.And(
                 Builders<Notification>.Filter.Eq(n => n.UserId, userId),
                 Builders<Notification>.Filter.Eq(n => n.IsRead, false)
             );
             
-            var unreadNotifications = await _notificationsCollection.Find(unread)
+            var totalRecords = await _notificationsCollection.CountDocumentsAsync(filter);
+    
+            var unreadNotifications = await _notificationsCollection.Find(filter)
                 .SortByDescending(n => n.CreatedAt)
+                .Skip((page - 1) * pageSize)
+                .Limit(pageSize)
                 .ToListAsync();
             
-            return new ServiceResult<IEnumerable<Notification>>(unreadNotifications);
+            return new PaginatedServiceResult<IEnumerable<Notification>>(unreadNotifications, (int)totalRecords);
         }
         
         public async Task<ServiceResult<int>> GetUnreadNotificationsCount(string userId)
@@ -129,12 +142,14 @@ namespace ChefBox.Services
         }
 
         // Get all notifications for a user (with pagination)
-        public async Task<ServiceResult<IEnumerable<Notification>>> GetUserNotifications(
+        public async Task<PaginatedServiceResult<IEnumerable<Notification>>> GetUserNotifications(
             string userId, 
             int page, 
             int pageSize)
         {
             var filter = Builders<Notification>.Filter.Eq(n => n.UserId, userId);
+            
+            var totalRecords = await _notificationsCollection.CountDocumentsAsync(filter);
             var sort = Builders<Notification>.Sort
                 .Ascending(n => n.IsRead)
                 .Descending(n => n.CreatedAt);
@@ -145,8 +160,78 @@ namespace ChefBox.Services
                 .Limit(pageSize)
                 .ToListAsync();
             
-            return new ServiceResult<IEnumerable<Notification>>(userNotifications);
-        }    
+            return new PaginatedServiceResult<IEnumerable<Notification>>(userNotifications, (int)totalRecords);
+        }
+        
+        // Mark a single notification as read
+        public async Task<ServiceResult<bool>> MarkNotificationAsRead(string notificationId, string userId)
+        {
+            try
+            {
+                var filter = Builders<Notification>.Filter.And(
+                    Builders<Notification>.Filter.Eq(n => n.Id, notificationId),
+                    Builders<Notification>.Filter.Eq(n => n.UserId, userId)
+                );
+                
+                var update = Builders<Notification>.Update
+                    .Set(n => n.IsRead, true);
+                    
+                var result = await _notificationsCollection.UpdateOneAsync(filter, update);
+                
+                if (result.ModifiedCount == 0)
+                {
+                    return new ServiceResult<bool>().SetError("Notificação não encontrada ou você não tem permissão para marcá-la como lida.");
+                }
+                
+                // Notificar os clientes conectados sobre a mudança
+                var notification = await _notificationsCollection.Find(filter).FirstOrDefaultAsync();
+                if (notification != null)
+                {
+                    await _hubContext.Clients.Group($"user-{userId}").SendAsync("NotificationRead", notification.Id);
+                }
+                
+                var serviceResult = new ServiceResult<bool>();
+                serviceResult.SetSuccess(true);
+                serviceResult.Message = "Notificação marcada como lida com sucesso.";
+                return serviceResult;
+            }
+            catch (Exception ex)
+            {
+                return new ServiceResult<bool>().SetError($"Erro ao marcar notificação como lida: {ex.Message}");
+            }
+        }
+
+        // Mark all notifications as read
+        public async Task<ServiceResult<int>> MarkAllNotificationsAsRead(string userId)
+        {
+            try
+            {
+                var filter = Builders<Notification>.Filter.And(
+                    Builders<Notification>.Filter.Eq(n => n.UserId, userId),
+                    Builders<Notification>.Filter.Eq(n => n.IsRead, false)
+                );
+                
+                var update = Builders<Notification>.Update
+                    .Set(n => n.IsRead, true);
+                    
+                var result = await _notificationsCollection.UpdateManyAsync(filter, update);
+                
+                // Notificar os clientes conectados sobre todas as mudanças
+                if (result.ModifiedCount > 0)
+                {
+                    await _hubContext.Clients.Group($"user-{userId}").SendAsync("AllNotificationsRead");
+                }
+                
+                var serviceResult = new ServiceResult<int>();
+                serviceResult.SetSuccess((int)result.ModifiedCount);
+                serviceResult.Message = $"{result.ModifiedCount} notificações foram marcadas como lidas.";
+                return serviceResult;
+            }
+            catch (Exception ex)
+            {
+                return new ServiceResult<int>().SetError($"Erro ao marcar todas as notificações como lidas: {ex.Message}");
+            }
+        }
         
         //  Start monitoring order changes to notify (Change Stream)
         public async Task StartOrderChangeMonitoring(CancellationToken cancellationToken)

@@ -9,6 +9,9 @@ public class Order
     [BsonId]
     [BsonRepresentation(BsonType.ObjectId)]
     public string Id { get; set; } = ObjectId.GenerateNewId().ToString();
+    
+    [BsonElement("orderNumber")]
+    public int OrderNumber { get; set; }
 
     [BsonElement("customerId")]
     [BsonRepresentation(BsonType.ObjectId)]

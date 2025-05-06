@@ -42,6 +42,11 @@
   --color-font-color-secondary: var(--font-color-secondary);
   --color-font-color-tertiary: var(--font-color-tertiary);
   --color-border-gray: var(--border-gray);
+  --color-text-red: var(--text-red);
+  --color-text-green: var(--text-green);
+  --color-text-blue: var(--text-blue);
+  --color-text-yellow: var(--text-yellow);
+  --color-text-purple: var(--text-purple);
 }
 
 :root {
@@ -80,6 +85,11 @@
   --sidebar-accent-foreground: oklch(0.21 0.006 285.885);
   --sidebar-border: oklch(0.92 0.004 286.32);
   --sidebar-ring: oklch(0.645 0.246 16.439);
+  --text-red: oklch(0.66 0.2258 25.95);
+  --text-green: oklch(0.75 0.1812 152.33);
+  --text-blue: oklch(0.74 0.141 235.93);
+  --text-yellow: oklch(0.87 0.1597 89.3);
+  --text-purple: oklch(0.53 0.1705 314.65);
 
   font-family: "Noto Sans", sans-serif;
 }

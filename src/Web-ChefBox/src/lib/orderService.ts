@@ -12,7 +12,7 @@ export const orderService = {
 
   // Atualiza o status de um pedido
   async updateOrderStatus(orderId: string, newStatus: OrderStatus): Promise<Order> {
-    const response = await api.put<Order>(`${BASE_URL}/${orderId}/status`, { status: newStatus });
+    const response = await api.put<Order>(`${BASE_URL}/${orderId}/status`, newStatus);
     return response.data;
   },
 

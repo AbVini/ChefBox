@@ -1,5 +1,6 @@
 export interface Order {
     id: string;
+    orderNumber: string;
     customerId: string;
     customerName: string;
     customerAddress: string; 
@@ -17,5 +18,5 @@ export interface OrderItem {
     dishName: string;
 }
 
-export type OrderStatus = "PENDING" | "ACCEPTED" | "REJECTED" | "DELIVERED" | "OUT_FOR_DELIVERY";
+export type OrderStatus = "PENDING" | "ACCEPTED" | "REJECTED" | "OUT_FOR_DELIVERY" | "DELIVERED";
 
