@@ -18,10 +18,12 @@ namespace ChefBox.Services
         private readonly IHubContext<NotificationHub> _hubContext;
         private readonly IMongoClient _mongoClient;
         private readonly IOptions<MongoDbSettings> _mongoDbSettings;
+        private readonly DatabaseSequenceService _databaseSequenceService;
         
         public NotificationService(
             IOptions<MongoDbSettings> mongoDbSettings,
-            IHubContext<NotificationHub> hubContext)
+            IHubContext<NotificationHub> hubContext,
+            DatabaseSequenceService databaseSequenceService)
         {
             _mongoDbSettings = mongoDbSettings;
             _mongoClient = new MongoClient(mongoDbSettings.Value.ConnectionString);
@@ -32,6 +34,7 @@ namespace ChefBox.Services
             _usersCollection = database.GetCollection<User>("User");
             _dishesCollection = database.GetCollection<Dish>("Dish");
             _hubContext = hubContext;
+            _databaseSequenceService = databaseSequenceService;
         }
        
         // Notify chef about new order - Chef notification
@@ -93,6 +96,7 @@ namespace ChefBox.Services
             {
                 Id = ObjectId.GenerateNewId().ToString(),
                 UserId = userId,
+                NotificationNumber = await _databaseSequenceService.GetNextOrderNumberAsync("NotificationNumber"),
                 OrderId = orderId,
                 Message = message,
                 Type = type,

@@ -27,7 +27,7 @@ namespace ChefBox.Services
                 "Dish",
                 "Order",
                 "Notification",
-                "SpecialOffer"
+                "DatabaseSequence"
             };
 
             var existingCollections = await GetExistingCollectionsAsync(database);

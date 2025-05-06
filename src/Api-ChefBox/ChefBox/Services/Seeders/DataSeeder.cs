@@ -188,6 +188,7 @@ namespace ChefBox.Services.Seeders
                     new Dish
                     {
                         ChefId = chef.Id,
+                        DishNumber = 1,
                         Name = "Feijoada Tradicional Mineira",
                         FoodType = FoodType.BRAZILIAN,
                         Description = "Feijoada completa com todas as carnes (costela, lombo, linguiça, paio e carne seca), acompanha arroz branco, couve refogada, farofa, laranja e molho de pimenta caseiro.",
@@ -199,6 +200,7 @@ namespace ChefBox.Services.Seeders
                     new Dish
                     {
                         ChefId = chef.Id,
+                        DishNumber = 2,
                         Name = "Tropeiro Especial",
                         FoodType = FoodType.BRAZILIAN,
                         Description = "Feijão tropeiro preparado com feijão de corda, bacon, linguiça, torresmo, couve, farinha e ovos. Acompanha arroz branco, vinagrete e bisteca suína grelhada.",
@@ -210,6 +212,7 @@ namespace ChefBox.Services.Seeders
                     new Dish
                     {
                         ChefId = chef.Id,
+                        DishNumber = 3,
                         Name = "Frango com Quiabo",
                         FoodType = FoodType.BRAZILIAN,
                         Description = "Frango caipira cozido com quiabo na panela de barro, temperado com alho, cebola e cheiro verde. Acompanha angu, arroz branco e tutu de feijão.",
@@ -221,6 +224,7 @@ namespace ChefBox.Services.Seeders
                     new Dish
                     {
                         ChefId = chef.Id,
+                        DishNumber = 4,
                         Name = "Galinhada Caipira",
                         FoodType = FoodType.BRAZILIAN,
                         Description = "Arroz preparado com frango caipira, açafrão, pimentão, cenoura e ervilhas. Acompanha tutu de feijão e salada de tomate com cebola roxa.",
@@ -232,6 +236,7 @@ namespace ChefBox.Services.Seeders
                     new Dish
                     {
                         ChefId = chef.Id,
+                        DishNumber = 5,
                         Name = "Picadinho de Carne com Legumes",
                         FoodType = FoodType.BRAZILIAN,
                         Description = "Cubos de carne bovina refogados com batata, cenoura, abobrinha e chuchu. Acompanha arroz branco e farofa de ovos.",
@@ -243,6 +248,7 @@ namespace ChefBox.Services.Seeders
                     new Dish
                     {
                         ChefId = chef.Id,
+                        DishNumber = 6,
                         Name = "Moqueca de Peixe",
                         FoodType = FoodType.BRAZILIAN,
                         Description = "Moqueca de tilápia fresca preparada com leite de coco, pimentões, tomate e coentro. Acompanha arroz branco, pirão e farofa de dendê.",
@@ -254,6 +260,7 @@ namespace ChefBox.Services.Seeders
                     new Dish
                     {
                         ChefId = chef.Id,
+                        DishNumber = 7,
                         Name = "Escondidinho de Carne Seca",
                         FoodType = FoodType.BRAZILIAN,
                         Description = "Camadas de purê de mandioca e carne seca desfiada refogada com cebola caramelizada. Finalizado com queijo minas gratinado.",
@@ -265,6 +272,7 @@ namespace ChefBox.Services.Seeders
                     new Dish
                     {
                         ChefId = chef.Id,
+                        DishNumber = 8,
                         Name = "Opção Fitness - Frango com Batata Doce",
                         FoodType = FoodType.HEALTHY,
                         Description = "Peito de frango grelhado com ervas finas, acompanha batata doce assada, brócolis no vapor e ovos cozidos. Ideal para quem busca refeição balanceada e rica em proteínas.",
@@ -276,6 +284,7 @@ namespace ChefBox.Services.Seeders
                     new Dish
                     {
                         ChefId = chef.Id,
+                        DishNumber = 9,
                         Name = "Salada de Quinoa com Frango",
                         FoodType = FoodType.HEALTHY,
                         Description = "Salada leve e nutritiva com quinoa, peito de frango grelhado, tomate-cereja, pepino e molho de limão.",
@@ -287,6 +296,7 @@ namespace ChefBox.Services.Seeders
                     new Dish
                     {
                         ChefId = chef.Id,
+                        DishNumber = 10,
                         Name = "Arroz Integral com Legumes e Peito de Frango",
                         FoodType = FoodType.HEALTHY,
                         Description = "Marmita saudável com arroz integral, legumes no vapor e peito de frango grelhado.",
@@ -298,6 +308,7 @@ namespace ChefBox.Services.Seeders
                     new Dish
                     {
                         ChefId = chef.Id,
+                        DishNumber = 11,
                         Name = "Curry de Grão-de-Bico",
                         FoodType = FoodType.VEGAN,
                         Description = "Curry vegano preparado com grão-de-bico, leite de coco, batata-doce e especiarias indianas. Acompanha arroz basmati.",
@@ -309,6 +320,7 @@ namespace ChefBox.Services.Seeders
                     new Dish
                     {
                         ChefId = chef.Id,
+                        DishNumber = 12,
                         Name = "Espaguete de Abobrinha ao Pesto",
                         FoodType = FoodType.VEGAN,
                         Description = "Espaguete de abobrinha com molho pesto vegano, feito com manjericão, castanhas e azeite de oliva.",
@@ -320,6 +332,7 @@ namespace ChefBox.Services.Seeders
                     new Dish
                     {
                         ChefId = chef.Id,
+                        DishNumber = 13,
                         Name = "Lasanha de Berinjela",
                         FoodType = FoodType.VEGETARIAN,
                         Description = "Lasanha feita com camadas de berinjela grelhada, molho de tomate caseiro e queijo gratinado.",
@@ -331,6 +344,7 @@ namespace ChefBox.Services.Seeders
                     new Dish
                     {
                         ChefId = chef.Id,
+                        DishNumber = 14,
                         Name = "Panqueca de Espinafre com Ricota",
                         FoodType = FoodType.VEGETARIAN,
                         Description = "Panqueca recheada com espinafre e ricota, servida com molho de tomate fresco.",
@@ -342,6 +356,7 @@ namespace ChefBox.Services.Seeders
                     new Dish {
                         Id = ObjectId.GenerateNewId().ToString(),
                         ChefId = ObjectId.GenerateNewId().ToString(),
+                        DishNumber = 15,
                         Name = "Cheeseburger Gourmet",
                         FoodType = FoodType.HEALTHY,
                         Description = "Hambúrguer artesanal com queijo cheddar e bacon.",
@@ -361,6 +376,7 @@ namespace ChefBox.Services.Seeders
                     new Dish {
                         Id = ObjectId.GenerateNewId().ToString(),
                         ChefId = ObjectId.GenerateNewId().ToString(),
+                        DishNumber = 16,
                         Name = "Pizza Margherita",
                         FoodType = FoodType.HEALTHY,
                         Description = "Pizza com molho de tomate, mussarela e manjericão.",
@@ -380,6 +396,7 @@ namespace ChefBox.Services.Seeders
                     new Dish {
                         Id = ObjectId.GenerateNewId().ToString(),
                         ChefId = ObjectId.GenerateNewId().ToString(),
+                        DishNumber = 17,
                         Name = "Sushi Variado",
                         FoodType = FoodType.HEALTHY,
                         Description = "Seleção de sushis frescos e sashimis.",
@@ -399,6 +416,7 @@ namespace ChefBox.Services.Seeders
                     new Dish {
                         Id = ObjectId.GenerateNewId().ToString(),
                         ChefId = ObjectId.GenerateNewId().ToString(),
+                        DishNumber = 18,
                         Name = "Salada Caesar",
                         FoodType = FoodType.HEALTHY,
                         Description = "Salada com alface romana, croutons e molho Caesar.",
@@ -445,6 +463,7 @@ namespace ChefBox.Services.Seeders
                 new Order
                 {
                     CustomerId = users[0].Id,
+                    OrderNumber = 1,
                     ChefId = chefs[0].Id,
                     Items = new List<OrderItem>
                     {
@@ -469,6 +488,7 @@ namespace ChefBox.Services.Seeders
                 new Order
                 {
                     CustomerId = users[1].Id,
+                    OrderNumber = 2,
                     ChefId = chefs[1].Id,
                     Items = new List<OrderItem>
                     {
@@ -493,6 +513,7 @@ namespace ChefBox.Services.Seeders
                 new Order
                 {
                     CustomerId = users[2].Id,
+                    OrderNumber = 3,
                     ChefId = chefs[2].Id,
                     Items = new List<OrderItem>
                     {
