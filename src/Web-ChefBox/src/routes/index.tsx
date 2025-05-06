@@ -13,6 +13,8 @@ import { useAuthContext } from "@/context/AuthContext";
 import Login from "@/pages/login";
 import Register from "@/pages/register";
 import Notifications from "@/pages/notifications";
+import Offers from "@/pages/offers";
+import { OfferProvider } from "@/context/OfferContext";
 
 export function AppRoutes() {
   const { isAuth, userId } = useAuthContext();
@@ -25,20 +27,23 @@ export function AppRoutes() {
         <OrdersProvider>
           <NotificationsProvider userId={userId || ""}>
             <DishesProvider>
-              <DashboardLayout>
-                <Routes>
-                  <Route path="/" element={<Dashboard />} />
-                  <Route path="/pedidos" element={<Orders />} />
-                  <Route path="/pedidos/detalhes" element={<OrderDetails />} />
-                  <Route path="/pratos" element={<Dishes />} />
-                  <Route
-                    path="/pratos/detalhes/:dishId"
-                    element={<DishDetails />}
-                  />
-                  <Route path="/notificacoes" element={<Notifications />} />
-                  <Route path="*" element={<Navigate to="/" />} />
-                </Routes>
-              </DashboardLayout>
+              <OfferProvider>
+                <DashboardLayout>
+                  <Routes>
+                    <Route path="/" element={<Dashboard />} />
+                    <Route path="/pedidos" element={<Orders />} />
+                    <Route path="/pedidos/detalhes" element={<OrderDetails />} />
+                    <Route path="/pratos" element={<Dishes />} />
+                    <Route
+                      path="/pratos/detalhes/:dishId"
+                      element={<DishDetails />}
+                    />
+                    <Route path="/notificacoes" element={<Notifications />} />
+                    <Route path="/ofertas" element={<Offers />} />
+                    <Route path="*" element={<Navigate to="/" />} />
+                  </Routes>
+                </DashboardLayout>
+              </OfferProvider>
             </DishesProvider>
           </NotificationsProvider>
         </OrdersProvider>
