@@ -5,6 +5,7 @@ import { Notification } from "@/types/notification";
 import { toast } from "sonner";
 import { IconBell } from "@tabler/icons-react";
 import { useOrdersContext } from "./OrdersContext";
+import { useNavigate } from "react-router";
 
 interface NotificationsContextType {
   notifications: Notification[];
@@ -17,6 +18,7 @@ interface NotificationsContextType {
   fetchUnreadNotifications: (page?: number, pageSize?: number) => Promise<void>;
   fetchUnreadCount: () => Promise<void>;
   markAllNotificationsAsRead: () => Promise<void>;
+  markNotificationAsRead: (notificationId: string) => Promise<void>;
 }
 
 const NotificationsContext = createContext<NotificationsContextType | undefined>(undefined);
@@ -35,7 +37,9 @@ export const NotificationsProvider = ({
   const [unreadCount, setUnreadCount] = useState<number>(0);
   const [currentPage, setCurrentPage] = useState<number>(1);
   const [pageSize] = useState<number>(10);
-  const { fetchOrders } = useOrdersContext();
+  const { fetchOrders, fetchOrderById } = useOrdersContext();
+  const navigate = useNavigate();
+  
 
 
   useEffect(() => {
@@ -79,8 +83,9 @@ export const NotificationsProvider = ({
       action: {
         label: "Ver",
         onClick: () => {
-          //TODO: pode ser feito um redirecionamento dependendo do tipo de notificacao
           markNotificationAsRead(notification.id);
+          fetchOrderById(notification.orderId);
+          navigate(`/pedidos/detalhes`);
         },
       },
     });
@@ -174,7 +179,8 @@ export const NotificationsProvider = ({
         fetchNotifications,
         fetchUnreadNotifications,
         fetchUnreadCount,
-        markAllNotificationsAsRead
+        markAllNotificationsAsRead,
+        markNotificationAsRead
       }}
     >
       {children}
