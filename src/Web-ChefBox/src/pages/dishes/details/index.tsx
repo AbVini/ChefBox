@@ -53,7 +53,7 @@ export default function DishDetails() {
         navigate("/pratos");
       });
     }
-  }, [dishId, fetchDishById, navigate]);
+  }, [dishId]);
 
   useEffect(() => {
     if (selectedDish) {
@@ -122,16 +122,37 @@ export default function DishDetails() {
     }
   };
 
+  const handleCancel = () => {
+    if (dishId) {
+      setIsEditing(false);
+      setFormData(selectedDish || {});
+    } else {
+      navigate("/pratos");
+    }
+  };
+
   return (
     <div className="min-h-screen w-full bg-[#FAFCFB]">
       <div className="py-6">
         <div className="bg-white p-8 rounded-xl shadow-md border border-[var(--color-border-gray)] mx-6">
-          <h1 className="text-2xl font-bold mb-2">
-            {dishId ? "Detalhes do Prato" : "Novo Prato"}
-          </h1>
-          <p className="text-gray-500 mb-8">
-            Preencha os dados do prato para cadastrar ou editar.
-          </p>
+          <div className="flex justify-between items-center mb-8">
+            <div>
+              <h1 className="text-2xl font-bold mb-2">
+                {dishId ? "Detalhes do Prato" : "Novo Prato"}
+              </h1>
+              <p className="text-gray-500">
+                Preencha os dados do prato para cadastrar ou editar.
+              </p>
+            </div>
+            {dishId && !isEditing && (
+              <Button
+                onClick={() => setIsEditing(true)}
+                className="bg-[#D73035] hover:bg-[#B71C1C] text-white"
+              >
+                Editar
+              </Button>
+            )}
+          </div>
           <form onSubmit={handleSubmit} className="space-y-6">
             <div className="space-y-5">
               <div>
@@ -144,7 +165,7 @@ export default function DishDetails() {
                 <Input
                   id="name"
                   name="name"
-                  value={formData.name}
+                  value={formData.name || ""}
                   onChange={handleInputChange}
                   disabled={!isEditing || isLoading}
                   className="h-10 text-base w-full"
@@ -160,7 +181,7 @@ export default function DishDetails() {
                   Categoria
                 </Label>
                 <Select
-                  value={formData.foodType}
+                  value={formData.foodType || ""}
                   onValueChange={handleFoodTypeChange}
                   disabled={!isEditing || isLoading}
                 >
@@ -188,7 +209,7 @@ export default function DishDetails() {
                   name="price"
                   type="number"
                   step="0.01"
-                  value={formData.price}
+                  value={formData.price || 0}
                   onChange={handlePriceChange}
                   disabled={!isEditing || isLoading}
                   className="h-10 text-base w-full"
@@ -206,7 +227,7 @@ export default function DishDetails() {
                 <Input
                   id="imageUrl"
                   name="imageUrl"
-                  value={formData.imageUrl}
+                  value={formData.imageUrl || ""}
                   onChange={handleInputChange}
                   disabled={!isEditing || isLoading}
                   className="h-10 text-base w-full"
@@ -224,7 +245,7 @@ export default function DishDetails() {
                 <textarea
                   id="description"
                   name="description"
-                  value={formData.description}
+                  value={formData.description || ""}
                   onChange={handleInputChange}
                   disabled={!isEditing || isLoading}
                   className="w-full h-28 p-3 border rounded-md focus:outline-none focus:ring-2 focus:ring-[#D73035] disabled:opacity-50 text-base"
@@ -239,14 +260,7 @@ export default function DishDetails() {
                   <Button
                     type="button"
                     variant="outline"
-                    onClick={() => {
-                      if (dishId) {
-                        setIsEditing(false);
-                        setFormData(selectedDish || {});
-                      } else {
-                        navigate("/pratos");
-                      }
-                    }}
+                    onClick={handleCancel}
                     className="h-10 px-8 text-sm"
                     disabled={isLoading}
                   >
@@ -254,32 +268,24 @@ export default function DishDetails() {
                   </Button>
                   <Button
                     type="submit"
-                    className="bg-[#D73035] hover:bg-[#D73035]/90 text-white h-10 px-8 text-sm"
+                    className="h-10 px-8 text-sm bg-[#D73035] hover:bg-[#B71C1C] text-white"
                     disabled={isLoading}
                   >
                     {isLoading ? "Salvando..." : "Salvar"}
                   </Button>
                 </>
               ) : (
-                <>
-                  <Button
-                    type="button"
-                    className="bg-[#D73035] hover:bg-[#D73035]/90 text-white h-10 px-8 text-sm"
-                    onClick={() => setIsEditing(true)}
-                    disabled={isLoading}
-                  >
-                    Editar
-                  </Button>
+                dishId && (
                   <Button
                     type="button"
                     variant="destructive"
-                    className="h-10 px-8 text-sm"
                     onClick={handleDelete}
+                    className="h-10 px-8 text-sm"
                     disabled={isLoading}
                   >
                     {isLoading ? "Excluindo..." : "Excluir"}
                   </Button>
-                </>
+                )
               )}
             </div>
           </form>

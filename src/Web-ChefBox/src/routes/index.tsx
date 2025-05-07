@@ -31,6 +31,7 @@ export function AppRoutes() {
                   <Route path="/pedidos" element={<Orders />} />
                   <Route path="/pedidos/detalhes" element={<OrderDetails />} />
                   <Route path="/pratos" element={<Dishes />} />
+                  <Route path="/pratos/detalhes" element={<DishDetails />} />
                   <Route
                     path="/pratos/detalhes/:dishId"
                     element={<DishDetails />}
