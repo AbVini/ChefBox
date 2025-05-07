@@ -2,12 +2,16 @@ import { createContext, useContext, useState, useEffect, ReactNode } from "react
 import { dashboardService } from "@/lib/dashboardService";
 import { toast } from "sonner";
 import { DashboardTotals } from "@/types/dashboardTotals";
+import { Order } from "@/types";
 
 interface DashboardContextType {
   totals: DashboardTotals | null;
+  latestOrders: Order[] | null;
   loading: boolean;
+  ordersLoading: boolean;
   error: string | null;
   refreshDashboard: () => Promise<void>;
+  refreshLatestOrders: () => Promise<void>;
 }
 
 const DashboardContext = createContext<DashboardContextType | undefined>(undefined);
@@ -18,11 +22,14 @@ export const DashboardProvider = ({
   children: ReactNode;
 }) => {
   const [totals, setTotals] = useState<DashboardTotals | null>(null);
+  const [latestOrders, setLatestOrders] = useState<Order[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
+  const [ordersLoading, setOrdersLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     fetchDashboardData();
+    fetchLatestOrders();
   }, []);
 
   const fetchDashboardData = async () => {
@@ -47,17 +54,36 @@ export const DashboardProvider = ({
     }
   };
 
+  const fetchLatestOrders = async () => {
+    setOrdersLoading(true);
+    try {
+      const result = await dashboardService.getLatestOrders();
+      setLatestOrders(result);
+    } catch (error) {
+      console.error(`Erro ao carregar pedidos recentes:`, error);
+    } finally {
+      setOrdersLoading(false);
+    }
+  };
+  
   const refreshDashboard = async () => {
     await fetchDashboardData();
+  };
+  
+  const refreshLatestOrders = async () => {
+    await fetchLatestOrders();
   };
 
   return (
     <DashboardContext.Provider
       value={{
         totals,
+        latestOrders,
         loading,
+        ordersLoading,
         error,
-        refreshDashboard
+        refreshDashboard,
+        refreshLatestOrders
       }}
     >
       {children}

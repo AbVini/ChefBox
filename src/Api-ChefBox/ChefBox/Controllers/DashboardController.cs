@@ -34,4 +34,19 @@ public class DashboardController : CustomController
             data = result.Data
         });
     }
+    
+    [HttpGet("latest-orders")]
+    public async Task<IActionResult> GetOrderHistory()
+    {
+        var chefId = UserClaims.Id(User);
+        if (string.IsNullOrEmpty(chefId))
+            return Unauthorized("Usuário não autenticado.");
+
+        var result = await _dashboardService.GetLatestPendingAndAcceptedOrders(chefId);
+
+        if (!result.Success)
+            return NotFound(result.Message);
+
+        return Ok(result.Data);
+    }
 }

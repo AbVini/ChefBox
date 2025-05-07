@@ -1,12 +1,8 @@
+import { LatestOrdersSection } from "@/components/latest-orders";
 import { SectionCards } from "@/components/section-cards";
-
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import {
-  Carousel,
-  CarouselContent,
-  CarouselItem,
-} from "@/components/ui/carousel";
+import { Carousel, CarouselContent, CarouselItem } from "@/components/ui/carousel";
 import { DashboardProvider } from "@/context/DashboardContext";
 import { useNavigate } from "react-router";
 
@@ -57,43 +53,7 @@ export default function Dashboard() {
                 </CardHeader>
 
                 <CardContent>
-                  <Carousel>
-                    <CarouselContent>
-                      {[1, 2, 3, 4].map(() => (
-                        <CarouselItem className="md:basis-1/2 lg:basis-1/3">
-                          <Card className="w-full bg-[#F7F7F7]">
-                            <CardContent className="text-[#434343] flex flex-col gap-4">
-                              <section className="relative flex flex-col ">
-                                <div className="h-6 w-6 bg-[#FFCF40] rounded-full absolute -top-2 -right-2"></div>
-                                <h4 className="text-lg font-bold">#3415</h4>
-                                <p>Feijoada completa ...</p>
-                              </section>
-
-                              <section className="flex justify-between items-center">
-                                <section>
-                                  <h5 className="font-bold">R$56,90</h5>
-                                  <p className="text-xs">23/04/2025 20:26</p>
-                                </section>
-                                <section>
-                                  <Button size="sm">
-                                    <img
-                                      src={
-                                        new URL(
-                                          "../../assets/go-to.png",
-                                          import.meta.url,
-                                        ).href
-                                      }
-                                      className="w-4"
-                                    />
-                                  </Button>
-                                </section>
-                              </section>
-                            </CardContent>
-                          </Card>
-                        </CarouselItem>
-                      ))}
-                    </CarouselContent>
-                  </Carousel>
+                  <LatestOrdersSection />
                 </CardContent>
               </Card>
 
