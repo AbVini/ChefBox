@@ -8,13 +8,13 @@ import Dishes from "@/pages/dishes";
 import DishDetails from "@/pages/dishes/details";
 import { Routes, Route, Navigate, useLocation } from "react-router";
 import { NotificationsProvider } from "@/context/NotificationContext";
-import { Toaster } from "sonner";
 import { useAuthContext } from "@/context/AuthContext";
 import Login from "@/pages/login";
 import Register from "@/pages/register";
 import Notifications from "@/pages/notifications";
 import Offers from "@/pages/offers";
 import { OfferProvider } from "@/context/OfferContext";
+import { Toaster } from "@/components/ui/sonner";
 
 export function AppRoutes() {
   const { isAuth, user } = useAuthContext();
