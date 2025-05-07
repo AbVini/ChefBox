@@ -3,6 +3,7 @@ using ChefBox.Configurations;
 using ChefBox.Dtos;
 using Microsoft.Extensions.Options;
 using MongoDB.Driver;
+using ChefBox.Models.Enums;
 
 namespace ChefBox.Services;
 
@@ -72,6 +73,44 @@ public class DashboardService
         var filter = Builders<Dish>.Filter.Eq(d => d.ChefId, chefId);
         return await _dishCollection.CountDocumentsAsync(filter);
     }
-
+    
+   public async Task<ServiceResult<List<Order>>> GetLatestPendingAndAcceptedOrders(string chefId)
+    {
+        var result = new ServiceResult<List<Order>>();
+        if (string.IsNullOrEmpty(chefId))
+            return result.SetError("Id do chef inválido.");
+        
+        try 
+        {
+            // Excluding orders with status REJECTED and DELIVERED
+            var filter = Builders<Order>.Filter.And(
+                Builders<Order>.Filter.Eq(o => o.ChefId, chefId),
+                Builders<Order>.Filter.Nin(o => o.Status, new[] { OrderStatus.REJECTED, OrderStatus.DELIVERED })
+            );
+            
+            //TODO: Change to aggregation pipeline to improve performance returning only the last 5 orders instead of all orders
+            var allOrders = await _orderCollection
+                .Find(filter)
+                .ToListAsync();
+            
+            // Showing the orders in the following order: PENDING, ACCEPTED, and then the rest (only the last 5)
+            var orderedOrders = allOrders
+                .OrderBy(o => o.Status == OrderStatus.PENDING ? 1 : 
+                            o.Status == OrderStatus.ACCEPTED ? 2 : 3)
+                .ThenByDescending(o => o.CreatedAt)
+                .Take(5)
+                .ToList();
+            
+            if (!orderedOrders.Any()){
+                return result.SetError("Nenhum pedido encontrado.");
+            }
+                
+            return result.SetSuccess(orderedOrders);
+        }
+        catch (Exception ex)
+        {
+            return result.SetError($"Erro ao buscar pedidos: {ex.Message}");
+        }
+    }
     
 }
