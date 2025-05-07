@@ -65,12 +65,9 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
         <SidebarMenu>
           <SidebarMenuItem>
             <img
-              src={
-                new URL("../assets/chefbox-logo.png", import.meta.url).href
-              }
-              className="h-14 ml-4"
+              src={new URL("../assets/chefbox-logo.png", import.meta.url).href}
+              className="h-13 mt-3 ml-8"
             />
-
           </SidebarMenuItem>
         </SidebarMenu>
       </SidebarHeader>
@@ -80,8 +77,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
         <NavMain items={data.otherNav} title="Outros" />
       </SidebarContent>
 
-      <SidebarFooter>
-      </SidebarFooter>
+      <SidebarFooter></SidebarFooter>
     </Sidebar>
   );
 }
