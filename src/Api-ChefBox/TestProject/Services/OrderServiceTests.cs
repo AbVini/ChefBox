@@ -251,7 +251,7 @@ public class OrderServiceTests
         var serviceResult = new ServiceResult<Order>();
         var review = new Review
         {
-            Rating = 5,
+            Rating = (ReviewRating)5,
             Comment = "Comida excelente!"
         };
 
@@ -274,7 +274,7 @@ public class OrderServiceTests
         result.Data.Should().NotBeNull();
         result.Data!.Reviews.Should().ContainSingle();
         result.Data.Reviews.First().Comment.Should().Be("Comida excelente!");
-        result.Data.Reviews.First().Rating.Should().Be(5);
+        result.Data.Reviews.First().Rating.Should().Be((ReviewRating)5);
         result.Data.Reviews.First().CustomerId.Should().Be("customer-id-123");
     }
 
@@ -284,7 +284,7 @@ public class OrderServiceTests
         var serviceResult = new ServiceResult<Order>();
         var review = new Review
         {
-            Rating = 4,
+            Rating = (ReviewRating)4,
             Comment = "Bom, mas poderia ser mais quente."
         };
 

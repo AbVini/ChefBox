@@ -5,6 +5,31 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Dish } from "@/types/dish";
+import { toast } from "sonner";
+import { translateFoodType } from "@/lib/translations";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+
+const foodTypes = [
+  "BRAZILIAN",
+  "JAPANESE",
+  "ITALIAN",
+  "FRENCH",
+  "VEGAN",
+  "VEGETARIAN",
+  "HEALTHY",
+  "DESSERT",
+  "ARABIC",
+  "MEXICAN",
+  "MEDITERRANEAN",
+  "INDIAN",
+  "OTHER",
+] as const;
 
 export default function DishDetails() {
   const { dishId } = useParams();
@@ -12,6 +37,7 @@ export default function DishDetails() {
   const { selectedDish, fetchDishById, updateDish, createDish, deleteDish } =
     useDishesContext();
   const [isEditing, setIsEditing] = useState(!dishId);
+  const [isLoading, setIsLoading] = useState(false);
   const [formData, setFormData] = useState<Partial<Dish>>({
     name: "",
     foodType: "",
@@ -19,16 +45,23 @@ export default function DishDetails() {
     price: 0,
     imageUrl: "",
   });
+  const [priceInput, setPriceInput] = useState("");
 
   useEffect(() => {
     if (dishId) {
-      fetchDishById(dishId);
+      fetchDishById(dishId).catch(() => {
+        toast.error("Não foi possível carregar os detalhes do prato.");
+        navigate("/pratos");
+      });
     }
-  }, [dishId, fetchDishById]);
+  }, [dishId]);
 
   useEffect(() => {
     if (selectedDish) {
       setFormData(selectedDish);
+      if (selectedDish.price !== undefined) {
+        setPriceInput((selectedDish.price * 100).toFixed(0));
+      }
     }
   }, [selectedDish]);
 
@@ -42,36 +75,78 @@ export default function DishDetails() {
     }));
   };
 
+  const formatCurrency = (value: string) => {
+    if (!value) return "";
+    const numericValue = value.replace(/\D/g, "");
+    const floatValue = parseFloat(numericValue) / 100;
+    return floatValue.toLocaleString("pt-BR", {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2,
+    });
+  };
+
   const handlePriceChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const value = parseFloat(e.target.value);
+    let value = e.target.value.replace(/\D/g, "");
+    if (value.length > 12) value = value.slice(0, 12);
+    setPriceInput(value);
+    const floatValue = parseFloat(value) / 100;
     setFormData((prev) => ({
       ...prev,
-      price: isNaN(value) ? 0 : value,
+      price: isNaN(floatValue) ? 0 : floatValue,
+    }));
+  };
+
+  const handleFoodTypeChange = (value: string) => {
+    setFormData((prev) => ({
+      ...prev,
+      foodType: value,
     }));
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setIsLoading(true);
     try {
       if (dishId) {
         await updateDish(dishId, formData);
+        toast.success("Prato atualizado com sucesso!");
       } else {
-        await createDish(formData as Dish);
+        await createDish(
+          formData as Omit<Dish, "id" | "createdAt" | "updatedAt">,
+        );
+        toast.success("Prato criado com sucesso!");
       }
       navigate("/pratos");
-    } catch (error) {
-      console.error("Erro ao salvar prato:", error);
+    } catch {
+      toast.error("Não foi possível salvar o prato. Tente novamente.");
+    } finally {
+      setIsLoading(false);
     }
   };
 
   const handleDelete = async () => {
+    if (!dishId) return;
+    setIsLoading(true);
+    try {
+      await deleteDish(dishId);
+      toast.success("Prato excluído com sucesso!");
+      navigate("/pratos");
+    } catch {
+      toast.error("Não foi possível excluir o prato. Tente novamente.");
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const handleCancel = () => {
     if (dishId) {
-      try {
-        await deleteDish(dishId);
-        navigate("/pratos");
-      } catch (error) {
-        console.error("Erro ao deletar prato:", error);
+      setIsEditing(false);
+      setFormData(selectedDish || {});
+      if (selectedDish?.price !== undefined) {
+        setPriceInput((selectedDish.price * 100).toFixed(0));
       }
+    } else {
+      navigate("/pratos");
     }
   };
 
@@ -79,12 +154,24 @@ export default function DishDetails() {
     <div className="min-h-screen w-full bg-[#FAFCFB]">
       <div className="py-6">
         <div className="bg-white p-8 rounded-xl shadow-md border border-[var(--color-border-gray)] mx-6">
-          <h1 className="text-2xl font-bold mb-2">
-            {dishId ? "Detalhes do Prato" : "Novo Prato"}
-          </h1>
-          <p className="text-gray-500 mb-8">
-            Preencha os dados do prato para cadastrar ou editar.
-          </p>
+          <div className="flex justify-between items-center mb-8">
+            <div>
+              <h1 className="text-2xl font-bold mb-2">
+                {dishId ? "Detalhes do Prato" : "Novo Prato"}
+              </h1>
+              <p className="text-gray-500">
+                Preencha os dados do prato para cadastrar ou editar.
+              </p>
+            </div>
+            {dishId && !isEditing && (
+              <Button
+                onClick={() => setIsEditing(true)}
+                className="bg-[#D73035] hover:bg-[#B71C1C] text-white"
+              >
+                Editar
+              </Button>
+            )}
+          </div>
           <form onSubmit={handleSubmit} className="space-y-6">
             <div className="space-y-5">
               <div>
@@ -97,11 +184,12 @@ export default function DishDetails() {
                 <Input
                   id="name"
                   name="name"
-                  value={formData.name}
+                  value={formData.name || ""}
                   onChange={handleInputChange}
-                  disabled={!isEditing}
+                  disabled={!isEditing || isLoading}
                   className="h-10 text-base w-full"
                   placeholder="Digite o nome do prato"
+                  required
                 />
               </div>
               <div>
@@ -111,15 +199,22 @@ export default function DishDetails() {
                 >
                   Categoria
                 </Label>
-                <Input
-                  id="foodType"
-                  name="foodType"
-                  value={formData.foodType}
-                  onChange={handleInputChange}
-                  disabled={!isEditing}
-                  className="h-10 text-base w-full"
-                  placeholder="Ex: Saudável, Comida Caseira, etc."
-                />
+                <Select
+                  value={formData.foodType || ""}
+                  onValueChange={handleFoodTypeChange}
+                  disabled={!isEditing || isLoading}
+                >
+                  <SelectTrigger className="h-10 text-base w-full">
+                    <SelectValue placeholder="Selecione uma categoria" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {foodTypes.map((type) => (
+                      <SelectItem key={type} value={type}>
+                        {translateFoodType(type)}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
               </div>
               <div>
                 <Label
@@ -128,17 +223,23 @@ export default function DishDetails() {
                 >
                   Preço
                 </Label>
-                <Input
-                  id="price"
-                  name="price"
-                  type="number"
-                  step="0.01"
-                  value={formData.price}
-                  onChange={handlePriceChange}
-                  disabled={!isEditing}
-                  className="h-10 text-base w-full"
-                  placeholder="Digite o preço do prato"
-                />
+                <div className="relative">
+                  <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500">
+                    R$
+                  </span>
+                  <Input
+                    id="price"
+                    name="price"
+                    type="text"
+                    inputMode="numeric"
+                    value={formatCurrency(priceInput)}
+                    onChange={handlePriceChange}
+                    disabled={!isEditing || isLoading}
+                    className="h-10 text-base w-full pl-8"
+                    placeholder="0,00"
+                    required
+                  />
+                </div>
               </div>
               <div>
                 <Label
@@ -150,11 +251,12 @@ export default function DishDetails() {
                 <Input
                   id="imageUrl"
                   name="imageUrl"
-                  value={formData.imageUrl}
+                  value={formData.imageUrl || ""}
                   onChange={handleInputChange}
-                  disabled={!isEditing}
+                  disabled={!isEditing || isLoading}
                   className="h-10 text-base w-full"
                   placeholder="Cole aqui a URL da imagem do prato"
+                  required
                 />
               </div>
               <div>
@@ -167,11 +269,12 @@ export default function DishDetails() {
                 <textarea
                   id="description"
                   name="description"
-                  value={formData.description}
+                  value={formData.description || ""}
                   onChange={handleInputChange}
-                  disabled={!isEditing}
+                  disabled={!isEditing || isLoading}
                   className="w-full h-28 p-3 border rounded-md focus:outline-none focus:ring-2 focus:ring-[#D73035] disabled:opacity-50 text-base"
                   placeholder="Descreva o prato, ingredientes, acompanhamentos, etc."
+                  required
                 />
               </div>
             </div>
@@ -181,43 +284,32 @@ export default function DishDetails() {
                   <Button
                     type="button"
                     variant="outline"
-                    onClick={() => {
-                      if (dishId) {
-                        setIsEditing(false);
-                        setFormData(selectedDish || {});
-                      } else {
-                        navigate("/pratos");
-                      }
-                    }}
+                    onClick={handleCancel}
                     className="h-10 px-8 text-sm"
+                    disabled={isLoading}
                   >
                     Cancelar
                   </Button>
                   <Button
                     type="submit"
-                    className="bg-[#D73035] hover:bg-[#D73035]/90 text-white h-10 px-8 text-sm"
+                    className="h-10 px-8 text-sm bg-[#D73035] hover:bg-[#B71C1C] text-white"
+                    disabled={isLoading}
                   >
-                    Salvar
+                    {isLoading ? "Salvando..." : "Salvar"}
                   </Button>
                 </>
               ) : (
-                <>
-                  <Button
-                    type="button"
-                    className="bg-[#D73035] hover:bg-[#D73035]/90 text-white h-10 px-8 text-sm"
-                    onClick={() => setIsEditing(true)}
-                  >
-                    Editar
-                  </Button>
+                dishId && (
                   <Button
                     type="button"
                     variant="destructive"
-                    className="h-10 px-8 text-sm"
                     onClick={handleDelete}
+                    className="h-10 px-8 text-sm"
+                    disabled={isLoading}
                   >
-                    Excluir
+                    {isLoading ? "Excluindo..." : "Excluir"}
                   </Button>
-                </>
+                )
               )}
             </div>
           </form>
