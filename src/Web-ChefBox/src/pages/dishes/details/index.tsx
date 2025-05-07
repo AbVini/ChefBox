@@ -45,6 +45,7 @@ export default function DishDetails() {
     price: 0,
     imageUrl: "",
   });
+  const [priceInput, setPriceInput] = useState("");
 
   useEffect(() => {
     if (dishId) {
@@ -58,6 +59,9 @@ export default function DishDetails() {
   useEffect(() => {
     if (selectedDish) {
       setFormData(selectedDish);
+      if (selectedDish.price !== undefined) {
+        setPriceInput((selectedDish.price * 100).toFixed(0));
+      }
     }
   }, [selectedDish]);
 
@@ -71,11 +75,24 @@ export default function DishDetails() {
     }));
   };
 
+  const formatCurrency = (value: string) => {
+    if (!value) return "";
+    const numericValue = value.replace(/\D/g, "");
+    const floatValue = parseFloat(numericValue) / 100;
+    return floatValue.toLocaleString("pt-BR", {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2,
+    });
+  };
+
   const handlePriceChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const value = parseFloat(e.target.value);
+    let value = e.target.value.replace(/\D/g, "");
+    if (value.length > 12) value = value.slice(0, 12);
+    setPriceInput(value);
+    const floatValue = parseFloat(value) / 100;
     setFormData((prev) => ({
       ...prev,
-      price: isNaN(value) ? 0 : value,
+      price: isNaN(floatValue) ? 0 : floatValue,
     }));
   };
 
@@ -109,7 +126,6 @@ export default function DishDetails() {
 
   const handleDelete = async () => {
     if (!dishId) return;
-
     setIsLoading(true);
     try {
       await deleteDish(dishId);
@@ -126,6 +142,9 @@ export default function DishDetails() {
     if (dishId) {
       setIsEditing(false);
       setFormData(selectedDish || {});
+      if (selectedDish?.price !== undefined) {
+        setPriceInput((selectedDish.price * 100).toFixed(0));
+      }
     } else {
       navigate("/pratos");
     }
@@ -204,18 +223,24 @@ export default function DishDetails() {
                 >
                   Preço
                 </Label>
-                <Input
-                  id="price"
-                  name="price"
-                  type="number"
-                  step="0.01"
-                  value={formData.price || 0}
-                  onChange={handlePriceChange}
-                  disabled={!isEditing || isLoading}
-                  className="h-10 text-base w-full"
-                  placeholder="Digite o preço do prato"
-                  required
-                />
+                <div className="relative">
+                  <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500">
+                    R$
+                  </span>
+                  <Input
+                    id="price"
+                    name="price"
+                    type="text"
+                    inputMode="numeric"
+                    pattern="[0-9]*"
+                    value={formatCurrency(priceInput)}
+                    onChange={handlePriceChange}
+                    disabled={!isEditing || isLoading}
+                    className="h-10 text-base w-full pl-8"
+                    placeholder="0,00"
+                    required
+                  />
+                </div>
               </div>
               <div>
                 <Label
