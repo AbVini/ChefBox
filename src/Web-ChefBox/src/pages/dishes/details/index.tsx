@@ -232,7 +232,6 @@ export default function DishDetails() {
                     name="price"
                     type="text"
                     inputMode="numeric"
-                    pattern="[0-9]*"
                     value={formatCurrency(priceInput)}
                     onChange={handlePriceChange}
                     disabled={!isEditing || isLoading}

@@ -38,7 +38,7 @@ export default function Dishes() {
   const tableHeaders = [
     "Foto",
     "Nome",
-    "Tipo",
+    "Categoria",
     "Preço",
     "Oferta Especial",
     "Criado em",
