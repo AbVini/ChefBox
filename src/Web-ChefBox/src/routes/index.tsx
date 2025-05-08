@@ -8,11 +8,13 @@ import Dishes from "@/pages/dishes";
 import DishDetails from "@/pages/dishes/details";
 import { Routes, Route, Navigate, useLocation } from "react-router";
 import { NotificationsProvider } from "@/context/NotificationContext";
-import { Toaster } from "sonner";
 import { useAuthContext } from "@/context/AuthContext";
 import Login from "@/pages/login";
 import Register from "@/pages/register";
 import Notifications from "@/pages/notifications";
+import Offers from "@/pages/offers";
+import { OfferProvider } from "@/context/OfferContext";
+import { Toaster } from "@/components/ui/sonner";
 import Profile from "@/pages/profile";
 
 export function AppRoutes() {
@@ -26,22 +28,25 @@ export function AppRoutes() {
         <OrdersProvider>
           <NotificationsProvider userId={user.id || ""}>
             <DishesProvider>
-              <DashboardLayout>
-                <Routes>
-                  <Route path="/" element={<Dashboard />} />
-                  <Route path="/pedidos" element={<Orders />} />
-                  <Route path="/pedidos/detalhes" element={<OrderDetails />} />
-                  <Route path="/pratos" element={<Dishes />} />
-                  <Route path="/pratos/detalhes" element={<DishDetails />} />
+              <OfferProvider>
+                <DashboardLayout>
+                  <Routes>
+                    <Route path="/" element={<Dashboard />} />
+                    <Route path="/pedidos" element={<Orders />} />
+                    <Route path="/pedidos/detalhes" element={<OrderDetails />} />
+                    <Route path="/pratos" element={<Dishes />} />
+                    <Route path="/pratos/detalhes" element={<DishDetails />} />
                   <Route
-                    path="/pratos/detalhes/:dishId"
-                    element={<DishDetails />}
-                  />
-                  <Route path="/notificacoes" element={<Notifications />} />
-                  <Route path="/perfil" element={<Profile />} />
+                      path="/pratos/detalhes/:dishId"
+                      element={<DishDetails />}
+                    />
+                    <Route path="/notificacoes" element={<Notifications />} />
+                    <Route path="/ofertas" element={<Offers />} />
+                    <Route path="/perfil" element={<Profile />} />
                   <Route path="*" element={<Navigate to="/" />} />
-                </Routes>
-              </DashboardLayout>
+                  </Routes>
+                </DashboardLayout>
+              </OfferProvider>
             </DishesProvider>
           </NotificationsProvider>
         </OrdersProvider>

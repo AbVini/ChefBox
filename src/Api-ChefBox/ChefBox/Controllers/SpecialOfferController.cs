@@ -34,13 +34,11 @@ public class SpecialOfferController : ControllerBase
 
     /// <summary>
     /// Obter todas as promoções ativas.
-    /// param name="pageNumber">Número da página para paginação.</param>
-    /// param name="pageSize">Tamanho da página para paginação.</param>
     /// </summary>
     [HttpGet("all")]
-    public async Task<IActionResult> GetAllSpecialOffers(int pageNumber = 1, int pageSize = 10)
+    public async Task<IActionResult> GetAllSpecialOffers()
     {
-        var result = await _specialOfferService.GetAllSpecialOffers(pageNumber, pageSize);
+        var result = await _specialOfferService.GetAllSpecialOffers();
         return Ok(result.Data);
     }
 
