@@ -13,6 +13,7 @@ import { useAuthContext } from "@/context/AuthContext";
 import Login from "@/pages/login";
 import Register from "@/pages/register";
 import Notifications from "@/pages/notifications";
+import Profile from "@/pages/profile";
 
 export function AppRoutes() {
   const { isAuth, user } = useAuthContext();
@@ -37,6 +38,7 @@ export function AppRoutes() {
                     element={<DishDetails />}
                   />
                   <Route path="/notificacoes" element={<Notifications />} />
+                  <Route path="/perfil" element={<Profile />} />
                   <Route path="*" element={<Navigate to="/" />} />
                 </Routes>
               </DashboardLayout>
