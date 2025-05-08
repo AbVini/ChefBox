@@ -1,6 +1,7 @@
 import React, { createContext, useContext, useState, ReactNode, useEffect } from "react";
 import { offerService } from "@/lib/offerService";
 import { Dish, SpecialOffer, SpecialOfferDto, SpecialOfferUpdateDto } from "@/types/dish";
+import { toast } from "sonner";
 
 interface OfferContextType {
   dishes: Dish[];
@@ -46,8 +47,9 @@ export const OfferProvider = ({ children }: { children: ReactNode }) => {
     try {
       await offerService.deleteSpecialOffer(offerId);
       await fetchDishesWithOffers();
-    } catch (error) {
-      console.error("Erro ao excluir oferta especial:", error);
+      toast.success('Oferta excluída com sucesso!');
+    } catch{
+      toast.error('Ops! Houve um erro ao excluir oferta');
     }
   };
 

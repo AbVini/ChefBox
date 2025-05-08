@@ -1,0 +1,11 @@
+import React from 'react';
+
+const MenuIcon: React.FC = () => (
+  <svg xmlns="http://www.w3.org/2000/svg" width="40.0" height="40.0" viewBox="1679.1370264699951 282.6482385238894 25.0 25.0" preserveAspectRatio="none">
+    <g>
+      <image xmlnsXlink="http://www.w3.org/1999/xlink" preserveAspectRatio="none" xlinkHref="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGQAAABkCAYAAABw4pVUAAAELklEQVR4Xu3du44cRRQG4BWIOw6ABCwHlpg6VTXrdbIyFwExNgl3eAsQPAI3YcB+BAgMRsgJEogEkWIHKwJAsmGqeoxXQjYE3JFJMOfMWgR/t2anqnvQ2vyf9Mutma4TnLG7ussz3SsrRERERERERERERP8n5/fvvyW78ETj48tZwjsW204SH7f3cH9aktMh3KHNP5ok/Kl/XurK5feO2r44ngbUyPghbfQP+AHMyYUs8iDWoQEkkUPZ+b86mj4/OiZ5fxDrUQ85BNHm/txq9oJJ4n9Kd6+OsC5VyqP4CTa5NBORj7AuVZi68b3Y3PrIAaxPhfIoHGk3ti56WvwG1qdCjYQvsLHVcWED61MhbeKPrcbW5wLWp0LaxIsdja3NRaxPhbL4cx2NrUpyYYr1qZBO6p9hY2uTJHyK9alQlvgCNrY2yfnnsD4VOuf97uT9H9jc4jj/+3Q8vhPrUwU91LzaanBhbGke61Kl6d69NyaRk9jkRdN4//lkNLoB61IPZ2O8Syf4L7HZ20bH8FC1JF+Px7dmH97TQ9jfrcZDtvaJx2wM1qGB2YJjkviBXsX/ih+EvWbvNSL34DhaMpsXUoz77D+vZtFtzhVEREREdJXQi73r9Vrj2SxyPLlwxhYOLbNtfa3x/hnbB8fREuiF35ONhNy6IGwlJvvuL46ngVxaWbk2SXir3fj5ST68qWOvwXrUU82H8W+cP4z1qAc7TLWaXBidcx7DulTBJufZfNDR5KK40HCiH8DW2VRHgyuiZ19PY30qpI18Hxtbm4kL72J9KqQT8rfY2NrYdQrWp0L6gfyGja2O1sL6VGjQD0TCL1ifCqWR/6ajsVXROeQ01qdCtjaFja1PPIb1qZAtFLYbWxet9RTWp0Ib6+vX6b+SCTa3NLYgyQvDgdiqLTa4NBPvH8W61IOt2mKTF47zr2M96smW0O1Hm61mbxfnD3P5fYls1XaxOUUmPEz9R2yit4VCW5uya4vZxaPGtu01O5uyfXAcEREREdEVyH4MmkNYyxIfmd1xTrftNdyPlmwyCvdnF050/ufV7JoknJiO4n04jgZ2xvtdecEvPWz96FOO2xisQwOwOzro3/6vsPHbRsfYT6qxHvUwmysknGo1e9G4sLG5Z89NWJcq6aHntVaTC5N8fAXrUoXZzWfm3MV60dgNbHjoGoA280VsbnW8fx7rUyHewGyH0UZuYmNrk8SfxfpUKPMmmDtLLnsawtwkkfNYnwrxRso7TK+v/2D4daD+eDP+HUib+XG7uWVpJH6IdalSjtHZQ1mwyYuGD3RZAntsUa555JGe6k5DeBjr0QDsAV926trR9M7YvvpBPoB1aECbq6u3210d5t3t2t6zs7Pv1tZuw/G0JN/vXr/ZvufbOP9StgdL+vC2bdv3ee093J+IiIiIiIiIiIjoqvYPky9jNvMijBoAAAAASUVORK5CYII=" width="30.0" height="30.0" x="1679.1370264699951" y="282.6482385238894" id="s-Image_1-b73b9" />
+    </g>
+  </svg>
+);
+
+export default MenuIcon;
