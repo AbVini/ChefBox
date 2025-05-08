@@ -82,7 +82,7 @@ public class SpecialOfferService
         var result = new ServiceResult<Dish>();
 
         // Buscar o prato com a promoção específica
-        var dish = await _collection.Find(d => d.SpecialOffer.Id == specialOfferId && d.ChefId == chefId).FirstOrDefaultAsync();
+        var dish = await _collection.Find(d => d.SpecialOffer.Id == specialOfferId && d.SpecialOffer.ChefId == chefId).FirstOrDefaultAsync();
         if (dish == null)
             return result.SetError("Prato não encontrado ou você não está autorizado a modificá-lo.");
 
@@ -103,7 +103,7 @@ public class SpecialOfferService
             update = update.Set(d => d.SpecialOffer.ExpiresAt, specialOfferDto.ExpiresAt);
         }
 
-        await _collection.UpdateOneAsync(d => d.SpecialOffer.Id == specialOfferId && d.ChefId == chefId, update);
+        await _collection.UpdateOneAsync(d => d.SpecialOffer.Id == specialOfferId && d.SpecialOffer.ChefId == chefId, update);
 
         var updatedDish = await _collection.Find(d => d.SpecialOffer.Id == specialOfferId).FirstOrDefaultAsync();
         return result.SetSuccess(updatedDish!);
@@ -113,7 +113,7 @@ public class SpecialOfferService
         var result = new ServiceResult<Dish>();
 
         // Buscar o prato com a promoção específica
-        var dish = await _collection.Find(d => d.SpecialOffer.Id == specialOfferId && d.ChefId == chefId).FirstOrDefaultAsync();
+        var dish = await _collection.Find(d => d.SpecialOffer.Id == specialOfferId && d.SpecialOffer.ChefId == chefId).FirstOrDefaultAsync();
         if (dish == null)
             return result.SetError("Prato não encontrado ou você não está autorizado a modificá-lo.");
 
@@ -130,7 +130,7 @@ public class SpecialOfferService
             .Unset(d => d.SpecialOffer);
 
         var updateResult = await _collection.UpdateOneAsync(
-            d => d.SpecialOffer.Id == specialOfferId && d.ChefId == chefId,
+            d => d.SpecialOffer.Id == specialOfferId && d.SpecialOffer.ChefId == chefId,
             update
         );
 

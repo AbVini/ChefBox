@@ -47,6 +47,8 @@
   --color-text-blue: var(--text-blue);
   --color-text-yellow: var(--text-yellow);
   --color-text-purple: var(--text-purple);
+  --color-text-red-transparent: var(--text-red-transparent);
+
 }
 
 :root {
@@ -90,6 +92,7 @@
   --text-blue: oklch(0.74 0.141 235.93);
   --text-yellow: oklch(0.87 0.1597 89.3);
   --text-purple: oklch(0.53 0.1705 314.65);
+  --text-red-transparent: oklch(0.66 0.2258 25.95 / 0.3);
 
   font-family: "Noto Sans", sans-serif;
 }
@@ -127,6 +130,10 @@
   --sidebar-border: oklch(1 0 0 / 10%);
   --sidebar-ring: oklch(0.645 0.246 16.439);
 }
+
+/* body {
+  pointer-events: auto ;
+} */
 
 .custom-size-icon {
   width: 24px !important;
