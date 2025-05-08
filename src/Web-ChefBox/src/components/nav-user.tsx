@@ -1,6 +1,5 @@
-import { IconLogout, IconBell } from "@tabler/icons-react";
 import { useNavigate } from "react-router";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -12,6 +11,7 @@ import {
 import { useSidebar } from "@/components/ui/sidebar";
 import { useNotifications } from "@/context/NotificationContext";
 import { useAuthContext } from "@/context/AuthContext";
+import NotificacoesWhite from "@/assets/notificacoes-white.png";
 
 export function NavUser({
   user,
@@ -27,40 +27,34 @@ export function NavUser({
   const { unreadCount } = useNotifications();
   const navigate = useNavigate();
 
-  const handleNotificationClick = (e: React.MouseEvent) => {
-    e.stopPropagation();
-    navigate("/notificacoes");
-  };
+  const initials = user.name
+    .split(" ")
+    .map((n) => n[0])
+    .join("")
+    .toUpperCase()
+    .slice(0, 2);
 
   return (
     <div className="flex items-center gap-4">
       <div
-        className="relative cursor-pointer"
-        onClick={handleNotificationClick}
+        className="relative flex items-center justify-center w-14 h-14 rounded-full bg-[#DD2628] cursor-pointer"
+        onClick={() => navigate("/notificacoes")}
       >
-        <IconBell
-          size={24}
-          className="text-gray-800 stroke-red-500 fill-white"
-          strokeWidth={1.5}
-        />
-
+        <img src={NotificacoesWhite} alt="Notificações" className="w-7 h-7" />
         {unreadCount > 0 && (
-          <div className="absolute -top-2 -right-2 rounded-full bg-red-500 text-white text-xs min-w-5 h-5 flex items-center justify-center px-1">
+          <div className="absolute -top-1 -right-1 rounded-full bg-[#FBB040] text-white text-sm w-7 h-7 flex items-center justify-center font-bold">
             {unreadCount > 99 ? "99+" : unreadCount}
           </div>
         )}
       </div>
-
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
-          <section className="flex items-center m-2 data-[state=open]:text-sidebar-accent-foreground cursor-pointer">
-            <Avatar className="h-12 w-12 rounded-full grayscale">
-              <AvatarImage src={user.avatar} alt={user.name} />
-              <AvatarFallback className="rounded-lg">CR</AvatarFallback>
-            </Avatar>
-          </section>
+          <div className="flex items-center justify-center w-14 h-14 rounded-full bg-[#444] cursor-pointer">
+            <span className="text-white text-2xl font-bold select-none">
+              {initials}
+            </span>
+          </div>
         </DropdownMenuTrigger>
-
         <DropdownMenuContent
           className="w-(--radix-dropdown-menu-trigger-width) min-w-56 rounded-lg"
           side={isMobile ? "bottom" : "right"}
@@ -70,8 +64,9 @@ export function NavUser({
           <DropdownMenuLabel className="p-0 font-normal">
             <div className="flex items-center gap-2 px-1 py-1.5 text-left text-sm">
               <Avatar className="h-8 w-8 rounded-lg">
-                <AvatarImage src={user.avatar} alt={user.name} />
-                <AvatarFallback className="rounded-lg">CR</AvatarFallback>
+                <AvatarFallback className="rounded-lg">
+                  {initials}
+                </AvatarFallback>
               </Avatar>
               <div className="grid flex-1 text-left text-sm leading-tight">
                 <span className="truncate font-medium">{user.name}</span>
@@ -81,13 +76,8 @@ export function NavUser({
               </div>
             </div>
           </DropdownMenuLabel>
-
           <DropdownMenuSeparator />
-
-          <DropdownMenuItem onClick={logout}>
-            <IconLogout />
-            Sair
-          </DropdownMenuItem>
+          <DropdownMenuItem onClick={logout}>Sair</DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
     </div>

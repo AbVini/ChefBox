@@ -1,6 +1,6 @@
 import React, { createContext, useContext, useState, ReactNode } from "react";
 import { Dish } from "@/types/dish";
-import dishesData from "@/pages/dishes/dishes.json";
+import api from "@/lib/api";
 
 interface DishesContextType {
   dishes: Dish[];
@@ -9,7 +9,9 @@ interface DishesContextType {
   fetchDishes: () => Promise<void>;
   fetchDishById: (dishId: string) => Promise<void>;
   updateDish: (dishId: string, updatedDish: Partial<Dish>) => Promise<void>;
-  createDish: (dish: Dish) => Promise<void>;
+  createDish: (
+    dish: Omit<Dish, "id" | "createdAt" | "updatedAt">,
+  ) => Promise<void>;
   deleteDish: (dishId: string) => Promise<void>;
 }
 
@@ -21,54 +23,63 @@ export const DishesProvider = ({ children }: { children: ReactNode }) => {
 
   const fetchDishes = async () => {
     try {
-      setDishes(dishesData);
+      const response = await api.get<Dish[]>("/dish");
+      setDishes(response.data);
     } catch (error) {
       console.error("Erro ao buscar pratos:", error);
+      throw error;
     }
   };
 
   const fetchDishById = async (dishId: string) => {
     try {
-      const dish = dishesData.find((d: Dish) => d.id === dishId);
-      setSelectedDish(dish || null);
+      const response = await api.get<Dish>(`/dish/${dishId}`);
+      setSelectedDish(response.data);
     } catch (error) {
       console.error("Erro ao buscar prato:", error);
+      throw error;
     }
   };
 
   const updateDish = async (dishId: string, updatedDish: Partial<Dish>) => {
     try {
+      const response = await api.put<Dish>(`/dish/${dishId}`, updatedDish);
       setDishes((prevDishes) =>
-        prevDishes.map((dish) =>
-          dish.id === dishId ? { ...dish, ...updatedDish } : dish,
-        ),
+        prevDishes.map((dish) => (dish.id === dishId ? response.data : dish)),
       );
+      if (selectedDish?.id === dishId) {
+        setSelectedDish(response.data);
+      }
     } catch (error) {
       console.error("Erro ao atualizar prato:", error);
+      throw error;
     }
   };
 
-  const createDish = async (dish: Dish) => {
+  const createDish = async (
+    dish: Omit<Dish, "id" | "createdAt" | "updatedAt">,
+  ) => {
     try {
-      const newDish = {
-        ...dish,
-        id: Math.random().toString(36).substr(2, 9),
-        createdAt: new Date().toISOString(),
-        updatedAt: new Date().toISOString(),
-      };
-      setDishes((prevDishes) => [...prevDishes, newDish]);
+      const response = await api.post<Dish>("/dish", dish);
+      setDishes((prevDishes) => [...prevDishes, response.data]);
     } catch (error) {
       console.error("Erro ao criar prato:", error);
+      throw error;
     }
   };
 
   const deleteDish = async (dishId: string) => {
     try {
+      await api.delete(`/dish/${dishId}`);
       setDishes((prevDishes) =>
         prevDishes.filter((dish) => dish.id !== dishId),
       );
+      if (selectedDish?.id === dishId) {
+        setSelectedDish(null);
+      }
     } catch (error) {
       console.error("Erro ao deletar prato:", error);
+      throw error;
     }
   };
 

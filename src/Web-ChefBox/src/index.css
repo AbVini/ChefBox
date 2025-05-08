@@ -47,6 +47,8 @@
   --color-text-blue: var(--text-blue);
   --color-text-yellow: var(--text-yellow);
   --color-text-purple: var(--text-purple);
+  --color-text-red-transparent: var(--text-red-transparent);
+
 }
 
 :root {
@@ -57,7 +59,7 @@
   --card-foreground: oklch(0.141 0.005 285.823);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.141 0.005 285.823);
-  --primary: oklch(0.645 0.246 16.439);
+  --primary: oklch(0.58 0.2158 26.93);
   --primary-foreground: oklch(0.969 0.015 12.422);
   --secondary: oklch(0.967 0.001 286.375);
   --font-color-secondary: oklch(0.58 0.2158 26.93);
@@ -90,6 +92,7 @@
   --text-blue: oklch(0.74 0.141 235.93);
   --text-yellow: oklch(0.87 0.1597 89.3);
   --text-purple: oklch(0.53 0.1705 314.65);
+  --text-red-transparent: oklch(0.66 0.2258 25.95 / 0.3);
 
   font-family: "Noto Sans", sans-serif;
 }
@@ -138,9 +141,47 @@ input[type="number"] {
   -moz-appearance: textfield;
 }
 
+/* body {
+  pointer-events: auto ;
+} */
+
 .custom-size-icon {
   width: 24px !important;
   height: 24px !important;
+}
+
+/* Animação de entrada */
+@keyframes toastSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(300px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Animação de saída */
+@keyframes toastSlideOut {
+  from {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(500px);
+  }
+}
+
+/* Estilize os estados do toast */
+.toaster [data-visible="true"] {
+  animation: toastSlideIn 0.4s ease-out !important;
+}
+
+.toaster [data-removed="true"] {
+  animation: toastSlideOut 0.4s ease-in !important;
+  pointer-events: none; 
 }
 
 @layer base {

@@ -1,6 +1,7 @@
 using ChefBox.Controllers.Shared;
 using ChefBox.Dtos;
 using ChefBox.Services;
+using ChefBox.Services.Auth;
 using ChefBox.Services.Users;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -9,7 +10,7 @@ namespace ChefBox.Controllers;
 
 [ApiController]
 [Route("api/user")]
-public class UserController(UserService userService) : CustomController
+public class UserController(UserService userService, JwtService jwtService) : CustomController
 {
     [HttpGet, Authorize(Policy = "IsAdmin")]
     public IActionResult GetAll()
@@ -29,9 +30,9 @@ public class UserController(UserService userService) : CustomController
     {
         var result = userService.Create(dto, "CUSTOMER");
 
-        if (result.Success)
+        if (result is { Success: true, Data: not null })
         {
-            return Ok(result.Data);
+            return Ok(jwtService.Generate(result.Data));
         }
 
         return BadRequest(result.GetErroResult());
@@ -42,9 +43,9 @@ public class UserController(UserService userService) : CustomController
     {
         var result = userService.Create(dto, "CHEF");
 
-        if (result.Success)
+        if (result is {Success:true, Data: not null})
         {
-            return Ok(result.Data);
+            return Ok(jwtService.Generate(result.Data));
         }
 
         return BadRequest(result.GetErroResult());
@@ -72,7 +73,7 @@ public class UserController(UserService userService) : CustomController
 
         if (result.Success)
         {
-            return Ok(result.Data);
+            return Ok(jwtService.Generate(result.Data));
         }
 
         return BadRequest(result.GetErroResult());

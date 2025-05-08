@@ -2,7 +2,11 @@ import { LatestOrdersSection } from "@/components/latest-orders";
 import { SectionCards } from "@/components/section-cards";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Carousel, CarouselContent, CarouselItem } from "@/components/ui/carousel";
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+} from "@/components/ui/carousel";
 import { DashboardProvider } from "@/context/DashboardContext";
 import { useNavigate } from "react-router";
 
@@ -36,7 +40,7 @@ export default function Dashboard() {
                     new URL("../../assets/cozinheira-tech.png", import.meta.url)
                       .href
                   }
-                  className="max-h-[400px] absolute -right-20 -top-35"
+                  className="max-h-[390px] absolute -right-15 -top-30"
                   style={{ pointerEvents: "none" }}
                 />
               </div>

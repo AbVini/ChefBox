@@ -2,12 +2,16 @@ import { useTheme } from "next-themes"
 import { Toaster as Sonner, ToasterProps } from "sonner"
 
 const Toaster = ({ ...props }: ToasterProps) => {
-  const { theme = "system" } = useTheme()
+  const { theme = "light" } = useTheme();
 
   return (
     <Sonner
       theme={theme as ToasterProps["theme"]}
-      className="toaster group"
+      className="toaster group bg-normal"
+      swipeDirections={["right", "left"]}
+      toastOptions={{
+        duration: 4000,
+      }}
       style={
         {
           "--normal-bg": "var(--popover)",
