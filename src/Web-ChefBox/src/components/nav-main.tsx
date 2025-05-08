@@ -42,13 +42,15 @@ export function NavMain({
                 <img
                   src={
                     new URL(
-                      item.img + (location.pathname === item.url ? "-active" : "") + ".png",
+                      item.img +
+                        (location.pathname === item.url ? "-active" : "") +
+                        ".png",
                       import.meta.url,
                     ).href
                   }
-                  className="w-8"
+                  className="w-6 mr-2"
                 />
-                <span>{item.title}</span>
+                <span className="text-sm font-semibold">{item.title}</span>
               </SidebarMenuButton>
             </SidebarMenuItem>
           ))}
@@ -57,3 +59,4 @@ export function NavMain({
     </SidebarGroup>
   );
 }
+

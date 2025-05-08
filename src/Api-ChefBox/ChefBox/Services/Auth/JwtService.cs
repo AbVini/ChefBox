@@ -17,6 +17,8 @@ public class JwtService(JwtSettings jwtSettings)
             new Claim(ClaimTypes.Name, user.Name),
             new Claim(ClaimTypes.Email, user.Email),
             new Claim(ClaimTypes.Role, user.Type),
+            new Claim("address", user.Address),
+            new Claim("about", user.About),
         ]);
 
         var expires = DateTime.UtcNow.AddHours(jwtSettings.ExpiresAt).ToUniversalTime();

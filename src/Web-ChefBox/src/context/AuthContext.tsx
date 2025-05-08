@@ -1,19 +1,30 @@
-import { authService, LoginDto } from "@/lib/authService";
+import {
+  authService,
+  LoginDto,
+  RegisterDto,
+  UpdateUserDto,
+} from "@/lib/authService";
 import { createContext, useContext, useEffect, useState } from "react";
 import { useNavigate } from "react-router";
 import { toast } from "sonner";
+import * as jose from "jose";
 
 type AuthContextType = {
   isAuth: boolean;
   jwt: string;
   user: UserAuthContext;
   login?: (dto: LoginDto) => Promise<void>;
+  register?: (dto: RegisterDto) => Promise<void>;
+  updateUser?: (dto: UpdateUserDto, id: string) => Promise<void>;
   logout?: () => void;
 };
 
 type UserAuthContext = {
   id: string;
   nome: string;
+  email?: string;
+  about?: string;
+  address?: string;
 };
 
 const AuthContext = createContext<AuthContextType>({
@@ -37,17 +48,19 @@ export const AuthProvider = ({
   const [isAuth, setIsAuth] = useState(false);
   const [jwt, setJwt] = useState("");
 
-  const [user] = useState<UserAuthContext>({
-    id: "67e44f09505fdc8595ba1631",
+  const [user, setUser] = useState<UserAuthContext>({
+    id: "",
     nome: "",
+    email: "",
+    about: "",
+    address: "",
   });
 
   const login = async (dto: LoginDto) => {
     try {
       const result = await authService().login(dto);
-
-      setJwt(result.data.token);
-      sessionStorage.setItem("jwt", result.data.token);
+      updateToken(result.data.token);
+      decodeAndUpdateUser(result.data.token);
       setIsAuth(true);
 
       navigate("/");
@@ -62,24 +75,82 @@ export const AuthProvider = ({
     }
   };
 
+  const register = async (dto: RegisterDto) => {
+    try {
+      const result = await authService().register(dto);
+
+      updateToken(result.data.token);
+      setIsAuth(true);
+
+      navigate("/");
+    } catch (err) {
+      const e = err as { status: number };
+
+      if (e.status == 400) {
+        toast("Dados inválidos para registro.");
+      } else {
+        toast("Não foi possível realizar o registro.");
+      }
+    }
+  };
+
+  const decodeAndUpdateUser = (token: string) => {
+    const payload = jose.decodeJwt(token);
+    setUser((prev) => ({
+      ...prev,
+      id: payload.id as string,
+      nome: payload.unique_name as string,
+      email: payload.email as string,
+      address: payload.address as string,
+      about: payload.about as string,
+    }));
+  };
+
+  const updateToken = (token: string) => {
+    localStorage.setItem("jwt", token);
+    setJwt(token);
+  };
+
+  const updateUser = async (dto: UpdateUserDto) => {
+    try {
+      const result = await authService().updateUser(dto, user.id);
+      updateToken(result.data.token);
+      decodeAndUpdateUser(result.data.token);
+
+      toast("Perfil atualizado com sucesso!");
+    } catch (err) {
+      const e = err as { status: number };
+
+      if (e.status == 400) {
+        toast("Dados inválidos para atualização.");
+      } else {
+        toast("Não foi possível atualizar o perfil.");
+      }
+    }
+  };
+
   const logout = () => {
     setJwt("");
-    sessionStorage.removeItem("jwt");
+    localStorage.removeItem("jwt");
     setIsAuth(false);
 
     navigate("/login");
   };
 
   useEffect(() => {
-    const storedJwt = sessionStorage.getItem("jwt");
+    const storedJwt = localStorage.getItem("jwt");
+
     if (storedJwt) {
       setJwt(storedJwt);
       setIsAuth(true);
+      decodeAndUpdateUser(storedJwt);
     }
   }, []);
 
   return (
-    <AuthContext.Provider value={{ jwt, isAuth, login, logout, user }}>
+    <AuthContext.Provider
+      value={{ jwt, isAuth, login, register, updateUser, logout, user }}
+    >
       {children}
     </AuthContext.Provider>
   );
