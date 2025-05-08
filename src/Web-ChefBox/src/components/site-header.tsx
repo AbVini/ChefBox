@@ -1,9 +1,11 @@
 import { NavUser } from "./nav-user";
 import { useLocation } from "react-router";
 import pageData from "../assets/json/pageTitles.json";
+import { useAuthContext } from "@/context/AuthContext";
 
 export function SiteHeader() {
   const location = useLocation();
+  const { user } = useAuthContext();
 
   const findMatchingPage = (pathname: string) => {
     const exactMatch = pageData.find((page) => page.path === pathname);
@@ -46,8 +48,8 @@ export function SiteHeader() {
 
   const data = {
     user: {
-      name: "Carlos Roberto",
-      email: "car@linhos.com.br",
+      name: user.nome || "Usuário",
+      email: user.email || "",
       avatar: "/avatars/shadcn.jpg",
     },
   };
