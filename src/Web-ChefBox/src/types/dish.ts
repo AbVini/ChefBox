@@ -19,3 +19,13 @@ export interface Dish {
   updatedAt: string;
 }
 
+export interface SpecialOfferDto {
+  newPrice: number;
+  expiresAt: string;
+}
+
+
+export interface SpecialOfferUpdateDto { 
+  newPrice: number;
+  expiresAt: string;
+}

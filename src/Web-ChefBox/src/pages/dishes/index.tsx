@@ -18,6 +18,7 @@ import {
   PaginationNext,
   PaginationPrevious,
 } from "@/components/ui/pagination";
+import { translateFoodType } from "@/lib/translations";
 
 export default function Dishes() {
   const [currentPage, setCurrentPage] = useState(1);
@@ -27,7 +28,7 @@ export default function Dishes() {
 
   useEffect(() => {
     fetchDishes();
-  }, [fetchDishes]);
+  }, []);
 
   const startIndex = (currentPage - 1) * itemsPerPage;
   const endIndex = startIndex + itemsPerPage;
@@ -37,7 +38,7 @@ export default function Dishes() {
   const tableHeaders = [
     "Foto",
     "Nome",
-    "Tipo",
+    "Categoria",
     "Preço",
     "Oferta Especial",
     "Criado em",
@@ -49,8 +50,8 @@ export default function Dishes() {
       <div className="container mx-auto px-6">
         <div className="flex justify-end mt-12 mb-4">
           <Button
-            onClick={() => navigate("/pratos/novo")}
-            className="bg-[var(--font-color-secondary)] text-white h-12 px-8 text-base"
+            onClick={() => navigate("/pratos/detalhes")}
+            className="bg-[#D73035] hover:bg-[#B71C1C] text-white h-12 px-8 text-base"
           >
             Novo prato
           </Button>
@@ -80,7 +81,7 @@ export default function Dishes() {
                     />
                   </TableCell>
                   <TableCell>{dish.name}</TableCell>
-                  <TableCell>{dish.foodType}</TableCell>
+                  <TableCell>{translateFoodType(dish.foodType)}</TableCell>
                   <TableCell>
                     R$ {dish.price.toFixed(2).replace(".", ",")}
                   </TableCell>
@@ -115,7 +116,7 @@ export default function Dishes() {
                   <TableCell>
                     <Button
                       size="sm"
-                      className="bg-[var(--font-color-secondary)] rounded-md w-[38.53px] h-[28.33px]"
+                      className="bg-[#D73035] hover:bg-[#B71C1C] rounded-md w-[38.53px] h-[28.33px]"
                       onClick={() => {
                         setSelectedDish(dish);
                         navigate(`/pratos/detalhes/${dish.id}`);

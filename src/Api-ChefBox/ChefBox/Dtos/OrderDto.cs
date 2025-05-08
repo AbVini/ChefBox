@@ -32,9 +32,9 @@ public class OrderItemDto
 
 public class OrderDto
 {
-    public string Id { get; set; }
-    public string CustomerId { get; set; }
-    public string ChefId { get; set; }
+    public required string Id { get; set; }
+    public required string CustomerId { get; set; }
+    public required string ChefId { get; set; }
     public List<OrderItemDto> Items { get; set; }
     public decimal TotalPrice { get; set; }
     public OrderStatus Status { get; set; } // Uso corrigido

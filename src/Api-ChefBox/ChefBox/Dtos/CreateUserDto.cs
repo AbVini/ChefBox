@@ -12,6 +12,6 @@ public class CreateUserDto
     [Required, MinLength(8), MaxLength(48)]
     public string Password { get; set; } = string.Empty;
 
-    [Required] public string About { get; set; } = string.Empty;
-    [Required] public string Address { get; set; } = string.Empty;
+    public string? About { get; set; } = string.Empty;
+    public string? Address { get; set; } = string.Empty;
 }

@@ -40,7 +40,27 @@ public class NotificationController : CustomController
     {
         var userId = UserClaims.Id(User);
         var result = await _notificationService.GetUserNotifications(userId, page, pageSize);
-        return Ok(result.Data);
+        return Ok(new {
+            data = result.Data,
+            totalRecords = result.TotalRecords
+        });
+    }
+    
+    [HttpGet("unread")]
+    public async Task<IActionResult> GetUnreadNotifications([FromQuery] int page = 1, [FromQuery] int pageSize = 10)
+    {
+        var userId = UserClaims.Id(User);
+        var result = await _notificationService.GetUnreadNotifications(userId, page, pageSize);
+        
+        if (!result.Success)
+        {
+            return BadRequest(result.Message);
+        }
+        
+        return Ok(new {
+            data = result.Data,
+            totalRecords = result.TotalRecords
+            });
     }
     
     [HttpGet("unread-count")]
@@ -57,52 +77,37 @@ public class NotificationController : CustomController
         return Ok(result.Data);
     }
     
-    // Manual notification sender (testing purposes)
-    [HttpPost("send")]
-    public async Task<ActionResult> SendManualNotification([FromBody] ManualNotificationDto request)
+    [HttpPut("{id}/read")]
+    public async Task<IActionResult> MarkNotificationAsRead(string id)
     {
-        await _notificationService.CreateAndSendNotification(
-            request.UserId,
-            request.Message,
-            request.Type
-        );
+        var userId = UserClaims.Id(User);
+        var result = await _notificationService.MarkNotificationAsRead(id, userId);
         
-        return Ok();
+        if (!result.Success)
+        {
+            return BadRequest(result.GetErroResult());
+        }
+        
+        return Ok(new { success = true, message = result.Message });
+    }
+
+    [HttpPut("mark-all-read")]
+    public async Task<IActionResult> MarkAllNotificationsAsRead()
+    {
+        var userId = UserClaims.Id(User);
+        var result = await _notificationService.MarkAllNotificationsAsRead(userId);
+        
+        if (!result.Success)
+        {
+            return BadRequest(result.GetErroResult());
+        }
+        
+        return Ok(new { 
+            success = true, 
+            message = result.Message,
+            count = result.Data
+        });
     }
     
-    [HttpPost("test-order")]
-    public async Task<IActionResult> CreateTestOrder(CancellationToken cancellationToken)
-    {
-        try
-        {
-            // Generate fake order data
-            var order = new Order
-            {
-                CustomerId = "507f1f77bcf86cd799439011",
-                ChefId = "507f1f77bcf86cd799439022",     
-                Items = new List<OrderItem>
-                {
-                    new OrderItem { DishId = "507f1f77bcf86cd799439033", Quantity = 2 },
-                    new OrderItem { DishId = "507f1f77bcf86cd799439044", Quantity = 1 }
-                },
-                TotalPrice = 29.99m,
-                Status = OrderStatus.PENDING,
-                CreatedAt = DateTime.UtcNow,
-                UpdatedAt = DateTime.UtcNow
-            };
-
-            // Use the Order collection initialized in the constructor
-            await _ordersCollection.InsertOneAsync(order, null, cancellationToken);
-                
-            return Ok(new { 
-                message = "Test order created successfully", 
-                orderId = order.Id,
-                orderDetails = order
-            });
-        }
-        catch (Exception ex)
-        {
-            return StatusCode(500, $"An error occurred while creating the test order: {ex.Message}");
-        }
-    }
+   
 }
