@@ -32,9 +32,9 @@ public class UserService
         return new ServiceResult<UserMap?>(user != null ? new UserMap(user) : null);
     }
 
-    public ServiceResult<UserMap> Create(CreateUserDto dto, string type)
+    public ServiceResult<User> Create(CreateUserDto dto, string type)
     {
-        var result = new ServiceResult<UserMap>();
+        var result = new ServiceResult<User>();
 
         var emailFilter = Builders<User>.Filter.Eq(u => u.Email, dto.Email);
         var emailInUse = _collection.Find(emailFilter).FirstOrDefault();
@@ -47,12 +47,12 @@ public class UserService
         _collection.InsertOne(CreateUserFactory.Handle(dto, type));
 
         var newUser = _collection.Find(u => u.Email == dto.Email).FirstOrDefault();
-        return result.SetSuccess(new UserMap(newUser));
+        return result.SetSuccess(newUser);
     }
 
-    public ServiceResult<UserMap> Update(string userId, UpdateUserDto dto)
+    public ServiceResult<User> Update(string userId, UpdateUserDto dto)
     {
-        var result = new ServiceResult<UserMap>();
+        var result = new ServiceResult<User>();
         var userFilter = Builders<User>.Filter.Eq(u => u.Id, userId);
 
         var userDb = _collection.Find(userFilter).FirstOrDefault();
@@ -116,7 +116,7 @@ public class UserService
             }
         );
 
-        return result.SetSuccess(new UserMap(updatedUser));
+        return result.SetSuccess(updatedUser);
     }
 
     public ServiceResult<UserMap> UpdateType(string id, string type)
