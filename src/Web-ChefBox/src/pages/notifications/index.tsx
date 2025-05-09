@@ -202,8 +202,6 @@ export default function Notifications() {
 
     return (
         <div className="bg-white p-4 rounded-lg shadow-md m-12 border border-[var(--color-border-gray)]">
-            <h1 className="text-2xl font-bold mb-6">Notificações</h1>
-            
             <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
                 <TabsList className="grid w-full grid-cols-2 mb-6">
                     <TabsTrigger value="unread" className="flex items-center justify-center gap-2">
