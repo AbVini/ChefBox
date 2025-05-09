@@ -30,6 +30,16 @@
     "pageSubtitle": "Defina condições especiais para seus pratos"
   },
   {
+    "path": "/ofertas/pratos",
+    "pageTitle": "Ofertas",
+    "pageSubtitle": "Defina condições especiais para seus pratos"
+  },
+  {
+    "path": "/ofertas/create",
+    "pageTitle": "Ofertas",
+    "pageSubtitle": "Defina condições especiais para seus pratos"
+  },
+  {
     "path": "/pratos",
     "pageTitle": "Pratos",
     "pageSubtitle": "Mostre para o mundo o que você faz de melhor"

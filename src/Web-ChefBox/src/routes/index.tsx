@@ -18,6 +18,10 @@ import { OfferProvider } from "@/context/OfferContext";
 import { Toaster } from "@/components/ui/sonner";
 import Profile from "@/pages/profile";
 import { ChefReviewsComponent } from "@/pages/reviews";
+import CreateOffer from "@/pages/offers/create";
+import DishList from "@/pages/offers/dishList";
+import PaymentInfo from "@/pages/paymentInfo";
+import { PaymentProvider } from "@/context/PaymentContext";
 
 export function AppRoutes() {
   const { isAuth, user } = useAuthContext();
@@ -31,25 +35,30 @@ export function AppRoutes() {
           <NotificationsProvider userId={user.id || ""}>
             <DishesProvider>
               <OfferProvider>
-                <DashboardLayout>
-                  <Routes>
-                    <Route path="/" element={<Dashboard />} />
-                    <Route path="/pedidos" element={<Orders />} />
-                    <Route path="/pedidos/detalhes" element={<OrderDetails />} />
-                    <Route path="/pratos" element={<Dishes />} />
-                    <Route path="/cronograma" element={<SchedulesComponent />} />
-                    <Route path="/pratos/detalhes" element={<DishDetails />} />
-                  <Route
-                      path="/pratos/detalhes/:dishId"
-                      element={<DishDetails />}
-                    />
-                    <Route path="/notificacoes" element={<Notifications />} />
-                    <Route path="/ofertas" element={<Offers />} />
-                    <Route path="/avaliacoes" element={<ChefReviewsComponent />} />
-                    <Route path="/perfil" element={<Profile />} />
-                  <Route path="*" element={<Navigate to="/" />} />
-                  </Routes>
-                </DashboardLayout>
+                <PaymentProvider>
+                  <DashboardLayout>
+                    <Routes>
+                      <Route path="/" element={<Dashboard />} />
+                      <Route path="/pedidos" element={<Orders />} />
+                      <Route path="/pedidos/detalhes" element={<OrderDetails />} />
+                      <Route path="/pratos" element={<Dishes />} />
+                      <Route path="/cronograma" element={<SchedulesComponent />} />
+                      <Route path="/pratos/detalhes" element={<DishDetails />} />
+                      <Route
+                        path="/pratos/detalhes/:dishId"
+                        element={<DishDetails />}
+                      />
+                      <Route path="/notificacoes" element={<Notifications />} />
+                      <Route path="/pagamento" element={<PaymentInfo />} />
+                      <Route path="/ofertas" element={<Offers />} />
+                      <Route path="/avaliacoes" element={<ChefReviewsComponent />} />
+                      <Route path="/ofertas/pratos" element={<DishList />} />
+                      <Route path="/ofertas/create" element={<CreateOffer />} />
+                      <Route path="/perfil" element={<Profile />} />
+                      <Route path="*" element={<Navigate to="/" />} />
+                    </Routes>
+                  </DashboardLayout>
+                </PaymentProvider>
               </OfferProvider>
             </DishesProvider>
           </NotificationsProvider>

@@ -9,31 +9,60 @@ import { ptBR } from "date-fns/locale";
 import { useState } from "react";
 import { useOfferContext } from "@/context/OfferContext";
 import { toast } from "sonner";
+import { SpecialOffer, SpecialOfferDto } from "@/types";
+import { formatCurrency } from "@/lib/utils";
 
 export function UpdateOfferDialog({ isOpen, onClose, offerId }: { isOpen: boolean; onClose: () => void; offerId: string }) {
     const { updateSpecialOffer } = useOfferContext();
+    const [priceInput, setPriceInput] = useState("");
     const [selectedDate, setSelectedDate] = useState<Date | undefined>();
-    const [newPrice, setNewPrice] = useState<number | "">("");
 
-    const handleSave = async () => {
-        if (!selectedDate || !newPrice) {
-            toast.error("Preencha todos os campos antes de salvar.");
+
+    const [formData, setFormData] = useState<Partial<SpecialOfferDto>>({
+        newPrice: 0,
+        expiresAt: "",
+    });
+
+    const handlePriceChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+        let value = e.target.value.replace(/\D/g, "");
+        if (value.length > 12) value = value.slice(0, 12);
+        setPriceInput(value);
+        const floatValue = parseFloat(value) / 100;
+        setFormData((prev) => ({
+            ...prev,
+            newPrice: isNaN(floatValue) ? 0 : floatValue,
+        }));
+    };
+
+
+    const handleDateChange = (date: Date | undefined) => {
+        if (date) {
+            date.setHours(0, 0, 0, 0);
+            setSelectedDate(date);
+            setFormData((prev) => ({
+                ...prev,
+                expiresAt: setSeconds(setMinutes(setHours(date, 23), 59), 59).toISOString(),
+            }));
+        }
+    };
+
+    const handleSubmit = async () => {
+
+
+        if (!formData.newPrice || formData.newPrice <= 0) {
+            toast.error("Por favor, insira um preço promocional válido.");
             return;
         }
 
-        // Ajustar a data para 23:59
-        const adjustedDate = setSeconds(setMinutes(setHours(selectedDate, 23), 59), 59);
-
-        try {
-            await updateSpecialOffer(offerId, {
-                newPrice: Number(newPrice),
-                expiresAt: adjustedDate.toISOString(),
-            });
-            toast.success("Oferta atualizada com sucesso!");
-            onClose();
-        } catch {
-            toast.error("Erro ao atualizar a oferta.");
+        if (!formData.expiresAt) {
+            toast.error("Por favor, selecione uma data de validade.");
+            return;
         }
+
+
+        await updateSpecialOffer(offerId, formData as SpecialOffer);
+        onClose();
+
     };
 
     return (
@@ -48,20 +77,27 @@ export function UpdateOfferDialog({ isOpen, onClose, offerId }: { isOpen: boolea
                 <div className="flex flex-col gap-8">
                     <div className="flex flex-col gap-2">
                         <Label htmlFor="price" className="text-right text-base font-semibold">
-                            Preço : 
+                            Preço :
                         </Label>
 
-                        <div className="flex items-center gap-1">
-                            <p className="font-semibold">R$</p>
-                            <Input
-                                id="price"
-                                step="0.01"
-                                min="0.01"
-                                type="number"
-                                placeholder="Digite o novo preço"
-                                value={newPrice}
-                                onChange={(e) => setNewPrice(e.target.value)}
-                            />
+                        <div>
+                            <div className="relative">
+                                <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500">
+                                    R$
+                                </span>
+                                <Input
+                                    id="price"
+                                    name="price"
+                                    type="text"
+                                    inputMode="numeric"
+                                    value={formatCurrency(priceInput)}
+                                    onChange={handlePriceChange}
+                                    className="h-10 text-base w-full pl-8 border-[var(--color-border-gray)]"
+                                    placeholder="0,00"
+                                    required
+
+                                />
+                            </div>
                         </div>
                     </div>
                     <div className="flex flex-col gap-2">
@@ -78,7 +114,7 @@ export function UpdateOfferDialog({ isOpen, onClose, offerId }: { isOpen: boolea
                                 <Calendar
                                     mode="single"
                                     selected={selectedDate}
-                                    onSelect={setSelectedDate}
+                                    onSelect={handleDateChange}
                                     initialFocus
                                     locale={ptBR}
                                     disabled={(date) => date < new Date(new Date().setDate(new Date().getDate()))}
@@ -91,7 +127,7 @@ export function UpdateOfferDialog({ isOpen, onClose, offerId }: { isOpen: boolea
                     <Button variant="outline" onClick={onClose}>
                         Cancelar
                     </Button>
-                    <Button type="submit" onClick={handleSave}>
+                    <Button type="submit" onClick={handleSubmit}>
                         Salvar Alterações
                     </Button>
                 </DialogFooter>

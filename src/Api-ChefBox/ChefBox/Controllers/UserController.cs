@@ -1,6 +1,6 @@
 using ChefBox.Controllers.Shared;
 using ChefBox.Dtos;
-using ChefBox.Services;
+using ChefBox.Services.Auth;
 using ChefBox.Services.Users;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -42,7 +42,7 @@ public class UserController(UserService userService, JwtService jwtService) : Cu
     {
         var result = userService.Create(dto, "CHEF");
 
-        if (result is {Success:true, Data: not null})
+        if (result is { Success: true, Data: not null })
         {
             return Ok(jwtService.Generate(result.Data));
         }
