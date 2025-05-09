@@ -1,5 +1,6 @@
 ﻿using ChefBox.Dtos;
 using ChefBox.Services.Users;
+using ChefBox.Utils;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
@@ -42,16 +43,17 @@ namespace ChefBox.Controllers
             return Ok(new { message = "Horários e status atualizados com sucesso." });
         }
 
-        [HttpPut("update-payment-infos")]
+        [HttpPut("payment-infos")]
         [Authorize(Roles = "CHEF")]
         public async Task<IActionResult> ReplacePaymentInfos(
-            string userId,
             [FromBody] UpdatePaymentInfosDto updatePaymentInfosDto)
         {
+            var chefId = UserClaims.Id(User);
+            
             if (!ModelState.IsValid)
                 return BadRequest(ModelState);
 
-            var result = await _userService.UpdatePaymentInfosAsync(userId, updatePaymentInfosDto);
+            var result = await _userService.UpdatePaymentInfosAsync(chefId, updatePaymentInfosDto);
 
             if (!result.Success)
                 return BadRequest(result.GetErroResult());
@@ -59,11 +61,12 @@ namespace ChefBox.Controllers
             return Ok(result.Data);
         }
 
-        [HttpGet("get-payment-infos")]
+        [HttpGet("payment-infos")]
         [Authorize(Roles = "CHEF")]
-        public async Task<IActionResult> GetPaymentInfos(string userId)
+        public async Task<IActionResult> GetPaymentInfos()
         {
-            var result = await _userService.GetPaymentInfosByUserIdAsync(userId);
+            var chefId = UserClaims.Id(User);
+            var result = await _userService.GetPaymentInfosAsync(chefId);
 
             if (!result.Success)
                 return NotFound(result.GetErroResult());

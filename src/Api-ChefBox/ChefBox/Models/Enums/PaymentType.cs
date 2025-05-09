@@ -2,5 +2,5 @@ namespace ChefBox.Models.Enums;
 
 public enum PaymentType
 {
-    PIX
+    PIX, CASH, DEBIT, CREDIT
 }

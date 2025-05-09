@@ -53,11 +53,7 @@ public class User
 }
 
 public class PaymentInfo
-{
-    [BsonId]
-    [BsonRepresentation(BsonType.ObjectId)]
-    public string Id { get; set; } = string.Empty;
-    
+{   
     [BsonElement("paymentType")]
     [BsonRepresentation(BsonType.String)]
     public PaymentType PaymentType { get; set; }

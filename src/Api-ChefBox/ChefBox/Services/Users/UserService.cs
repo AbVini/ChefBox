@@ -186,19 +186,18 @@ public class UserService
         return new ServiceResult<UserPaymentInfoListDto>(new UserPaymentInfoListDto(user));
     }
     
-    public async Task<ServiceResult<PaymentInfoDto>> GetPaymentInfoByIdAsync(string userId, string paymentInfoId)
+    public async Task<ServiceResult<List<PaymentInfoDto>>> GetPaymentInfosAsync(string userId)
     {
         var user = await _collection.Find(u => u.Id == userId).FirstOrDefaultAsync();
         
         if (user == null)
-            return new ServiceResult<PaymentInfoDto>().SetError($"User with ID {userId} not found");
+            return new ServiceResult<List<PaymentInfoDto>>().SetError($"User with ID {userId} not found");
             
-        var paymentInfo = user.PaymentInfo.FirstOrDefault(p => p.Id == paymentInfoId);
-        
-        if (paymentInfo == null)
-            return new ServiceResult<PaymentInfoDto>().SetError($"Payment info with ID {paymentInfoId} not found for user {userId}");
+        var paymentInfoDtos = user.PaymentInfo
+            .Select(p => new PaymentInfoDto(p))
+            .ToList();
             
-        return new ServiceResult<PaymentInfoDto>(new PaymentInfoDto(paymentInfo));
+        return new ServiceResult<List<PaymentInfoDto>>(paymentInfoDtos);
     }
     
     //with this approach we are replacing the entire list of payment infos, so its not necessary secundary methods to add or remove
@@ -217,7 +216,6 @@ public class UserService
         {
             var paymentInfo = new PaymentInfo
             {
-                Id = !string.IsNullOrEmpty(itemDto.Id) ? itemDto.Id : ObjectId.GenerateNewId().ToString(),
                 PaymentType = itemDto.PaymentType,
                 PaymentKey = itemDto.PaymentKey
             };
