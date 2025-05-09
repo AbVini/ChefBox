@@ -11,10 +11,25 @@ const api = axios.create({
 export default api;
 
 api.interceptors.request.use((config) => {
-  const jwt = sessionStorage.getItem("jwt");
+  const jwt = localStorage.getItem("jwt");
 
   if (jwt) {
     config.headers.Authorization = "Bearer " + jwt;
   }
   return config;
 });
+
+// Intercepta respostas para tratar erros 401
+api.interceptors.response.use(
+  (response) => response,
+  (error) => {
+    if (error.response?.status === 401) {
+      // Remove o token inválido
+      localStorage.removeItem("jwt");
+
+      // Redireciona para a tela de login
+      window.location.href = "/login"; // Use o redirecionamento global
+    }
+    return Promise.reject(error);
+  }
+);
