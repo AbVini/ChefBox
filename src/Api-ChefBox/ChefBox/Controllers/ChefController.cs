@@ -24,9 +24,9 @@ namespace ChefBox.Controllers
             return Ok(result.Data);
         }
 
-        [HttpPut("update-schedule")]
+        [HttpPut("update-schedule/{chefId}")]
         [Authorize]
-        public async Task<IActionResult> UpdateSchedule(string chefId, [FromBody] UpdateScheduleDto dto)
+        public async Task<IActionResult> UpdateSchedule([FromRoute] string chefId, [FromBody] UpdateScheduleDto dto)
         {
             if (string.IsNullOrEmpty(chefId))
                 return BadRequest(new { message = "O ID do chef é obrigatório." });

@@ -48,3 +48,6 @@ export const daysOfWeek = [
     operatingHours: OperatingHour[];
   }
   
+  export type MessageProps = {
+    message: string;
+  };

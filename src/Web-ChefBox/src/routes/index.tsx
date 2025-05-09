@@ -1,3 +1,4 @@
+import { Routes, Route, Navigate, useLocation } from "react-router";
 import Dashboard from "@/pages/dashboard";
 import DashboardLayout from "@/components/layouts/dashboard";
 import { OrdersProvider } from "@/context/OrdersContext";
@@ -6,12 +7,12 @@ import OrderDetails from "@/pages/orderDetails";
 import Orders from "@/pages/orders";
 import Dishes from "@/pages/dishes";
 import DishDetails from "@/pages/dishes/details";
-import { Routes, Route, Navigate, useLocation } from "react-router";
 import { NotificationsProvider } from "@/context/NotificationContext";
 import { useAuthContext } from "@/context/AuthContext";
 import Login from "@/pages/login";
 import Register from "@/pages/register";
 import Notifications from "@/pages/notifications";
+import { SchedulesComponent } from "@/pages/schedules";
 import Offers from "@/pages/offers";
 import { OfferProvider } from "@/context/OfferContext";
 import { Toaster } from "@/components/ui/sonner";
@@ -35,6 +36,7 @@ export function AppRoutes() {
                     <Route path="/pedidos" element={<Orders />} />
                     <Route path="/pedidos/detalhes" element={<OrderDetails />} />
                     <Route path="/pratos" element={<Dishes />} />
+                    <Route path="/cronograma" element={<SchedulesComponent />} />
                     <Route path="/pratos/detalhes" element={<DishDetails />} />
                   <Route
                       path="/pratos/detalhes/:dishId"
