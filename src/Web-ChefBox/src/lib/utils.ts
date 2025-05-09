@@ -11,3 +11,13 @@ export function formatDate(dateString: string): string {
     timeStyle: "short",
   }).replace(",", "");
 }
+
+export const formatCurrency = (value: string) => {
+  if (!value) return "";
+  const numericValue = value.replace(/\D/g, "");
+  const floatValue = parseFloat(numericValue) / 100;
+  return floatValue.toLocaleString("pt-BR", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  });
+};

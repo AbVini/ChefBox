@@ -18,3 +18,18 @@ api.interceptors.request.use((config) => {
   }
   return config;
 });
+
+// Intercepta respostas para tratar erros 401
+api.interceptors.response.use(
+  (response) => response,
+  (error) => {
+    if (error.response?.status === 401) {
+      // Remove o token inválido
+      localStorage.removeItem("jwt");
+
+      // Redireciona para a tela de login
+      window.location.href = "/login"; // Use o redirecionamento global
+    }
+    return Promise.reject(error);
+  }
+);
