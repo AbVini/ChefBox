@@ -1,6 +1,7 @@
 import React, { createContext, useContext, useState, ReactNode } from "react";
 import { Dish } from "@/types/dish";
 import api from "@/lib/api";
+import { toast } from "sonner";
 
 interface DishesContextType {
   dishes: Dish[];
@@ -26,7 +27,7 @@ export const DishesProvider = ({ children }: { children: ReactNode }) => {
       const response = await api.get<Dish[]>("/dish");
       setDishes(response.data);
     } catch (error) {
-      console.error("Erro ao buscar pratos:", error);
+      toast.error("Erro ao buscar pratos:");
       throw error;
     }
   };
