@@ -19,7 +19,7 @@ namespace ChefBox.Services
         private readonly IMongoClient _mongoClient;
         private readonly IOptions<MongoDbSettings> _mongoDbSettings;
         private readonly DatabaseSequenceService _databaseSequenceService;
-        
+
         public NotificationService(
             IOptions<MongoDbSettings> mongoDbSettings,
             IHubContext<NotificationHub> hubContext,
@@ -28,7 +28,7 @@ namespace ChefBox.Services
             _mongoDbSettings = mongoDbSettings;
             _mongoClient = new MongoClient(mongoDbSettings.Value.ConnectionString);
             var database = _mongoClient.GetDatabase(mongoDbSettings.Value.DatabaseName);
-            
+
             _notificationsCollection = database.GetCollection<Notification>("Notification");
             _ordersCollection = database.GetCollection<Order>("Order");
             _usersCollection = database.GetCollection<User>("User");
@@ -36,13 +36,13 @@ namespace ChefBox.Services
             _hubContext = hubContext;
             _databaseSequenceService = databaseSequenceService;
         }
-       
+
         // Notify chef about new order - Chef notification
         private async Task NotifyChefAboutNewOrder(Order order)
-        {          
+        {
             // It is necessary provide order details in the notification?
             string message = $"Novo pedido recebido!";
-            await CreateAndSendNotification(order.Id,order.ChefId, message, "NEW_ORDER");
+            await CreateAndSendNotification(order.Id, order.ChefId, message, "NEW_ORDER");
         }
 
         // Handle order status changes and send appropriate notifications
@@ -54,40 +54,40 @@ namespace ChefBox.Services
                     // Notify customer that their order was accepted
                     await CreateAndSendNotification(
                         order.Id,
-                        order.CustomerId, 
-                        "Seu pedido foi aceito e está sendo preparado", 
+                        order.CustomerId,
+                        "Seu pedido foi aceito e está sendo preparado",
                         "order_update");
                     break;
-                    
+
                 case OrderStatus.REJECTED:
                     break;
-                    //It is necessary to notify the customer that the order was rejected??
-                    
+                //It is necessary to notify the customer that the order was rejected??
+
                 case OrderStatus.OUT_FOR_DELIVERY:
-                     await CreateAndSendNotification(
-                        order.Id,
-                        order.CustomerId, 
-                        "Seu pedido saiu para a entrega. Aguarde!", 
-                        "order_update");
+                    await CreateAndSendNotification(
+                       order.Id,
+                       order.CustomerId,
+                       "Seu pedido saiu para a entrega. Aguarde!",
+                       "order_update");
                     break;
-                    
+
                 case OrderStatus.DELIVERED:
                     await CreateAndSendNotification(
                         order.Id,
-                        order.CustomerId, 
-                        "Entrega realizada! Não se esqueça de avaliar o pedido!", 
+                        order.CustomerId,
+                        "Entrega realizada! Não se esqueça de avaliar o pedido!",
                         "order_update");
-                    
+
                     await CreateAndSendNotification(
                         order.Id,
-                        order.ChefId, 
-                        "Pedido entregue com sucesso!", 
+                        order.ChefId,
+                        "Pedido entregue com sucesso!",
                         "order_update");
                     break;
-                    
+
             }
         }
-        
+
         // Creates notification for a new order and send notification to the user
         public async Task CreateAndSendNotification(string orderId, string userId, string message, string type)
         {
@@ -109,7 +109,7 @@ namespace ChefBox.Services
             // Send real-time notification using SignalR
             await _hubContext.Clients.Group($"user-{userId}").SendAsync("ReceiveNotification", notification);
         }
-        
+
         // Get unread notifications for a user
         public async Task<PaginatedServiceResult<IEnumerable<Notification>>> GetUnreadNotifications(string userId, int page, int pageSize)
         {
@@ -117,52 +117,52 @@ namespace ChefBox.Services
                 Builders<Notification>.Filter.Eq(n => n.UserId, userId),
                 Builders<Notification>.Filter.Eq(n => n.IsRead, false)
             );
-            
+
             var totalRecords = await _notificationsCollection.CountDocumentsAsync(filter);
-    
+
             var unreadNotifications = await _notificationsCollection.Find(filter)
                 .SortByDescending(n => n.CreatedAt)
                 .Skip((page - 1) * pageSize)
                 .Limit(pageSize)
                 .ToListAsync();
-            
+
             return new PaginatedServiceResult<IEnumerable<Notification>>(unreadNotifications, (int)totalRecords);
         }
-        
+
         public async Task<ServiceResult<int>> GetUnreadNotificationsCount(string userId)
         {
             var filter = Builders<Notification>.Filter.And(
                 Builders<Notification>.Filter.Eq(n => n.UserId, userId),
                 Builders<Notification>.Filter.Eq(n => n.IsRead, false)
             );
-    
+
             var count = await _notificationsCollection.CountDocumentsAsync(filter);
-    
+
             return new ServiceResult<int>((int)count);
         }
 
         // Get all notifications for a user (with pagination)
         public async Task<PaginatedServiceResult<IEnumerable<Notification>>> GetUserNotifications(
-            string userId, 
-            int page, 
+            string userId,
+            int page,
             int pageSize)
         {
             var filter = Builders<Notification>.Filter.Eq(n => n.UserId, userId);
-            
+
             var totalRecords = await _notificationsCollection.CountDocumentsAsync(filter);
             var sort = Builders<Notification>.Sort
                 .Ascending(n => n.IsRead)
                 .Descending(n => n.CreatedAt);
-                
+
             var userNotifications = await _notificationsCollection.Find(filter)
                 .Sort(sort)
                 .Skip((page - 1) * pageSize)
                 .Limit(pageSize)
                 .ToListAsync();
-            
+
             return new PaginatedServiceResult<IEnumerable<Notification>>(userNotifications, (int)totalRecords);
         }
-        
+
         // Mark a single notification as read
         public async Task<ServiceResult<bool>> MarkNotificationAsRead(string notificationId, string userId)
         {
@@ -172,24 +172,24 @@ namespace ChefBox.Services
                     Builders<Notification>.Filter.Eq(n => n.Id, notificationId),
                     Builders<Notification>.Filter.Eq(n => n.UserId, userId)
                 );
-                
+
                 var update = Builders<Notification>.Update
                     .Set(n => n.IsRead, true);
-                    
+
                 var result = await _notificationsCollection.UpdateOneAsync(filter, update);
-                
+
                 if (result.ModifiedCount == 0)
                 {
                     return new ServiceResult<bool>().SetError("Notificação não encontrada ou você não tem permissão para marcá-la como lida.");
                 }
-                
+
                 // Notificar os clientes conectados sobre a mudança
                 var notification = await _notificationsCollection.Find(filter).FirstOrDefaultAsync();
                 if (notification != null)
                 {
                     await _hubContext.Clients.Group($"user-{userId}").SendAsync("NotificationRead", notification.Id);
                 }
-                
+
                 var serviceResult = new ServiceResult<bool>();
                 serviceResult.SetSuccess(true);
                 serviceResult.Message = "Notificação marcada como lida com sucesso.";
@@ -210,18 +210,18 @@ namespace ChefBox.Services
                     Builders<Notification>.Filter.Eq(n => n.UserId, userId),
                     Builders<Notification>.Filter.Eq(n => n.IsRead, false)
                 );
-                
+
                 var update = Builders<Notification>.Update
                     .Set(n => n.IsRead, true);
-                    
+
                 var result = await _notificationsCollection.UpdateManyAsync(filter, update);
-                
+
                 // Notificar os clientes conectados sobre todas as mudanças
                 if (result.ModifiedCount > 0)
                 {
                     await _hubContext.Clients.Group($"user-{userId}").SendAsync("AllNotificationsRead");
                 }
-                
+
                 var serviceResult = new ServiceResult<int>();
                 serviceResult.SetSuccess((int)result.ModifiedCount);
                 serviceResult.Message = $"{result.ModifiedCount} notificações foram marcadas como lidas.";
@@ -232,7 +232,7 @@ namespace ChefBox.Services
                 return new ServiceResult<int>().SetError($"Erro ao marcar todas as notificações como lidas: {ex.Message}");
             }
         }
-        
+
         //  Start monitoring order changes to notify (Change Stream)
         public async Task StartOrderChangeMonitoring(CancellationToken cancellationToken)
         {
@@ -247,7 +247,7 @@ namespace ChefBox.Services
                     Console.WriteLine("Coleção 'Order' foi criada pelo NotificationService.");
                     return;
                 }
-                
+
                 var pipeline = new[]
                 {
                     new BsonDocument("$changeStream", new BsonDocument
@@ -273,7 +273,7 @@ namespace ChefBox.Services
                 };
 
                 using var cursor = await _ordersCollection.AggregateAsync<ChangeStreamDocument<Order>>(
-                    pipeline, 
+                    pipeline,
                     new AggregateOptions { AllowDiskUse = true },
                     cancellationToken);
 
@@ -299,7 +299,7 @@ namespace ChefBox.Services
             catch (Exception ex) when (!(ex is TaskCanceledException || ex is OperationCanceledException))
             {
                 Console.WriteLine($"Erro ao monitorar pedidos: {ex.Message}");
-                
+
                 if (!cancellationToken.IsCancellationRequested)
                 {
                     await Task.Delay(TimeSpan.FromSeconds(10), cancellationToken);
