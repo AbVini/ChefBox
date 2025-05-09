@@ -21,6 +21,7 @@ import CreateOffer from "@/pages/offers/create";
 import DishList from "@/pages/offers/dishList";
 import PaymentInfo from "@/pages/paymentInfo";
 import { PaymentProvider } from "@/context/PaymentContext";
+import { DashboardProvider } from "@/context/DashboardContext";
 
 export function AppRoutes() {
   const { isAuth, user } = useAuthContext();
@@ -31,6 +32,7 @@ export function AppRoutes() {
       <Toaster richColors position="top-right" />
       {location && isAuth ? (
         <OrdersProvider>
+          <DashboardProvider>
           <NotificationsProvider userId={user.id || ""}>
             <DishesProvider>
               <OfferProvider>
@@ -60,6 +62,7 @@ export function AppRoutes() {
               </OfferProvider>
             </DishesProvider>
           </NotificationsProvider>
+          </DashboardProvider>
         </OrdersProvider>
       ) : (
         <Routes>
