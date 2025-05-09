@@ -28,6 +28,11 @@ const data = {
       img: "../assets/pratos",
     },
     {
+      title: "Cronograma",
+      url: "/cronograma",
+      img: "../assets/cronograma",
+    },
+    {
       title: "Ofertas",
       url: "/ofertas",
       img: "../assets/ofertas",
