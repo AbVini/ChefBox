@@ -16,6 +16,8 @@ import Offers from "@/pages/offers";
 import { OfferProvider } from "@/context/OfferContext";
 import { Toaster } from "@/components/ui/sonner";
 import Profile from "@/pages/profile";
+import CreateOffer from "@/pages/offers/create";
+import DishList from "@/pages/offers/dishList";
 
 export function AppRoutes() {
   const { isAuth, user } = useAuthContext();
@@ -36,14 +38,16 @@ export function AppRoutes() {
                     <Route path="/pedidos/detalhes" element={<OrderDetails />} />
                     <Route path="/pratos" element={<Dishes />} />
                     <Route path="/pratos/detalhes" element={<DishDetails />} />
-                  <Route
+                    <Route
                       path="/pratos/detalhes/:dishId"
                       element={<DishDetails />}
                     />
                     <Route path="/notificacoes" element={<Notifications />} />
                     <Route path="/ofertas" element={<Offers />} />
+                    <Route path="/ofertas/pratos" element={<DishList />} />
+                    <Route path="/ofertas/create" element={<CreateOffer />} />
                     <Route path="/perfil" element={<Profile />} />
-                  <Route path="*" element={<Navigate to="/" />} />
+                    <Route path="*" element={<Navigate to="/" />} />
                   </Routes>
                 </DashboardLayout>
               </OfferProvider>
