@@ -2,6 +2,7 @@ import React, { createContext, useContext, useState, ReactNode, useEffect } from
 import { offerService } from "@/lib/offerService";
 import { Dish, SpecialOffer, SpecialOfferDto, SpecialOfferUpdateDto } from "@/types/dish";
 import { toast } from "sonner";
+import { useNavigate } from "react-router";
 
 interface OfferContextType {
   dishes: Dish[];
@@ -15,13 +16,14 @@ const OfferContext = createContext<OfferContextType | undefined>(undefined);
 
 export const OfferProvider = ({ children }: { children: ReactNode }) => {
   const [dishes, setDishes] = useState<Dish[]>([]);
+  const Navigate = useNavigate();
 
   const fetchDishesWithOffers = async () => {
     try {
       const fetchedDishes = await offerService.getAllSpecialOffers();
       setDishes(fetchedDishes);
-    } catch (error) {
-      console.error("Erro ao buscar pratos com ofertas:", error);
+    } catch {
+      toast.error("Erro ao buscar pratos com ofertas");
     }
   };
 
@@ -29,8 +31,10 @@ export const OfferProvider = ({ children }: { children: ReactNode }) => {
     try {
       await offerService.createSpecialOffer(dishId, offer);
       await fetchDishesWithOffers();
-    } catch (error) {
-      console.error("Erro ao criar oferta especial:", error);
+      toast.success("Oferta criada com sucesso!");
+      Navigate("/ofertas");
+    } catch(error: Error) {
+      toast.error(error.response.data.message || "Erro ao criar oferta especial");
     }
   };
 
@@ -38,8 +42,9 @@ export const OfferProvider = ({ children }: { children: ReactNode }) => {
     try {
       await offerService.updateSpecialOffer(offerId, updatedOffer);
       await fetchDishesWithOffers();
-    } catch (error) {
-      console.error("Erro ao atualizar oferta especial:", error);
+      toast.success("Oferta especial atualizada com sucesso!");
+    } catch (error: Error) {
+      toast.error(error.response.data.message || "Erro ao atualizar oferta especial");
     }
   };
 
@@ -48,8 +53,8 @@ export const OfferProvider = ({ children }: { children: ReactNode }) => {
       await offerService.deleteSpecialOffer(offerId);
       await fetchDishesWithOffers();
       toast.success('Oferta excluída com sucesso!');
-    } catch{
-      toast.error('Ops! Houve um erro ao excluir oferta');
+    } catch (error: Error) {
+      toast.error(error.response.data.message || "Erro ao excluir oferta especial");
     }
   };
 
