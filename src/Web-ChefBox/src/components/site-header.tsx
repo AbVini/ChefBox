@@ -65,13 +65,10 @@ export function SiteHeader() {
 
   return (
     <header className="block h-(--header-height) shrink-0 items-center gap-2 transition-[width,height] ease-linear group-has-data-[collapsible=icon]/sidebar-wrapper:h-(--header-height)">
-      <div className="flex">
+      <div className="flex w-full items-center gap-1 px-4 lg:gap-2 lg:px-6">
         <Button variant="ghost" onClick={() => navigate(-1)}>
           <ChevronLeftIcon className="custom-size-icon" color="var(--font-color-secondary)" width="11.38px" height="8.63px" />
-          Voltar
         </Button>
-      </div>
-      <div className="flex w-full items-center gap-1 px-4 lg:gap-2 lg:px-6">
         <div className="py-2">
           <h1 className="text-4xl font-semibold text-[#434343]">
             {currentPage.pageTitle}
