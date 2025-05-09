@@ -17,6 +17,7 @@ import Offers from "@/pages/offers";
 import { OfferProvider } from "@/context/OfferContext";
 import { Toaster } from "@/components/ui/sonner";
 import Profile from "@/pages/profile";
+import { ChefReviewsComponent } from "@/pages/reviews";
 
 export function AppRoutes() {
   const { isAuth, user } = useAuthContext();
@@ -44,6 +45,7 @@ export function AppRoutes() {
                     />
                     <Route path="/notificacoes" element={<Notifications />} />
                     <Route path="/ofertas" element={<Offers />} />
+                    <Route path="/avaliacoes" element={<ChefReviewsComponent />} />
                     <Route path="/perfil" element={<Profile />} />
                   <Route path="*" element={<Navigate to="/" />} />
                   </Routes>

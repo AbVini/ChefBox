@@ -1,17 +1,15 @@
 import React, { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { SchedulesTable } from "./schedules-table";
-import { DayKey, daysOfWeek, MessageProps, ScheduleState } from "./types/schedule";
+import {
+  DayKey,
+  daysOfWeek,
+  ScheduleState,
+} from "./types/schedule";
 import { toast } from "sonner";
 import { useAuthContext } from "@/context/AuthContext";
 import { useChefSchedule } from "@/hooks/useChefSchedule";
 
-
-const ErrorMessage = ({ message }: MessageProps) => (
-  <div className="mt-4 p-3 bg-red-50 border border-red-200 rounded-md">
-    <p className="text-red-600 text-sm">{message}</p>
-  </div>
-);
 
 export const SchedulesComponent = () => {
   const { user } = useAuthContext();
@@ -24,7 +22,7 @@ export const SchedulesComponent = () => {
     return emptySchedules;
   });
 
-  const { updateSchedule, isLoading, error } = useChefSchedule({
+  const { updateSchedule, isLoading } = useChefSchedule({
     chefId: user.id,
   });
 
@@ -45,9 +43,13 @@ export const SchedulesComponent = () => {
         description: "Os horários foram atualizados com sucesso.",
         duration: 3000,
       });
-    } catch {
+    } catch (error) {
+      const errorMessage =
+        error instanceof Error
+          ? error.message
+          : "Não foi possível salvar os horários. Tente novamente.";
       toast.error("Erro ao salvar", {
-        description: "Não foi possível salvar os horários. Tente novamente.",
+        description: errorMessage,
         duration: 3000,
       });
     }
@@ -78,7 +80,6 @@ export const SchedulesComponent = () => {
           {isLoading ? "Salvando..." : "Salvar"}
         </Button>
       </div>
-      {error && <ErrorMessage message={error} />}
     </div>
   );
 };
