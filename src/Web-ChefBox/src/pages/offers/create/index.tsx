@@ -7,7 +7,6 @@ import { useOfferContext } from "@/context/OfferContext";
 import { formatCurrency } from "@/lib/utils";
 import { SpecialOffer, SpecialOfferDto } from "@/types";
 import { ptBR } from "date-fns/locale";
-import { ChevronLeftIcon } from "lucide-react";
 import React, { useState } from "react";
 import { useNavigate } from "react-router";
 import { toast } from "sonner";
@@ -17,6 +16,7 @@ const CreateOffer: React.FC = () => {
     const { createSpecialOffer } = useOfferContext();
     const [priceError, setPriceError] = useState(false);
     const [dateError, setDateError] = useState(false);
+    
     const navigate = useNavigate();
 
     const [formData, setFormData] = useState<Partial<SpecialOfferDto>>({
@@ -52,7 +52,7 @@ const CreateOffer: React.FC = () => {
         }
     }
 
-    const hanldleSubmit = async () => {
+    const handleSubmit = async () => {
         if (!selectedDish) {
             toast.error("Nenhum prato selecionado.");
             return;
@@ -140,7 +140,7 @@ const CreateOffer: React.FC = () => {
                             Cancelar
                         </Button>
                         <Button
-                            onClick={hanldleSubmit}
+                            onClick={handleSubmit}
                         >
                             Criar Oferta
                         </Button>
