@@ -1,15 +1,10 @@
 import React, { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { SchedulesTable } from "./schedules-table";
-import {
-  DayKey,
-  daysOfWeek,
-  ScheduleState,
-} from "./types/schedule";
+import { DayKey, daysOfWeek, ScheduleState } from "./types/schedule";
 import { toast } from "sonner";
 import { useAuthContext } from "@/context/AuthContext";
-import { useChefSchedule } from "@/hooks/useChefSchedule";
-
+import { useChefSchedule } from "./hooks/useChefSchedule";
 
 export const SchedulesComponent = () => {
   const { user } = useAuthContext();
@@ -59,6 +54,8 @@ export const SchedulesComponent = () => {
     (schedule) => schedule.from && schedule.to,
   );
 
+  console.log(isLoading)
+
   return (
     <div className="m-12">
       <div className="h-full bg-white p-4 rounded-lg shadow-md border border-[var(--color-border-gray)]">
@@ -73,7 +70,7 @@ export const SchedulesComponent = () => {
         <Button
           type="button"
           onClick={handleSubmit}
-          disabled={isLoading || !hasAnySchedule}
+          disabled={isLoading}
           className="bg-[#D73035] hover:bg-[#D73035]/90 text-white h-10 px-8 text-sm disabled:opacity-50 disabled:cursor-not-allowed"
           aria-label={isLoading ? "Salvando horários..." : "Salvar horários"}
         >

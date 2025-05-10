@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { ScheduleState, OperatingHour, dayToNumberMap } from "../pages/schedules/types/schedule";
-import { scheduleService } from "../lib/scheduleService";
+import { scheduleService } from "@/lib/scheduleService";
+import { dayToNumberMap, OperatingHour, ScheduleState } from "../types/schedule";
 
 interface UseChefScheduleProps {
   chefId: string;
