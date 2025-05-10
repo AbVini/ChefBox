@@ -18,13 +18,12 @@ export const useChefSchedule = ({ chefId }: UseChefScheduleProps) => {
     setError(null);
     try {
       const operatingHours: OperatingHour[] = Object.entries(schedule)
-        .filter(([_, { from, to }]) => from && to)
         .map(([day, { from, to }]) => {
           const dayKey = day as DayKey;
           return {
             dayOfWeek: dayKey.charAt(0).toUpperCase() + dayKey.slice(1),
-            openingTime: `${from}:00`,
-            closingTime: `${to}:00`,
+            openingTime: from ? `${from}:00` : null,
+            closingTime: to ? `${to}:00` : null,
           };
         });
 

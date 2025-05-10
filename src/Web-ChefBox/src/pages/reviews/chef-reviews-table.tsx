@@ -50,7 +50,7 @@ export const ChefReviewsTable = ({ items }: Props) => {
           const date = new Date(item.review.createdAt).toLocaleDateString();
           return (
             <TableRow key={rowIndex}>
-              <TableCell>{item.review.customerId}</TableCell>
+              <TableCell>{item.review.customerName}</TableCell>
               <TableCell>
                 <div className="flex">
                   {[1, 2, 3, 4, 5].map((starIndex) => (

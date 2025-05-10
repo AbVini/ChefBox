@@ -35,7 +35,7 @@ export const SchedulesComponent = () => {
   useEffect(() => {
     const loadSchedules = async () => {
       try {
-        const operatingHours = await scheduleService.getSchedules(user.id);
+        const operatingHours = await scheduleService.getSchedules();
         if (operatingHours?.length > 0) {
           const existingSchedules = { ...schedules };
 
@@ -53,7 +53,7 @@ export const SchedulesComponent = () => {
           setSchedules(existingSchedules);
         }
       } catch (error) {
-        toast.error("Erro ao carregar horários", {
+        toast.error(error, {
           description:
             "Não foi possível carregar os horários. Tente novamente.",
           duration: 3000,

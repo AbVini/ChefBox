@@ -50,8 +50,8 @@ export type ScheduleState = Record<DayKey, ScheduleData>;
 export interface OperatingHour {
   id?: string;
   dayOfWeek: string;
-  openingTime: string;
-  closingTime: string;
+  openingTime: string | null;
+  closingTime: string | null;
 }
 
 export interface SchedulesRequestPayload {
