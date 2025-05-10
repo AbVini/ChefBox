@@ -1,7 +1,7 @@
 import { ReviewItem } from "@/pages/reviews/types";
 import api from "./api";
 
-const BASE_URL = "/chef";
+const BASE_URL = "/order/chef";
 
 export const chefReviewService = {
 
