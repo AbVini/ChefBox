@@ -158,53 +158,71 @@ public class UserService
     }
 
     public async Task<bool> UpdateChefScheduleAsync(
-    string chefId,
-    bool isOpen,
-    List<OperatingHours> operatingHours)
+        string chefId,
+        bool isOpen,
+        List<OperatingHours> operatingHours)
     {
         var userObjectId = ObjectId.Parse(chefId);
 
+        // Garante que cada item tenha um ID válido
         foreach (var dayItem in operatingHours)
         {
-            if (string.IsNullOrWhiteSpace(dayItem.Id)
-                || !ObjectId.TryParse(dayItem.Id, out _))
+            if (string.IsNullOrWhiteSpace(dayItem.Id) || !ObjectId.TryParse(dayItem.Id, out _))
             {
                 dayItem.Id = ObjectId.GenerateNewId().ToString();
             }
         }
 
         var filterByUser = Builders<User>.Filter
-            .Eq(u => u.Id, userObjectId.ToString())
-            & Builders<User>.Filter.Eq(u => u.Type, "CHEF");
+            .Eq(u => u.Id, userObjectId.ToString()) &
+            Builders<User>.Filter.Eq(u => u.Type, "CHEF");
 
-
+        // Atualiza o status IsOpen
         var updateIsOpen = Builders<User>.Update
             .Set(u => u.IsOpen, isOpen)
             .Set(u => u.UpdatedAt, DateTime.UtcNow);
+
         await _collection.UpdateOneAsync(filterByUser, updateIsOpen);
 
         foreach (var dayItem in operatingHours)
         {
-            var filterElem = filterByUser &
-                Builders<User>.Filter.Eq("OperatingHours.DayOfWeek", dayItem.DayOfWeek);
+            var isTimeEmpty = dayItem.OpeningTime == TimeSpan.Zero ||
+                              dayItem.ClosingTime == TimeSpan.Zero;
 
-            var updateElem = Builders<User>.Update
-                .Set("OperatingHours.$.OpeningTime", dayItem.OpeningTime)
-                .Set("OperatingHours.$.ClosingTime", dayItem.ClosingTime)
-                .Set(u => u.UpdatedAt, DateTime.UtcNow);
-
-            var result = await _collection.UpdateOneAsync(filterElem, updateElem);
-            if (result.MatchedCount == 0)
+            if (isTimeEmpty)
             {
-                var push = Builders<User>.Update
-                    .Push(u => u.OperatingHours, dayItem)
+                var pull = Builders<User>.Update.PullFilter(
+                    u => u.OperatingHours,
+                    Builders<OperatingHours>.Filter.Eq(o => o.DayOfWeek, dayItem.DayOfWeek)
+                );
+
+                await _collection.UpdateOneAsync(filterByUser, pull);
+            }
+            else
+            {
+                var dayFilter = filterByUser & Builders<User>.Filter.Eq("OperatingHours.DayOfWeek", dayItem.DayOfWeek);
+
+                var updateElem = Builders<User>.Update
+                    .Set("OperatingHours.$.OpeningTime", dayItem.OpeningTime)
+                    .Set("OperatingHours.$.ClosingTime", dayItem.ClosingTime)
                     .Set(u => u.UpdatedAt, DateTime.UtcNow);
-                await _collection.UpdateOneAsync(filterByUser, push);
+
+                var result = await _collection.UpdateOneAsync(dayFilter, updateElem);
+
+                if (result.MatchedCount == 0)
+                {
+                    var push = Builders<User>.Update
+                        .Push(u => u.OperatingHours, dayItem)
+                        .Set(u => u.UpdatedAt, DateTime.UtcNow);
+
+                    await _collection.UpdateOneAsync(filterByUser, push);
+                }
             }
         }
 
         return true;
     }
+
 
     public async Task<ServiceResult<List<OperatingHours>>> GetOperatingHoursAsync(string userId)
     {
@@ -226,7 +244,7 @@ public class UserService
 
         return new ServiceResult<UserPaymentInfoListDto>(new UserPaymentInfoListDto(user));
     }
-    
+
     public async Task<ServiceResult<List<PaymentInfoDto>>> GetPaymentInfosAsync(string userId)
     {
         var user = await _collection.Find(u => u.Id == userId).FirstOrDefaultAsync();
@@ -234,11 +252,11 @@ public class UserService
         if (user == null)
 
             return new ServiceResult<List<PaymentInfoDto>>().SetError($"User with ID {userId} not found");
-            
+
         var paymentInfoDtos = user.PaymentInfo
             .Select(p => new PaymentInfoDto(p))
             .ToList();
-            
+
         return new ServiceResult<List<PaymentInfoDto>>(paymentInfoDtos);
     }
 
