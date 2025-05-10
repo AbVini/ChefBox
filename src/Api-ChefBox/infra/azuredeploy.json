@@ -407,29 +407,36 @@
     {
       "type": "Microsoft.ApiManagement/service/apis/operations",
       "apiVersion": "2022-08-01",
-      "name": "[concat(parameters('apiManagementName'), '/chefbox-api/orderHistory')]",
-      "dependsOn": [
-        "[resourceId('Microsoft.ApiManagement/service/apis', parameters('apiManagementName'), 'chefbox-api')]"
-      ],
-      "properties": {
-        "displayName": "Get Orders",
-        "method": "GET",
-        "urlTemplate": "/api/notification/orderHistory",
-        "description": "Lista todos os pedidos"
-      }
-    },
-    {
-      "type": "Microsoft.ApiManagement/service/apis/operations",
-      "apiVersion": "2022-08-01",
-      "name": "[concat(parameters('apiManagementName'), '/chefbox-api/{orderId}/review')]",
+      "name": "[concat(parameters('apiManagementName'), '/chefbox-api/review')]",
       "dependsOn": [
         "[resourceId('Microsoft.ApiManagement/service/apis', parameters('apiManagementName'), 'chefbox-api')]"
       ],
       "properties": {
         "displayName": "Create a review order",
         "method": "POST",
-        "urlTemplate": "/api/notification/{orderId}/review",
-        "description": "Cria avaliação para um pedido"
+        "urlTemplate": "/api/order/{orderId}/review",
+        "description": "Cria avaliação para um pedido",
+        "templateParameters": [
+          {
+            "name": "orderId",
+            "required": true,
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Microsoft.ApiManagement/service/apis/operations",
+      "apiVersion": "2022-08-01",
+      "name": "[concat(parameters('apiManagementName'), '/chefbox-api/chef/reviews')]",
+      "dependsOn": [
+        "[resourceId('Microsoft.ApiManagement/service/apis', parameters('apiManagementName'), 'chefbox-api')]"
+      ],
+      "properties": {
+        "displayName": "Get a review order from chef",
+        "method": "POST",
+        "urlTemplate": "/api/order/chef/reviews",
+        "description": "Lista todas as avaliações dos pedidos entregues de um chef"
       }
     },
     {
@@ -442,8 +449,29 @@
       "properties": {
         "displayName": "Update chef schedule",
         "method": "PUT",
-        "urlTemplate": "/api/notification/update-schedule",
-        "description": "Atualiza horário do chef"
+        "urlTemplate": "/api/chef/update-schedule/{chefId}",
+        "description": "Atualiza horário do chef",
+        "templateParameters": [
+          {
+            "name": "chefId",
+            "required": true,
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Microsoft.ApiManagement/service/apis/operations",
+      "apiVersion": "2022-08-01",
+      "name": "[concat(parameters('apiManagementName'), '/chefbox-api/get-chef-schedule')]",
+      "dependsOn": [
+        "[resourceId('Microsoft.ApiManagement/service/apis', parameters('apiManagementName'), 'chefbox-api')]"
+      ],
+      "properties": {
+        "displayName": "Get Chef Schedule",
+        "method": "GET",
+        "urlTemplate": "/api/chef/operating-hours",
+        "description": "Listar horários de trabalho do chef"
       }
     }
   ],

@@ -64,18 +64,14 @@ public class OrderService
         var result = new ServiceResult<List<object>>();
 
         if (!ObjectId.TryParse(chefId, out _))
-        {
             return result.SetError("Invalid chef ID format");
-        }
 
         var orders = await _ordersCollection
             .Find(order => order.ChefId == chefId)
             .ToListAsync();
 
         if (orders == null || !orders.Any())
-        {
             return result.SetError("Nenhuma avaliação encontrada para este chef.");
-        }
 
         var allDishIds = orders
             .SelectMany(o => o.Items.Select(i => i.DishId))
@@ -88,10 +84,30 @@ public class OrderService
 
         var dishDict = dishes.ToDictionary(d => d.Id, d => d.Name);
 
+        var customerIds = orders
+            .SelectMany(o => o.Reviews.Select(r => r.CustomerId))
+            .Distinct()
+            .ToList();
+
+        var customers = await _userCollection
+            .Find(u => customerIds.Contains(u.Id))
+            .ToListAsync();
+
+        var customerDict = customers.ToDictionary(c => c.Id, c => c.Name);
+
         var reviewsWithOrders = orders
             .SelectMany(order => order.Reviews.Select(review => new
             {
-                Review = review,
+                Review = new
+                {
+                    review.CustomerId,
+                    CustomerName = customerDict.ContainsKey(review.CustomerId)
+                        ? customerDict[review.CustomerId]
+                        : "Cliente não encontrado",
+                    review.Rating,
+                    review.Comment,
+                    review.CreatedAt
+                },
                 OrderItems = order.Items.Select(item => new
                 {
                     item.DishId,
@@ -103,6 +119,7 @@ public class OrderService
 
         return result.SetSuccess(reviewsWithOrders.Cast<object>().ToList());
     }
+
 
     public async Task<ServiceResult<Order>> CreateOrder(CreateOrderDto createOrderDto, string customerId)
     {
@@ -312,7 +329,7 @@ public class OrderService
 
         return new ServiceResult<Order>().SetSuccess(order);
     }
-    
+
 }
 
 

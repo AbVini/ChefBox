@@ -1,17 +1,21 @@
-import React, { useState } from "react";
-import { Button } from "@/components/ui/button";
-import { SchedulesTable } from "./schedules-table";
-import { DayKey, daysOfWeek, MessageProps, ScheduleState } from "./types/schedule";
+import React, { useState, useEffect } from "react";
 import { toast } from "sonner";
 import { useAuthContext } from "@/context/AuthContext";
-import { useChefSchedule } from "@/hooks/useChefSchedule";
+import { Button } from "@/components/ui/button";
+import { scheduleService } from "@/lib/scheduleService";
+import {
+  DayKey,
+  daysOfWeek,
+  ScheduleState,
+  backendDayToKeyMap,
+  ScheduleData,
+} from "./types/schedule";
+import { useChefSchedule } from "./hooks/useChefSchedule";
+import { SchedulesTable } from "./schedules-table";
 
-
-const ErrorMessage = ({ message }: MessageProps) => (
-  <div className="mt-4 p-3 bg-red-50 border border-red-200 rounded-md">
-    <p className="text-red-600 text-sm">{message}</p>
-  </div>
-);
+const formatTimeFromBackend = (time: string): string => {
+  return time.split(":").slice(0, 2).join(":");
+};
 
 export const SchedulesComponent = () => {
   const { user } = useAuthContext();
@@ -24,9 +28,41 @@ export const SchedulesComponent = () => {
     return emptySchedules;
   });
 
-  const { updateSchedule, isLoading, error } = useChefSchedule({
+  const { updateSchedule, isLoading } = useChefSchedule({
     chefId: user.id,
   });
+
+  useEffect(() => {
+    const loadSchedules = async () => {
+      try {
+        const operatingHours = await scheduleService.getSchedules();
+        if (operatingHours?.length > 0) {
+          const existingSchedules = { ...schedules };
+
+          operatingHours.forEach((hour) => {
+            const day = backendDayToKeyMap[hour.dayOfWeek];
+            if (day) {
+              const scheduleData: ScheduleData = {
+                from: formatTimeFromBackend(hour.openingTime),
+                to: formatTimeFromBackend(hour.closingTime),
+              };
+              existingSchedules[day] = scheduleData;
+            }
+          });
+
+          setSchedules(existingSchedules);
+        }
+      } catch (error) {
+        toast.error(error, {
+          description:
+            "Não foi possível carregar os horários. Tente novamente.",
+          duration: 3000,
+        });
+      }
+    };
+
+    loadSchedules();
+  }, [user.id]);
 
   const handleChange = (day: DayKey, field: "from" | "to", value: string) => {
     setSchedules((prev) => ({
@@ -45,9 +81,13 @@ export const SchedulesComponent = () => {
         description: "Os horários foram atualizados com sucesso.",
         duration: 3000,
       });
-    } catch {
+    } catch (error) {
+      const errorMessage =
+        error instanceof Error
+          ? error.message
+          : "Não foi possível salvar os horários. Tente novamente.";
       toast.error("Erro ao salvar", {
-        description: "Não foi possível salvar os horários. Tente novamente.",
+        description: errorMessage,
         duration: 3000,
       });
     }
@@ -56,6 +96,8 @@ export const SchedulesComponent = () => {
   const hasAnySchedule = Object.values(schedules).some(
     (schedule) => schedule.from && schedule.to,
   );
+
+  console.log(isLoading);
 
   return (
     <div className="m-12">
@@ -78,7 +120,6 @@ export const SchedulesComponent = () => {
           {isLoading ? "Salvando..." : "Salvar"}
         </Button>
       </div>
-      {error && <ErrorMessage message={error} />}
     </div>
   );
 };

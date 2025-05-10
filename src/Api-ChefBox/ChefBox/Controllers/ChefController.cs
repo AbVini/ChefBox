@@ -73,7 +73,23 @@ namespace ChefBox.Controllers
 
             return Ok(result.Data);
         }
+
+        [HttpGet("operating-hours")]
+        [Authorize(Roles = "CHEF")]
+        public async Task<IActionResult> GetMyOperatingHours()
+        {
+            var userId = User.Claims.FirstOrDefault(c => c.Type == "id")?.Value;
+
+            if (string.IsNullOrEmpty(userId))
+                return Unauthorized(new { message = "Usuário não autenticado." });
+
+            var result = await _userService.GetOperatingHoursAsync(userId);
+
+            if (!result.Success)
+                return BadRequest(result.GetErroResult());
+
+            return Ok(result.Data);
+        }
+
     }
-
-
 }

@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { ScheduleState, OperatingHour, dayToNumberMap } from "../pages/schedules/types/schedule";
-import { scheduleService } from "../lib/scheduleService";
+import { scheduleService } from "@/lib/scheduleService";
+import { dayToNumberMap, OperatingHour, ScheduleState, DayKey } from "../types/schedule";
 
 interface UseChefScheduleProps {
   chefId: string;
@@ -16,17 +16,21 @@ export const useChefSchedule = ({ chefId }: UseChefScheduleProps) => {
   ) => {
     setIsLoading(true);
     setError(null);
-
     try {
       const operatingHours: OperatingHour[] = Object.entries(schedule)
-        .filter(([_, { from, to }]) => from && to)
-        .map(([day, { from, to }]) => ({
-          dayOfWeek: dayToNumberMap[day as keyof typeof dayToNumberMap],
-          openingTime: from,
-          closingTime: to,
-        }));
+        .map(([day, { from, to }]) => {
+          const dayKey = day as DayKey;
 
-      return await scheduleService.updateSchedules(chefId, operatingHours, isOpen);
+          const isValidTime = (t: string) => /^\d{2}:\d{2}$/.test(t);
+
+          return {
+            dayOfWeek: dayKey.charAt(0).toUpperCase() + dayKey.slice(1),
+            openingTime: isValidTime(from) ? `${from}:00` : "00:00:00",
+            closingTime: isValidTime(to) ? `${to}:00` : "00:00:00",
+          };
+        });
+
+      await scheduleService.updateSchedules(chefId, operatingHours, isOpen);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Erro ao atualizar horário");
       throw err;

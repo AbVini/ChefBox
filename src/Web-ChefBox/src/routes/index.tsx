@@ -17,6 +17,7 @@ import Offers from "@/pages/offers";
 import { OfferProvider } from "@/context/OfferContext";
 import { Toaster } from "@/components/ui/sonner";
 import Profile from "@/pages/profile";
+import { ChefReviewsComponent } from "@/pages/reviews";
 import CreateOffer from "@/pages/offers/create";
 import DishList from "@/pages/offers/dishList";
 import PaymentInfo from "@/pages/paymentInfo";
@@ -50,6 +51,7 @@ export function AppRoutes() {
                       <Route path="/notificacoes" element={<Notifications />} />
                       <Route path="/pagamento" element={<PaymentInfo />} />
                       <Route path="/ofertas" element={<Offers />} />
+                      <Route path="/avaliacoes" element={<ChefReviewsComponent />} />
                       <Route path="/ofertas/pratos" element={<DishList />} />
                       <Route path="/ofertas/create" element={<CreateOffer />} />
                       <Route path="/perfil" element={<Profile />} />

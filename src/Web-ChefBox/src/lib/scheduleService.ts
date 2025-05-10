@@ -1,12 +1,16 @@
-import { OperatingHour, SchedulesRequestPayload } from "@/pages/schedules/types/schedule";
 import api from "./api";
+import { OperatingHour, SchedulesRequestPayload } from "@/pages/schedules/types/schedule";
 
-const BASE_URL = "/chef"
+const BASE_URL = "/chef";
 
 export const scheduleService = {
-    async updateSchedules(chefId: string, schedules: OperatingHour[], isOpen: boolean){
+    async getSchedules(): Promise<OperatingHour[]> {
+        const response = await api.get<OperatingHour[]>(`${BASE_URL}/operating-hours`);
+        return response.data;
+    },
+
+    async updateSchedules(chefId: string, schedules: OperatingHour[], isOpen: boolean): Promise<void> {
         const payload: SchedulesRequestPayload = { isOpen, operatingHours: schedules };
-        const response = await api.put(`${BASE_URL}/update-schedule/${chefId}`, payload);
-        return response.data
+        await api.put(`${BASE_URL}/update-schedule/${chefId}`, payload);
     }
 };
