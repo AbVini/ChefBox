@@ -1,5 +1,5 @@
-import { OperatingHour, SchedulesRequestPayload } from "@/pages/schedules/types/schedule";
 import api from "./api";
+import { OperatingHour, SchedulesRequestPayload } from "@/pages/schedules/types/schedule";
 
 const BASE_URL = "/chef";
 

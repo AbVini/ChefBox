@@ -1,10 +1,21 @@
-import React, { useState } from "react";
-import { Button } from "@/components/ui/button";
-import { SchedulesTable } from "./schedules-table";
-import { DayKey, daysOfWeek, ScheduleState } from "./types/schedule";
+import React, { useState, useEffect } from "react";
 import { toast } from "sonner";
 import { useAuthContext } from "@/context/AuthContext";
+import { Button } from "@/components/ui/button";
+import { scheduleService } from "@/lib/scheduleService";
+import {
+  DayKey,
+  daysOfWeek,
+  ScheduleState,
+  backendDayToKeyMap,
+  ScheduleData,
+} from "./types/schedule";
 import { useChefSchedule } from "./hooks/useChefSchedule";
+import { SchedulesTable } from "./schedules-table";
+
+const formatTimeFromBackend = (time: string): string => {
+  return time.split(":").slice(0, 2).join(":");
+};
 
 export const SchedulesComponent = () => {
   const { user } = useAuthContext();
@@ -20,6 +31,38 @@ export const SchedulesComponent = () => {
   const { updateSchedule, isLoading } = useChefSchedule({
     chefId: user.id,
   });
+
+  useEffect(() => {
+    const loadSchedules = async () => {
+      try {
+        const operatingHours = await scheduleService.getSchedules(user.id);
+        if (operatingHours?.length > 0) {
+          const existingSchedules = { ...schedules };
+
+          operatingHours.forEach((hour) => {
+            const day = backendDayToKeyMap[hour.dayOfWeek];
+            if (day) {
+              const scheduleData: ScheduleData = {
+                from: formatTimeFromBackend(hour.openingTime),
+                to: formatTimeFromBackend(hour.closingTime),
+              };
+              existingSchedules[day] = scheduleData;
+            }
+          });
+
+          setSchedules(existingSchedules);
+        }
+      } catch (error) {
+        toast.error("Erro ao carregar horários", {
+          description:
+            "Não foi possível carregar os horários. Tente novamente.",
+          duration: 3000,
+        });
+      }
+    };
+
+    loadSchedules();
+  }, [user.id]);
 
   const handleChange = (day: DayKey, field: "from" | "to", value: string) => {
     setSchedules((prev) => ({
@@ -54,7 +97,7 @@ export const SchedulesComponent = () => {
     (schedule) => schedule.from && schedule.to,
   );
 
-  console.log(isLoading)
+  console.log(isLoading);
 
   return (
     <div className="m-12">
@@ -70,7 +113,7 @@ export const SchedulesComponent = () => {
         <Button
           type="button"
           onClick={handleSubmit}
-          disabled={isLoading}
+          disabled={isLoading || !hasAnySchedule}
           className="bg-[#D73035] hover:bg-[#D73035]/90 text-white h-10 px-8 text-sm disabled:opacity-50 disabled:cursor-not-allowed"
           aria-label={isLoading ? "Salvando horários..." : "Salvar horários"}
         >
