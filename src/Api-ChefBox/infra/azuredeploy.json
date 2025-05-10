@@ -433,7 +433,7 @@
         "[resourceId('Microsoft.ApiManagement/service/apis', parameters('apiManagementName'), 'chefbox-api')]"
       ],
       "properties": {
-        "displayName": "Ger a review order from chef",
+        "displayName": "Get a review order from chef",
         "method": "POST",
         "urlTemplate": "/api/order/chef/reviews",
         "description": "Lista todas as avaliações dos pedidos entregues de um chef"
