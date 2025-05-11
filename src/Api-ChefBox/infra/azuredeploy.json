@@ -473,6 +473,144 @@
         "urlTemplate": "/api/chef/operating-hours",
         "description": "Listar horários de trabalho do chef"
       }
+    },
+    {
+      "type": "Microsoft.ApiManagement/service/apis/operations",
+      "apiVersion": "2022-08-01",
+      "name": "[concat(parameters('apiManagementName'), '/chefbox-api/get-all-special-offers')]",
+      "dependsOn": [
+        "[resourceId('Microsoft.ApiManagement/service/apis', parameters('apiManagementName'), 'chefbox-api')]"
+      ],
+      "properties": {
+        "displayName": "Get All Special Offers",
+        "method": "GET",
+        "urlTemplate": "/api/SpecialOffer/all",
+        "description": "Obter todas as promoções ativas"
+      }
+    },
+    {
+      "type": "Microsoft.ApiManagement/service/apis/operations",
+      "apiVersion": "2022-08-01",
+      "name": "[concat(parameters('apiManagementName'), '/chefbox-api/get-order-by-id')]",
+      "dependsOn": [
+        "[resourceId('Microsoft.ApiManagement/service/apis', parameters('apiManagementName'), 'chefbox-api')]"
+      ],
+      "properties": {
+        "displayName": "Get Order By Id",
+        "method": "GET",
+        "urlTemplate": "/api/order/{orderId}",
+        "description": "Retorna um pedido específico pelo ID",
+        "templateParameters": [
+          {
+            "name": "orderId",
+            "required": true,
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Microsoft.ApiManagement/service/apis/operations",
+      "apiVersion": "2022-08-01",
+      "name": "[concat(parameters('apiManagementName'), '/chefbox-api/update-order-items')]",
+      "dependsOn": [
+        "[resourceId('Microsoft.ApiManagement/service/apis', parameters('apiManagementName'), 'chefbox-api')]"
+      ],
+      "properties": {
+        "displayName": "Update Order Items",
+        "method": "PUT",
+        "urlTemplate": "/api/order/{orderId}/items",
+        "description": "Atualiza os itens de um pedido",
+        "templateParameters": [
+          {
+            "name": "orderId",
+            "required": true,
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Microsoft.ApiManagement/service/apis/operations",
+      "apiVersion": "2022-08-01",
+      "name": "[concat(parameters('apiManagementName'), '/chefbox-api/remove-item-from-order')]",
+      "dependsOn": [
+        "[resourceId('Microsoft.ApiManagement/service/apis', parameters('apiManagementName'), 'chefbox-api')]"
+      ],
+      "properties": {
+        "displayName": "Remove Item From Order",
+        "method": "DELETE",
+        "urlTemplate": "/api/order/{orderId}/items/{dishId}",
+        "description": "Remove um item de um pedido",
+        "templateParameters": [
+          {
+            "name": "orderId",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "dishId",
+            "required": true,
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Microsoft.ApiManagement/service/apis/operations",
+      "apiVersion": "2022-08-01",
+      "name": "[concat(parameters('apiManagementName'), '/chefbox-api/update-order-status')]",
+      "dependsOn": [
+        "[resourceId('Microsoft.ApiManagement/service/apis', parameters('apiManagementName'), 'chefbox-api')]"
+      ],
+      "properties": {
+        "displayName": "Update Order Status",
+        "method": "PUT",
+        "urlTemplate": "/api/order/{orderId}/status",
+        "description": "Atualiza o status de um pedido",
+        "templateParameters": [
+          {
+            "name": "orderId",
+            "required": true,
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Microsoft.ApiManagement/service/apis/operations",
+      "apiVersion": "2022-08-01",
+      "name": "[concat(parameters('apiManagementName'), '/chefbox-api/delete-order')]",
+      "dependsOn": [
+        "[resourceId('Microsoft.ApiManagement/service/apis', parameters('apiManagementName'), 'chefbox-api')]"
+      ],
+      "properties": {
+        "displayName": "Delete Order",
+        "method": "DELETE",
+        "urlTemplate": "/api/order/{orderId}",
+        "description": "Exclui um pedido pelo ID",
+        "templateParameters": [
+          {
+            "name": "orderId",
+            "required": true,
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Microsoft.ApiManagement/service/apis/operations",
+      "apiVersion": "2022-08-01",
+      "name": "[concat(parameters('apiManagementName'), '/chefbox-api/get-all-orders')]",
+      "dependsOn": [
+        "[resourceId('Microsoft.ApiManagement/service/apis', parameters('apiManagementName'), 'chefbox-api')]"
+      ],
+      "properties": {
+        "displayName": "Get All Orders",
+        "method": "GET",
+        "urlTemplate": "/api/order",
+        "description": "Retorna todos os pedidos do cliente autenticado"
+      }
     }
   ],
   "outputs": {

@@ -5,6 +5,7 @@ import { Notification } from "@/types/notification";
 import { toast } from "sonner";
 import { IconBell } from "@tabler/icons-react";
 import { useOrdersContext } from "./OrdersContext";
+import { useDashboard } from "./DashboardContext";
 import { useNavigate } from "react-router";
 
 interface NotificationsContextType {
@@ -38,6 +39,7 @@ export const NotificationsProvider = ({
   const [currentPage, setCurrentPage] = useState<number>(1);
   const [pageSize] = useState<number>(10);
   const { fetchOrders, fetchOrderById } = useOrdersContext();
+  const { refreshDashboard, refreshLatestOrders } = useDashboard();
   const navigate = useNavigate();
   
 
@@ -59,7 +61,12 @@ export const NotificationsProvider = ({
         // Exibe um toast para a notificação usando Sonner
         showNotificationToast(notification);
 
-        fetchOrders(); // Atualiza a lista de pedidos após receber uma nova notificação
+        // Atualiza a lista de pedidos após receber uma nova notificação
+        fetchOrders(); 
+        // Atualiza o dashboard após receber uma nova notificação
+        refreshDashboard();
+        // Atualiza os pedidos mais recentes
+        refreshLatestOrders();
       };
 
       signalRService.onNotification(handleNewNotification);
