@@ -61,7 +61,7 @@ export function LoginForm({
               onClick={() => navigate("/register")}
               className="ml-auto text-sm font-normal underline-offset-4 hover:underline"
             >
-              Criar nova conta →
+              Cadastrar meu restaurante →
             </button>
           </div>
         </CardTitle>
@@ -109,7 +109,7 @@ export function LoginForm({
         </Form>
 
         <button
-          onClick={() => navigate("/register")}
+          onClick={() => navigate("/recover-password")}
           className="ml-auto text-sm font-normal underline-offset-4 hover:underline text-center w-full mt-4"
         >
           Esqueci minha senha!

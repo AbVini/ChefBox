@@ -9,6 +9,8 @@ export interface RegisterDto {
   name: string;
   email: string;
   password: string;
+  about?: string;
+  address?: string;
 }
 
 export interface UpdateUserDto {

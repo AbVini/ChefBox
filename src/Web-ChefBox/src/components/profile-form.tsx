@@ -19,7 +19,7 @@ import { useState } from "react";
 import { useAuthContext } from "@/context/AuthContext";
 
 const profileSchema = z.object({
-  name: z.string().min(1, "Nome é obrigatório"),
+  name: z.string().min(1, "Nome do restaurante é obrigatório"),
   email: z.string().email("E-mail inválido").min(1, "E-mail é obrigatório"),
   about: z.string().optional(),
   address: z.string().optional(),
@@ -57,7 +57,7 @@ export function ProfileForm({
   return (
     <Card className="w-full">
       <CardHeader>
-        <CardTitle>Atualizar Perfil</CardTitle>
+        <CardTitle>Atualizar Perfil do Restaurante</CardTitle>
       </CardHeader>
 
       <CardContent>
@@ -72,9 +72,9 @@ export function ProfileForm({
               name="name"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Nome completo</FormLabel>
+                  <FormLabel>Nome do Restaurante</FormLabel>
                   <FormControl>
-                    <Input placeholder="Seu nome" {...field} />
+                    <Input placeholder="Nome do seu restaurante" {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -100,10 +100,10 @@ export function ProfileForm({
               name="about"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Sobre</FormLabel>
+                  <FormLabel>Sobre o Restaurante</FormLabel>
                   <FormControl>
                     <Textarea 
-                      placeholder="Conte um pouco sobre você..." 
+                      placeholder="Conte um pouco sobre seu restaurante, especialidades, história..." 
                       className="min-h-[100px]"
                       {...field} 
                     />
@@ -118,9 +118,9 @@ export function ProfileForm({
               name="address"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Endereço</FormLabel>
+                  <FormLabel>Endereço do Restaurante</FormLabel>
                   <FormControl>
-                    <Input placeholder="Seu endereço completo" {...field} />
+                    <Input placeholder="Endereço completo do restaurante" {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
