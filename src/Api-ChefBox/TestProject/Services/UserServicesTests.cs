@@ -105,7 +105,6 @@ public class UserServicesTests
     {
         var paymentInfo = new PaymentInfo
         {
-            Id = "payment-id-123",
             PaymentType = PaymentType.PIX,
             PaymentKey = "test@example.com"
         };
@@ -113,7 +112,6 @@ public class UserServicesTests
         var paymentInfoDto = new PaymentInfoDto(paymentInfo);
 
         paymentInfoDto.Should().NotBeNull();
-        paymentInfoDto.Id.Should().Be("payment-id-123");
         paymentInfoDto.PaymentType.Should().Be("PIX");
         paymentInfoDto.PaymentKey.Should().Be("test@example.com");
     }
@@ -129,13 +127,11 @@ public class UserServicesTests
             {
                 new PaymentInfo
                 {
-                    Id = "payment-id-1",
                     PaymentType = PaymentType.PIX,
                     PaymentKey = "key1-cpf1111"
                 },
                 new PaymentInfo
                 {
-                    Id = "payment-id-2",
                     PaymentType = PaymentType.PIX,
                     PaymentKey = "key2@gmail.com"
                 }
@@ -150,11 +146,9 @@ public class UserServicesTests
         userPaymentInfoListDto.PaymentInfos.Should().NotBeNull();
         userPaymentInfoListDto.PaymentInfos.Count.Should().Be(2);
 
-        userPaymentInfoListDto.PaymentInfos[0].Id.Should().Be("payment-id-1");
         userPaymentInfoListDto.PaymentInfos[0].PaymentType.Should().Be("PIX");
         userPaymentInfoListDto.PaymentInfos[0].PaymentKey.Should().Be("key1-cpf1111");
 
-        userPaymentInfoListDto.PaymentInfos[1].Id.Should().Be("payment-id-2");
         userPaymentInfoListDto.PaymentInfos[1].PaymentType.Should().Be("PIX");
         userPaymentInfoListDto.PaymentInfos[1].PaymentKey.Should().Be("key2@gmail.com");
     }

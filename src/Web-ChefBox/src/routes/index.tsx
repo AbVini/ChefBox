@@ -11,6 +11,7 @@ import { NotificationsProvider } from "@/context/NotificationContext";
 import { useAuthContext } from "@/context/AuthContext";
 import Login from "@/pages/login";
 import Register from "@/pages/register";
+import RecoverPassword from "@/pages/recover-password";
 import Notifications from "@/pages/notifications";
 import { SchedulesComponent } from "@/pages/schedules";
 import Offers from "@/pages/offers";
@@ -70,6 +71,7 @@ export function AppRoutes() {
         <Routes>
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
+          <Route path="/recover-password" element={<RecoverPassword />} />
           <Route path="*" element={<Navigate to="/login" />} />
         </Routes>
       )}
