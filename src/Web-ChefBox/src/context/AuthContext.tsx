@@ -65,10 +65,18 @@ export const AuthProvider = ({
 
       navigate("/");
     } catch (err) {
-      const e = err as { status: number };
+      const e = err as {
+        status: number;
+        response: { data: { message: string } };
+      };
+      console.log(e);
 
       if (e.status == 400) {
-        toast("Senha ou usuário inválidos.");
+        if (e.response.data.message == "invalid_user_type") {
+          toast("Você não tem permissão para acessar esta aplicação.");
+        } else {
+          toast("Senha ou usuário inválidos.");
+        }
       } else {
         toast("Não foi possível fazer login.");
       }

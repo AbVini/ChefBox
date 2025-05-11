@@ -36,7 +36,7 @@ export function LoginForm({
   const form = useForm<LoginFormData>({
     resolver: zodResolver(loginSchema),
     defaultValues: {
-      email: "carlos@chefbox.com.br",
+      email: "leonardo@chefbox.com.br",
       password: "12345678",
     },
   });

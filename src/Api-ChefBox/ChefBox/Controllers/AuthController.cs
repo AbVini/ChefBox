@@ -15,6 +15,19 @@ public class AuthController(AuthService authService, UserService userService) : 
     [HttpPost, Route("login")]
     public async Task<IActionResult> Login([FromBody] LoginDto dto)
     {
+        var result = await authService.Login(dto, true);
+
+        if (result.Success)
+        {
+            return Ok(result.Data);
+        }
+
+        return BadRequest(result.GetErroResult());
+    }
+
+    [HttpPost, Route("login/app")]
+    public async Task<IActionResult> LoginApp([FromBody] LoginDto dto)
+    {
         var result = await authService.Login(dto);
         if (result.Success)
         {
