@@ -19,7 +19,7 @@ public class AuthService
         _jwtService = jwtService;
     }
 
-    public async Task<ServiceResult<JwtData>> Login(LoginDto dto)
+    public async Task<ServiceResult<JwtData>> Login(LoginDto dto, bool onlyChef = false)
     {
         var result = new ServiceResult<JwtData>();
         var user = await _collection.Find(u => u.Email == dto.Email).FirstOrDefaultAsync();
@@ -27,6 +27,11 @@ public class AuthService
         if (user == null)
         {
             return result.SetError("invalid_user");
+        }
+
+        if (user.Type == "CUSTOMER" && onlyChef)
+        {
+            return result.SetError("invalid_user_type");
         }
 
         return BCrypt.Net.BCrypt.Verify(dto.Password, user.Password)
