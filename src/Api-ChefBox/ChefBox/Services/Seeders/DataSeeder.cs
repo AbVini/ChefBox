@@ -118,7 +118,15 @@ namespace ChefBox.Services.Seeders
                     About = "Chef especializado em culinária mineira contemporânea com mais de 15 anos de experiência. Formado pela Escola de Gastronomia de Belo Horizonte, busco trazer o melhor da comida caseira com um toque gourmet.",
                     FoodType = FoodType.BRAZILIAN,
                     CreatedAt = DateTime.UtcNow,
-                    UpdatedAt = DateTime.UtcNow
+                    UpdatedAt = DateTime.UtcNow,
+                    PaymentInfo = new List<PaymentInfo>
+                    {
+                        new PaymentInfo
+                        {
+                            PaymentType = PaymentType.PIX,
+                            PaymentKey = "12345678910"
+                        }
+                    }
                 },
                 new User
                 {
@@ -131,7 +139,15 @@ namespace ChefBox.Services.Seeders
                     About = "Chef especializada em culinária saudável e funcional. Apaixonada por criar pratos que combinam sabor e nutrição.",
                     FoodType = FoodType.HEALTHY,
                     CreatedAt = DateTime.UtcNow,
-                    UpdatedAt = DateTime.UtcNow
+                    UpdatedAt = DateTime.UtcNow,
+                    PaymentInfo = new List<PaymentInfo>
+                    {
+                        new PaymentInfo
+                        {
+                            PaymentType = PaymentType.PIX,
+                            PaymentKey = "mariana@chefbox.com.br"
+                        }
+                    }
                 },
                 new User
                 {
@@ -144,7 +160,15 @@ namespace ChefBox.Services.Seeders
                     About = "Chef com foco em pratos veganos criativos e sustentáveis. Busca transformar ingredientes simples em experiências gastronômicas únicas.",
                     FoodType = FoodType.VEGAN,
                     CreatedAt = DateTime.UtcNow,
-                    UpdatedAt = DateTime.UtcNow
+                    UpdatedAt = DateTime.UtcNow,
+                    PaymentInfo = new List<PaymentInfo>
+                    {
+                        new PaymentInfo
+                        {
+                            PaymentType = PaymentType.PIX,
+                            PaymentKey = "amz123456"
+                        }
+                    }
                 },
                 new User
                 {
@@ -157,7 +181,15 @@ namespace ChefBox.Services.Seeders
                     About = "Chef vegetariana com mais de 10 anos de experiência. Especialista em pratos que destacam o sabor natural dos vegetais.",
                     FoodType = FoodType.VEGETARIAN,
                     CreatedAt = DateTime.UtcNow,
-                    UpdatedAt = DateTime.UtcNow
+                    UpdatedAt = DateTime.UtcNow,
+                    PaymentInfo = new List<PaymentInfo>
+                    {
+                        new PaymentInfo
+                        {
+                            PaymentType = PaymentType.PIX,
+                            PaymentKey = "494324884248"
+                        }
+                    }
                 }
             };
 
