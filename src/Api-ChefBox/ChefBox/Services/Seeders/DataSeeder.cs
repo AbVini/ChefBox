@@ -13,6 +13,8 @@ namespace ChefBox.Services.Seeders
         private readonly IMongoCollection<Dish> _dishCollection;
         private readonly IMongoCollection<Order> _orderCollection;
         private readonly IMongoCollection<Notification> _notificationCollection;
+        private readonly IMongoCollection<OperatingHours> _operatingHoursCollection;
+        private readonly IMongoCollection<SpecialOffer> _specialOfferCollection;
 
         public DataSeeder(IOptions<MongoDbSettings> settings)
         {
@@ -22,6 +24,8 @@ namespace ChefBox.Services.Seeders
             _dishCollection = db.GetCollection<Dish>("Dish");
             _orderCollection = db.GetCollection<Order>("Order");
             _notificationCollection = db.GetCollection<Notification>("Notification");
+            _operatingHoursCollection = db.GetCollection<OperatingHours>("OperatingHours");
+            _specialOfferCollection = db.GetCollection<SpecialOffer>("SpecialOffer");
         }
 
         public async Task SeedAll()
@@ -30,6 +34,9 @@ namespace ChefBox.Services.Seeders
             await SeedDishes();
             await SeedOrders();
             await SeedNotifications();
+            await SeedOperatingHours();
+            await SeedAdditionalReviews();
+            await SeedSpecialOffers();
         }
 
         public async Task SeedUsers()
@@ -778,6 +785,150 @@ namespace ChefBox.Services.Seeders
             };
 
             await _notificationCollection.InsertManyAsync(notifications);
+        }
+
+        public async Task SeedOperatingHours()
+        {
+            if (await _operatingHoursCollection.CountDocumentsAsync(FilterDefinition<OperatingHours>.Empty) > 0)
+            {
+                return;
+            }
+
+            var operatingHours = new List<OperatingHours>
+            {
+                new OperatingHours
+                {
+                    Id = ObjectId.GenerateNewId().ToString(),
+                    DayOfWeek = DayOfWeek.Monday,
+                    OpeningTime = new TimeSpan(11, 0, 0),
+                    ClosingTime = new TimeSpan(22, 0, 0)
+                },
+                new OperatingHours
+                {
+                    Id = ObjectId.GenerateNewId().ToString(),
+                    DayOfWeek = DayOfWeek.Tuesday,
+                    OpeningTime = new TimeSpan(11, 0, 0),
+                    ClosingTime = new TimeSpan(22, 0, 0)
+                },
+                new OperatingHours
+                {
+                    Id = ObjectId.GenerateNewId().ToString(),
+                    DayOfWeek = DayOfWeek.Wednesday,
+                    OpeningTime = new TimeSpan(11, 0, 0),
+                    ClosingTime = new TimeSpan(22, 0, 0)
+                },
+                new OperatingHours
+                {
+                    Id = ObjectId.GenerateNewId().ToString(),
+                    DayOfWeek = DayOfWeek.Thursday,
+                    OpeningTime = new TimeSpan(11, 0, 0),
+                    ClosingTime = new TimeSpan(22, 0, 0)
+                },
+                new OperatingHours
+                {
+                    Id = ObjectId.GenerateNewId().ToString(),
+                    DayOfWeek = DayOfWeek.Friday,
+                    OpeningTime = new TimeSpan(11, 0, 0),
+                    ClosingTime = new TimeSpan(23, 0, 0)
+                },
+                new OperatingHours
+                {
+                    Id = ObjectId.GenerateNewId().ToString(),
+                    DayOfWeek = DayOfWeek.Saturday,
+                    OpeningTime = new TimeSpan(11, 0, 0),
+                    ClosingTime = new TimeSpan(23, 0, 0)
+                },
+                new OperatingHours
+                {
+                    Id = ObjectId.GenerateNewId().ToString(),
+                    DayOfWeek = DayOfWeek.Sunday,
+                    OpeningTime = new TimeSpan(11, 0, 0),
+                    ClosingTime = new TimeSpan(22, 0, 0)
+                }
+            };
+
+            await _operatingHoursCollection.InsertManyAsync(operatingHours);
+        }
+
+        public async Task SeedAdditionalReviews()
+        {
+            var orders = await _orderCollection.Find(o => o.Status == OrderStatus.DELIVERED && o.Reviews.Count == 0).ToListAsync();
+            var users = await _userCollection.Find(u => u.Type == "CUSTOMER").ToListAsync();
+
+            if (orders.Count == 0 || users.Count == 0)
+            {
+                return;
+            }
+
+            var random = new Random();
+            var reviewComments = new[]
+            {
+                "Comida excelente, muito saborosa!",
+                "Entrega rápida e comida quente.",
+                "Superou minhas expectativas!",
+                "Muito bom, recomendo!",
+                "Qualidade excepcional dos ingredientes.",
+                "Chef muito talentoso, pratos deliciosos.",
+                "Porções generosas e bem preparadas.",
+                "Atendimento nota 10!",
+                "Comida caseira de primeira qualidade.",
+                "Vou pedir novamente com certeza!"
+            };
+
+            foreach (var order in orders)
+            {
+                var customer = users[random.Next(users.Count)];
+                var review = new Review
+                {
+                    CustomerId = customer.Id,
+                    Rating = (ReviewRating)random.Next(1, 6),
+                    Comment = reviewComments[random.Next(reviewComments.Length)],
+                    CreatedAt = order.CreatedAt.AddHours(random.Next(1, 24))
+                };
+
+                var update = Builders<Order>.Update.Push(o => o.Reviews, review);
+                await _orderCollection.UpdateOneAsync(o => o.Id == order.Id, update);
+            }
+        }
+
+        public async Task SeedSpecialOffers()
+        {
+            var dishes = await _dishCollection.Find(d => d.SpecialOffer == null).ToListAsync();
+            var chefs = await _userCollection.Find(u => u.Type == "CHEF").ToListAsync();
+
+            if (dishes.Count == 0 || chefs.Count == 0)
+            {
+                return;
+            }
+
+            var random = new Random();
+            var specialOffers = new List<SpecialOffer>();
+
+            // Criar ofertas especiais para alguns pratos
+            foreach (var dish in dishes.Take(5)) // Criar ofertas para 5 pratos aleatórios
+            {
+                var chef = chefs[random.Next(chefs.Count)];
+                var discount = random.Next(10, 31); // Desconto entre 10% e 30%
+                var newPrice = Math.Round(dish.Price * (1 - discount / 100.0m), 2);
+
+                var specialOffer = new SpecialOffer
+                {
+                    ChefId = chef.Id,
+                    DishId = dish.Id,
+                    NewPrice = newPrice,
+                    ExpiresAt = DateTime.UtcNow.AddDays(random.Next(1, 8)) // Expira em 1-7 dias
+                };
+
+                // Salvar a oferta especial na collection SpecialOffer
+                await _specialOfferCollection.InsertOneAsync(specialOffer);
+
+                // Atualizar o prato com a referência da oferta especial
+                var update = Builders<Dish>.Update
+                    .Set(d => d.SpecialOffer, specialOffer)
+                    .Set(d => d.UpdatedAt, DateTime.UtcNow);
+
+                await _dishCollection.UpdateOneAsync(d => d.Id == dish.Id, update);
+            }
         }
     }
 }
