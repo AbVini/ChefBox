@@ -13,9 +13,9 @@ namespace ChefBox.Models
         public DayOfWeek DayOfWeek { get; set; }
 
         [BsonElement("openingTime")]
-        public TimeSpan OpeningTime { get; set; }
+        public TimeSpan? OpeningTime { get; set; }
 
         [BsonElement("closingTime")]
-        public TimeSpan ClosingTime { get; set; }
+        public TimeSpan? ClosingTime { get; set; }
     }
 }
