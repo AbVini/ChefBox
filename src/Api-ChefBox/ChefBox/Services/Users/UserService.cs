@@ -164,7 +164,6 @@ public class UserService
     {
         var userObjectId = ObjectId.Parse(chefId);
 
-        // Garante que cada item tenha um ID válido
         foreach (var dayItem in operatingHours)
         {
             if (string.IsNullOrWhiteSpace(dayItem.Id) || !ObjectId.TryParse(dayItem.Id, out _))
@@ -177,7 +176,6 @@ public class UserService
             .Eq(u => u.Id, userObjectId.ToString()) &
             Builders<User>.Filter.Eq(u => u.Type, "CHEF");
 
-        // Atualiza o status IsOpen
         var updateIsOpen = Builders<User>.Update
             .Set(u => u.IsOpen, isOpen)
             .Set(u => u.UpdatedAt, DateTime.UtcNow);
