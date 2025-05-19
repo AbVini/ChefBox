@@ -153,3 +153,31 @@ Lista de notificações e atualizações de pedidos para acompanhamento em tempo
 ![perfil](https://github.com/user-attachments/assets/55f51639-0adb-4be3-81d1-45af607136e8)
 
 Gerenciamento dos dados pessoais e configurações da conta do chef.
+
+## Mobile
+
+### 1. Login - Acesso ao sistema
+
+![Login](https://github.com/user-attachments/assets/615aca44-dddd-4952-a6e8-2b7229bf012f)
+
+### 2. Cadastro - Criação de conta para clientes
+
+![Cadastrar](https://github.com/user-attachments/assets/9616273d-02ce-4389-9032-caa0c748e5a9)
+
+### 3. Cardápio - Listagem de chefs
+
+![Cardapio](https://github.com/user-attachments/assets/700f437a-c977-4bdf-b1a0-07fab968fe9d)
+
+### 4. Cardápio - Listagem de pratos do chef
+
+![Pratos](https://github.com/user-attachments/assets/39a73b84-2669-4d25-879a-0c18638db3fc)
+
+### 5. Pedidos - Histórico de pedidos
+
+![Meus Pedidos](https://github.com/user-attachments/assets/4a802c7e-2fe0-481d-ab41-edfdedbffed9)
+
+### 6. Avaliação de pedido
+
+![Avaliacoes](https://github.com/user-attachments/assets/c94ca5d3-8bf8-4f28-b243-51a2d78fcaac)
+
+
