@@ -1,5 +1,4 @@
-import { Colors } from "@/app-example/constants/Colors";
-import { Stack } from "expo-router";
+import { Slot } from "expo-router";
 import React from "react";
 import {
   MD3LightTheme as DefaultTheme,
@@ -8,19 +7,25 @@ import {
 
 const theme = {
   ...DefaultTheme,
+  fonts: {
+    ...DefaultTheme.fonts,
+    bodyLarge: { ...DefaultTheme.fonts.bodyLarge, fontFamily: 'NotoSans-Regular' },
+    bodyMedium: { ...DefaultTheme.fonts.bodyMedium, fontFamily: 'NotoSans-Regular' },
+    bodySmall: { ...DefaultTheme.fonts.bodySmall, fontFamily: 'NotoSans-Regular' },
+    // Adicione outros estilos conforme necessário
+  },
   // Specify custom property
   myOwnProperty: true,
   // Specify custom property in nested object
   colors: {
     ...DefaultTheme.colors,
-    myOwnColor: Colors.light.text,
   },
 };
 
 export default function RootLayout() {
   return (
     <PaperProvider theme={theme}>
-      <Stack />
+      <Slot />
     </PaperProvider>
   );
 }
