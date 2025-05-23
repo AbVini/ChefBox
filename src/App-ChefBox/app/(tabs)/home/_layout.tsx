@@ -1,30 +1,199 @@
+import React from "react";
 import { useRouter } from "expo-router";
-import { Button, Text, View } from "react-native";
+import { ScrollView, View, Text, StyleSheet, TouchableOpacity, Image } from "react-native";
 import { useTheme } from "react-native-paper";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-
-
-const BOTTOM_APPBAR_HEIGHT = 80;
-const MEDIUM_FAB_HEIGHT = 56;
+import { colors, fontFamily } from "@/constants/Styles";
+import AppText from "@/components/AppText";
+import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 
 export default function Index() {
   const router = useRouter();
   const { bottom } = useSafeAreaInsets();
   const theme = useTheme();
 
+  // Dados simulados dos chefs (baseados na imagem)
+  const chefs = [
+    {
+      id: 1,
+      name: "Leonardo Cardoso",
+      initials: "LC",
+      specialty: "Brasileira",
+      dishOptions: 8,
+      description: "Chef especializado em culinária mineira contemporânea com mais de 15 anos de experiência. Formado pela Escola de Gastronomia...",
+      location: "BELO HORIZONTE",
+      backgroundColor: "#36bfec"
+    },
+    {
+      id: 2,
+      name: "Mariana Santos",
+      initials: "MS",
+      specialty: "Saudável",
+      dishOptions: 5,
+      description: "Chef especializada em culinária saudável e funcional. Apaixonada por criar pratos que combinam sabor e nutrição.",
+      location: "BELO HORIZONTE",
+      backgroundColor: "#f9a73e"
+    },
+    {
+      id: 3,
+      name: "Jorge Cavalcanti",
+      initials: "JC",
+      specialty: "Italiana",
+      dishOptions: 6,
+      description: "Trabalhou como chef auxiliar em uma renomada cozinha italiana...",
+      location: "BELO HORIZONTE",
+      backgroundColor: "#8a43c9"
+    }
+  ];
+
   return (
-    <View
-      style={{
-        flex: 1,
-        justifyContent: "center",
-        alignItems: "center",
-        backgroundColor: "#ffffff",
-      }}
-    >
-      <Text style={{ fontSize: 20, fontWeight: "bold", marginBottom: 20 }}>
-        Bem-vindo à Página Inicial!
-      </Text>
-      <Button title="Ir para a Página de Exemplo" onPress={() => router.push("/(tabs)/pedidos")} />
+    <View style={styles.container}>
+      <View style={styles.filterContainer}>
+        <MaterialCommunityIcons name="filter-variant" size={24} color="#666" />
+        <AppText style={styles.filterText}>Filtros</AppText>
+        <View style={styles.filterBadge}>
+          <AppText style={styles.filterBadgeText}>1</AppText>
+        </View>
+      </View>
+      
+      <ScrollView style={styles.scrollView}>
+        {chefs.map((chef) => (          <TouchableOpacity 
+            key={chef.id}
+            style={styles.chefCard}
+            onPress={() => router.push("/(tabs)/pedidos")}
+          >
+            <View style={styles.chefHeader}>
+              <View style={[styles.chefAvatar, { backgroundColor: chef.backgroundColor }]}>
+                <AppText style={styles.chefInitials}>{chef.initials}</AppText>
+              </View>
+              
+              <View style={styles.chefInfo}>
+                <AppText style={styles.chefName}>{chef.name}</AppText>
+                <View style={styles.specialtyContainer}>
+                  <AppText style={styles.specialtyText}>{chef.specialty}</AppText>
+                </View>
+                <AppText style={styles.dishOptions}>{chef.dishOptions} opções de pratos</AppText>
+              </View>
+            </View>
+            
+            <View style={styles.chefDescription}>
+              <AppText style={styles.descriptionText}>{chef.description}</AppText>
+              <AppText style={styles.locationText}>{chef.location}</AppText>
+            </View>
+          </TouchableOpacity>
+        ))}
+      </ScrollView>
     </View>
   );
 }
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: "#f5f5f5",
+  },
+  filterContainer: {
+    flexDirection: "row",
+    alignItems: "center",
+    padding: 16,
+    backgroundColor: "#fff",
+    borderBottomWidth: 1,
+    borderBottomColor: "#eee",
+  },
+  filterText: {
+    marginLeft: 8,
+    fontSize: 16,
+    color: "#333",
+    fontFamily: fontFamily.medium,
+  },
+  filterBadge: {
+    backgroundColor: colors.primary,
+    width: 20,
+    height: 20,
+    borderRadius: 10,
+    justifyContent: "center",
+    alignItems: "center",
+    marginLeft: 8,
+  },
+  filterBadgeText: {
+    color: "white",
+    fontSize: 12,
+    fontFamily: fontFamily.medium,
+  },
+  scrollView: {
+    flex: 1,
+  },
+  chefCard: {
+    backgroundColor: "#fff",
+    borderRadius: 8,
+    margin: 10,
+    padding: 16,
+    shadowColor: "#000",
+    shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 0.1,
+    shadowRadius: 2,
+    elevation: 2,
+  },
+  chefHeader: {
+    flexDirection: "row",
+    marginBottom: 12,
+  },
+  chefAvatar: {
+    width: 60,
+    height: 60,
+    borderRadius: 30,
+    justifyContent: "center",
+    alignItems: "center",
+    marginRight: 16,
+  },
+  chefInitials: {
+    color: "white",
+    fontSize: 24,
+    fontFamily: fontFamily.medium,
+  },
+  chefInfo: {
+    flex: 1,
+    justifyContent: "center",
+  },
+  chefName: {
+    fontSize: 18,
+    fontFamily: fontFamily.bold,
+    marginBottom: 4,
+    color: "#333",
+  },
+  specialtyContainer: {
+    backgroundColor: "#f0f0f0",
+    alignSelf: "flex-start",
+    paddingHorizontal: 10,
+    paddingVertical: 2,
+    borderRadius: 4,
+    marginBottom: 4,
+  },
+  specialtyText: {
+    fontSize: 12,
+    color: "#666",
+    fontFamily: fontFamily.regular,
+  },
+  dishOptions: {
+    fontSize: 12,
+    color: "#777",
+    fontFamily: fontFamily.regular,
+  },
+  chefDescription: {
+    borderTopWidth: 1,
+    borderTopColor: "#f0f0f0",
+    paddingTop: 12,
+  },
+  descriptionText: {
+    fontSize: 14,
+    color: "#555",
+    lineHeight: 20,
+    marginBottom: 8,
+    fontFamily: fontFamily.regular,
+  },
+  locationText: {
+    fontSize: 14,
+    color: "#555",
+    fontFamily: fontFamily.medium,
+  },
+});
