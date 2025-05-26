@@ -255,22 +255,31 @@ namespace ChefBox.Services
 
                 var pipeline = new[]
                 {
+                    new BsonDocument("$changeStream", new BsonDocument
+                    {
+                        { "fullDocument", "updateLookup" }
+                    }),
                     new BsonDocument("$match", new BsonDocument
                     {
-                        ["operationType"] = new BsonDocument("$in", new BsonArray { "insert", "update", "replace" })
+                        { "operationType", new BsonDocument("$in", new BsonArray { "insert", "update", "replace" }) }
+                    }),
+                    new BsonDocument("$project", new BsonDocument
+                    {
+                        { "_id", 1 },
+                        { "fullDocument", 1 },
+                        { "operationType", 1 },
+                        { "documentKey", 1 }
                     })
                 };
 
-                var options = new ChangeStreamOptions
-                {
-                    FullDocument = ChangeStreamFullDocumentOption.UpdateLookup
-                };
+                using var cursor = await _ordersCollection.AggregateAsync<ChangeStreamDocument<Order>>(
+                    pipeline,
+                    new AggregateOptions { AllowDiskUse = true },
+                    cancellationToken);
 
-                using var changeStream = await _ordersCollection.WatchAsync<ChangeStreamDocument<Order>>(pipeline, options, cancellationToken);
-
-                while (await changeStream.MoveNextAsync(cancellationToken) && !cancellationToken.IsCancellationRequested)
+                while (await cursor.MoveNextAsync(cancellationToken) && !cancellationToken.IsCancellationRequested)
                 {
-                    var batch = changeStream.Current;
+                    var batch = cursor.Current;
                     foreach (var change in batch)
                     {
                         try
