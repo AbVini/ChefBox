@@ -60,6 +60,11 @@ namespace ChefBox.Services
                     break;
 
                 case OrderStatus.REJECTED:
+                    await CreateAndSendNotification(
+                        order.Id,
+                        order.CustomerId,
+                        "Seu pedido foi rejeitado pelo chef",
+                        "order_update");
                     break;
                 //It is necessary to notify the customer that the order was rejected??
 
@@ -250,48 +255,42 @@ namespace ChefBox.Services
 
                 var pipeline = new[]
                 {
-                    new BsonDocument("$changeStream", new BsonDocument
-                    {
-                        { "fullDocument", "updateLookup" }
-                    }),
                     new BsonDocument("$match", new BsonDocument
                     {
-                        { "operationType", new BsonDocument
-                            {
-                                { "$in", new BsonArray { "insert", "update" } }
-                            }
-                        }
-                    }),
-                    new BsonDocument("$project", new BsonDocument
-                    {
-                        { "_id", 1 },
-                        { "fullDocument", 1 },
-                        { "ns", 1 },
-                        { "documentKey", 1 },
-                        { "operationType", 1 }
+                        ["operationType"] = new BsonDocument("$in", new BsonArray { "insert", "update", "replace" })
                     })
                 };
 
-                using var cursor = await _ordersCollection.AggregateAsync<ChangeStreamDocument<Order>>(
-                    pipeline,
-                    new AggregateOptions { AllowDiskUse = true },
-                    cancellationToken);
-
-                while (await cursor.MoveNextAsync(cancellationToken) && !cancellationToken.IsCancellationRequested)
+                var options = new ChangeStreamOptions
                 {
-                    var batch = cursor.Current;
+                    FullDocument = ChangeStreamFullDocumentOption.UpdateLookup
+                };
+
+                using var changeStream = await _ordersCollection.WatchAsync<ChangeStreamDocument<Order>>(pipeline, options, cancellationToken);
+
+                while (await changeStream.MoveNextAsync(cancellationToken) && !cancellationToken.IsCancellationRequested)
+                {
+                    var batch = changeStream.Current;
                     foreach (var change in batch)
                     {
-                        var order = change.FullDocument;
-                        if (order == null) continue;
+                        try
+                        {
+                            var order = change.FullDocument;
+                            if (order == null) continue;
 
-                        if (change.OperationType == ChangeStreamOperationType.Insert)
-                        {
-                            await NotifyChefAboutNewOrder(order);
+                            if (change.OperationType == ChangeStreamOperationType.Insert)
+                            {
+                                await NotifyChefAboutNewOrder(order);
+                            }
+                            else if (change.OperationType == ChangeStreamOperationType.Update ||
+                                    change.OperationType == ChangeStreamOperationType.Replace)
+                            {
+                                await HandleOrderStatusChange(order);
+                            }
                         }
-                        else if (change.OperationType == ChangeStreamOperationType.Update)
+                        catch (Exception ex)
                         {
-                            await HandleOrderStatusChange(order);
+                            Console.WriteLine($"Erro ao processar mudança individual: {ex.Message}");
                         }
                     }
                 }
