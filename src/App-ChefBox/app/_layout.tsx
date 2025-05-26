@@ -1,31 +1,30 @@
-import { Slot } from "expo-router";
-import React from "react";
-import {
-  MD3LightTheme as DefaultTheme,
-  Provider as PaperProvider
-} from 'react-native-paper';
+import { Stack } from "expo-router";
+import { SplashScreenController } from "../components/SplashScreenController";
+import { SessionProvider, useSession } from "../contexts/AuthContext";
 
-const theme = {
-  ...DefaultTheme,
-  fonts: {
-    ...DefaultTheme.fonts,
-    bodyLarge: { ...DefaultTheme.fonts.bodyLarge, fontFamily: 'NotoSans-Regular' },
-    bodyMedium: { ...DefaultTheme.fonts.bodyMedium, fontFamily: 'NotoSans-Regular' },
-    bodySmall: { ...DefaultTheme.fonts.bodySmall, fontFamily: 'NotoSans-Regular' },
-    // Adicione outros estilos conforme necessário
-  },
-  // Specify custom property
-  myOwnProperty: true,
-  // Specify custom property in nested object
-  colors: {
-    ...DefaultTheme.colors,
-  },
-};
-
-export default function RootLayout() {
+export default function Root() {
+  // Set up the auth context and render our layout inside of it.
   return (
-    <PaperProvider theme={theme}>
-      <Slot />
-    </PaperProvider>
+    <SessionProvider>
+      <SplashScreenController />
+      <RootNavigator />
+    </SessionProvider>
+  );
+}
+
+// Separate this into a new component so it can access the SessionProvider context later
+function RootNavigator() {
+  const { session } = useSession();
+
+  return (
+    <Stack>
+      <Stack.Protected guard={!!session}>
+        <Stack.Screen name="(app)" options={{ headerShown: false }} />
+      </Stack.Protected>
+
+      <Stack.Protected guard={!session}>
+        <Stack.Screen name="sign-in" options={{ headerShown: false }}/>
+      </Stack.Protected>
+    </Stack>
   );
 }
