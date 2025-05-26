@@ -267,7 +267,7 @@ namespace ChefBox.Services
                     {
                         { "_id", 1 },
                         { "fullDocument", 1 },
-                        { "operationType", 1 },
+                        { "ns", 1 },
                         { "documentKey", 1 }
                     })
                 };
