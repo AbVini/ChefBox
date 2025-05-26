@@ -6,7 +6,6 @@ import { useSession } from "@/contexts/AuthContext";
 import MaterialCommunityIcons from "@expo/vector-icons/MaterialCommunityIcons";
 import { Image } from "expo-image";
 import { StatusBar, View } from "react-native";
-import { Text } from "react-native-paper";
 
 export default function TabLayout() {
   const { signOut } = useSession();
@@ -39,21 +38,6 @@ export default function TabLayout() {
                 contentFit="contain"
                 style={{ width: 190, height: 90 }}
               />
-              <Text
-                onPress={() => {
-                  signOut();
-                  router.replace("/");
-                }}
-                style={{
-                  color: "#fff",
-                  fontSize: 16,
-                  textAlign: "center",
-                  position: "absolute",
-                  right: 0
-                }}
-              >
-                Sair
-              </Text>
             </View>
           ),
         }}
