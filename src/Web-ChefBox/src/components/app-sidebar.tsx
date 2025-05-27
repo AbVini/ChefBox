@@ -9,43 +9,44 @@ import {
   SidebarMenu,
   SidebarMenuItem,
 } from "@/components/ui/sidebar";
+import { Images } from "@/assets/index";
 
 const data = {
   navMain: [
     {
       title: "Dashboard",
       url: "/",
-      img: "../assets/dashboard",
+      img: "dashboard",
     },
     {
       title: "Pedidos",
       url: "/pedidos",
-      img: "../assets/pedidos",
+      img: "pedidos",
     },
     {
       title: "Pratos",
       url: "/pratos",
-      img: "../assets/pratos",
+      img: "pratos",
     },
     {
       title: "Cronograma",
       url: "/cronograma",
-      img: "../assets/cronograma",
+      img: "cronograma",
     },
     {
       title: "Ofertas",
       url: "/ofertas",
-      img: "../assets/ofertas",
+      img: "ofertas",
     },
     {
       title: "Pagamento",
       url: "/pagamento",
-      img: "../assets/cronograma",
+      img: "pagamento",
     },
     {
       title: "Avaliações",
       url: "/avaliacoes",
-      img: "../assets/avaliacoes",
+      img: "avaliacoes",
     },
   ],
 
@@ -53,12 +54,12 @@ const data = {
     {
       title: "Notificações",
       url: "/notificacoes",
-      img: "../assets/notificacoes",
+      img: "notificacoes",
     },
     {
       title: "Perfil",
       url: "/perfil",
-      img: "../assets/perfil",
+      img: "perfil",
     },
   ],
 };
@@ -70,8 +71,9 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
         <SidebarMenu>
           <SidebarMenuItem>
             <img
-              src={new URL("../assets/chefbox-logo.png", import.meta.url).href}
+              src={Images.chefboxLogo}
               className="h-13 mt-3 ml-8"
+              alt="ChefBox Logo"
             />
           </SidebarMenuItem>
         </SidebarMenu>

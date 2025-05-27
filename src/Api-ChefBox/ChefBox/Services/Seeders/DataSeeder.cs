@@ -496,14 +496,13 @@ namespace ChefBox.Services.Seeders
             var chefs = await _userCollection.Find(u => u.Type == "CHEF").ToListAsync();
             var dishes = await _dishCollection.Find(FilterDefinition<Dish>.Empty).ToListAsync();
 
-            if (users.Count == 0 || chefs.Count == 0 || dishes.Count == 0)
+            if (users.Count < 6 || chefs.Count < 3 || dishes.Count < 15)
             {
                 return;
             }
 
             var orders = new List<Order>
             {
-                // Pending Order
                 new Order
                 {
                     CustomerId = users[0].Id,
@@ -521,15 +520,14 @@ namespace ChefBox.Services.Seeders
                     CreatedAt = DateTime.UtcNow.AddMinutes(-120),
                     UpdatedAt = DateTime.UtcNow.AddMinutes(-120)
                 },
-                
-                // Accepted Order
+
                 new Order
                 {
                     CustomerId = users[1].Id,
                     CustomerName = users[1].Name,
                     CustomerAddress = users[1].Address,
                     OrderNumber = 2,
-                    ChefId = chefs[1].Id,
+                    ChefId = chefs.Count > 1 ? chefs[1].Id : chefs[0].Id,
                     Items = new List<OrderItem>
                     {
                         new OrderItem { DishId = dishes[2].Id, DishName = dishes[2].Name, Quantity = 1 },
@@ -540,15 +538,14 @@ namespace ChefBox.Services.Seeders
                     CreatedAt = DateTime.UtcNow.AddMinutes(-90),
                     UpdatedAt = DateTime.UtcNow.AddMinutes(-80)
                 },
-                
-                // Rejected Order
+
                 new Order
                 {
                     CustomerId = users[2].Id,
                     CustomerName = users[2].Name,
                     CustomerAddress = users[2].Address,
                     OrderNumber = 3,
-                    ChefId = chefs[2].Id,
+                    ChefId = chefs.Count > 2 ? chefs[2].Id : chefs[0].Id,
                     Items = new List<OrderItem>
                     {
                         new OrderItem { DishId = dishes[4].Id, DishName = dishes[4].Name, Quantity = 2 }
@@ -558,8 +555,7 @@ namespace ChefBox.Services.Seeders
                     CreatedAt = DateTime.UtcNow.AddMinutes(-75),
                     UpdatedAt = DateTime.UtcNow.AddMinutes(-70),
                 },
-                
-                // Out for Delivery Order
+
                 new Order
                 {
                     CustomerId = users[3].Id,
@@ -577,15 +573,14 @@ namespace ChefBox.Services.Seeders
                     CreatedAt = DateTime.UtcNow.AddMinutes(-60),
                     UpdatedAt = DateTime.UtcNow.AddMinutes(-30)
                 },
-                
-                // Delivered Order with Review
+
                 new Order
                 {
                     CustomerId = users[4].Id,
                     CustomerName = users[4].Name,
                     CustomerAddress = users[4].Address,
                     OrderNumber = 5,
-                    ChefId = chefs[1].Id,
+                    ChefId = chefs.Count > 1 ? chefs[1].Id : chefs[0].Id,
                     Items = new List<OrderItem>
                     {
                         new OrderItem { DishId = dishes[7].Id, DishName = dishes[7].Name, Quantity = 2 },
@@ -606,15 +601,14 @@ namespace ChefBox.Services.Seeders
                         }
                     }
                 },
-                
-                // Delivered Order with Average Review
+
                 new Order
                 {
                     CustomerId = users[5].Id,
                     CustomerName = users[5].Name,
                     CustomerAddress = users[5].Address,
                     OrderNumber = 6,
-                    ChefId = chefs[2].Id,
+                    ChefId = chefs.Count > 2 ? chefs[2].Id : chefs[0].Id,
                     Items = new List<OrderItem>
                     {
                         new OrderItem { DishId = dishes[9].Id, DishName = dishes[9].Name, Quantity = 1 },
@@ -635,8 +629,7 @@ namespace ChefBox.Services.Seeders
                         }
                     }
                 },
-                
-                // Order with Special Offer Item
+
                 new Order
                 {
                     CustomerId = users[0].Id,
@@ -646,9 +639,9 @@ namespace ChefBox.Services.Seeders
                     ChefId = chefs[0].Id,
                     Items = new List<OrderItem>
                     {
-                        new OrderItem { DishId = dishes[14].Id, DishName = dishes[14].Name, Quantity = 2 }
+                        new OrderItem { DishId = dishes[11].Id, DishName = dishes[11].Name, Quantity = 2 }
                     },
-                    TotalPrice = 49.98m, // Calculated based on special offer price
+                    TotalPrice = 49.98m,
                     Status = OrderStatus.ACCEPTED,
                     CreatedAt = DateTime.UtcNow.AddHours(-1),
                     UpdatedAt = DateTime.UtcNow.AddMinutes(-50)

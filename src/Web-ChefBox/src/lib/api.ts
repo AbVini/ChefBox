@@ -1,7 +1,8 @@
 import axios from "axios";
 
 const api = axios.create({
-  baseURL: "http://localhost:5237/api", // URL base do backend local
+  baseURL:
+    "https://chefbox-api-dotnet-hgekdketbqdrevbg.eastus-01.azurewebsites.net/api", // URL base do backend local
   timeout: 5000, // Tempo limite para requisições (opcional)
   headers: {
     "Content-Type": "application/json",
@@ -31,5 +32,6 @@ api.interceptors.response.use(
       window.location.href = "/login"; // Use o redirecionamento global
     }
     return Promise.reject(error);
-  }
+  },
 );
+
