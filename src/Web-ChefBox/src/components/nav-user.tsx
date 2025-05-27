@@ -11,7 +11,8 @@ import {
 import { useSidebar } from "@/components/ui/sidebar";
 import { useNotifications } from "@/context/NotificationContext";
 import { useAuthContext } from "@/context/AuthContext";
-import NotificacoesWhite from "@/assets/notificacoes-white.png";
+import { Image } from "@/components/ui/image";
+import { Images } from "@/assets/index";
 
 export function NavUser({
   user,
@@ -40,7 +41,7 @@ export function NavUser({
         className="relative flex items-center justify-center w-14 h-14 rounded-full bg-[#DD2628] cursor-pointer"
         onClick={() => navigate("/notificacoes")}
       >
-        <img src={NotificacoesWhite} alt="Notificações" className="w-7 h-7" />
+        <Image src={Images.notificacoesWhite} alt="Notificações" className="w-7 h-7" />
         {unreadCount > 0 && (
           <div className="absolute -top-1 -right-1 rounded-full bg-[#FBB040] text-white text-sm w-7 h-7 flex items-center justify-center font-bold">
             {unreadCount > 99 ? "99+" : unreadCount}

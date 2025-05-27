@@ -7,6 +7,7 @@ import {
   SidebarMenuItem,
 } from "@/components/ui/sidebar";
 import { useLocation, useNavigate } from "react-router";
+import { getNavIcon } from "@/assets/index";
 
 export function NavMain({
   items,
@@ -40,14 +41,7 @@ export function NavMain({
                 onClick={() => navigate(item.url)}
               >
                 <img
-                  src={
-                    new URL(
-                      item.img +
-                        (location.pathname === item.url ? "-active" : "") +
-                        ".png",
-                      import.meta.url,
-                    ).href
-                  }
+                  src={getNavIcon(item.img, location.pathname === item.url)}
                   className="w-6 mr-2"
                 />
                 <span className="text-sm font-semibold">{item.title}</span>

@@ -38,7 +38,6 @@ builder.Services.AddSingleton(sp =>
     return database.GetCollection<Order>("Order");
 });
 
-builder.Services.AddSingleton<VersaoService>();
 builder.Services.AddSingleton<UserService>();
 builder.Services.AddSingleton<AuthService>();
 builder.Services.AddSingleton<JwtService>();

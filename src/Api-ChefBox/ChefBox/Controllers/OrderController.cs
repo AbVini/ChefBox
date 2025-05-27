@@ -35,7 +35,6 @@ namespace ChefBox.Controllers
             return Ok(result.Data);
         }
 
-
         [HttpPost("{orderId}/review")]
         public async Task<IActionResult> AddReview(string orderId, [FromBody] Review review)
         {
@@ -145,14 +144,36 @@ namespace ChefBox.Controllers
         }
 
         /// <summary>
-        /// Retorna todos os pedidos do cliente autenticado.
+        /// Retorna todos os pedidos baseado no role do usuário.
+        /// CUSTOMER: retorna pedidos onde customerId = userId
+        /// CHEF: retorna pedidos onde chefId = userId
         /// </summary>
         [HttpGet]
         public async Task<IActionResult> GetAllOrders([FromQuery] OrderStatus? status)
         {
-            var customerId = UserClaims.Id(User);
+            var userId = UserClaims.Id(User);
+            var userRole = UserClaims.Role(User);
 
-            var result = await _orderService.GetAllOrders(customerId, status);
+            if (string.IsNullOrEmpty(userId))
+                return Unauthorized("Usuário não autenticado.");
+
+            ServiceResult<List<Order>> result;
+
+            if (userRole == "CHEF")
+            {
+                // Para CHEF: buscar pedidos onde chefId = userId
+                result = await _orderService.GetOrdersByChef(userId, status);
+            }
+            else if (userRole == "CUSTOMER")
+            {
+                // Para CUSTOMER: buscar pedidos onde customerId = userId
+                result = await _orderService.GetAllOrders(userId, status);
+            }
+            else
+            {
+                return BadRequest("Role de usuário não reconhecido.");
+            }
+
             if (!result.Success)
                 return NotFound(result.Message);
 
