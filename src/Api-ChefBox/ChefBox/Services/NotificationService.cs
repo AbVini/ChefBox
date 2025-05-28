@@ -60,6 +60,11 @@ namespace ChefBox.Services
                     break;
 
                 case OrderStatus.REJECTED:
+                    await CreateAndSendNotification(
+                        order.Id,
+                        order.CustomerId,
+                        "Seu pedido foi rejeitado pelo chef",
+                        "order_update");
                     break;
                 //It is necessary to notify the customer that the order was rejected??
 
@@ -256,19 +261,14 @@ namespace ChefBox.Services
                     }),
                     new BsonDocument("$match", new BsonDocument
                     {
-                        { "operationType", new BsonDocument
-                            {
-                                { "$in", new BsonArray { "insert", "update" } }
-                            }
-                        }
+                        { "operationType", new BsonDocument("$in", new BsonArray { "insert", "update", "replace" }) }
                     }),
                     new BsonDocument("$project", new BsonDocument
                     {
                         { "_id", 1 },
                         { "fullDocument", 1 },
                         { "ns", 1 },
-                        { "documentKey", 1 },
-                        { "operationType", 1 }
+                        { "documentKey", 1 }
                     })
                 };
 
@@ -282,16 +282,24 @@ namespace ChefBox.Services
                     var batch = cursor.Current;
                     foreach (var change in batch)
                     {
-                        var order = change.FullDocument;
-                        if (order == null) continue;
+                        try
+                        {
+                            var order = change.FullDocument;
+                            if (order == null) continue;
 
-                        if (change.OperationType == ChangeStreamOperationType.Insert)
-                        {
-                            await NotifyChefAboutNewOrder(order);
+                            if (change.OperationType == ChangeStreamOperationType.Insert)
+                            {
+                                await NotifyChefAboutNewOrder(order);
+                            }
+                            else if (change.OperationType == ChangeStreamOperationType.Update ||
+                                    change.OperationType == ChangeStreamOperationType.Replace)
+                            {
+                                await HandleOrderStatusChange(order);
+                            }
                         }
-                        else if (change.OperationType == ChangeStreamOperationType.Update)
+                        catch (Exception ex)
                         {
-                            await HandleOrderStatusChange(order);
+                            Console.WriteLine($"Erro ao processar mudança individual: {ex.Message}");
                         }
                     }
                 }

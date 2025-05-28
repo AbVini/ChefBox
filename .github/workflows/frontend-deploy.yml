@@ -1,5 +1,4 @@
 name: Frontend CI/CD
-
 on:
   push:
     branches:
@@ -9,8 +8,9 @@ on:
       - ".github/workflows/frontend-deploy.yml"
 
 jobs:
-  build:
+  build-and-deploy:
     runs-on: ubuntu-latest
+    environment: production
     steps:
       - uses: actions/checkout@v4
 
@@ -20,36 +20,19 @@ jobs:
           node-version: "20.x"
 
       - name: Install dependencies
-        run: npm ci
+        run: npm ci --legacy-peer-deps
         working-directory: src/Web-ChefBox
 
       - name: Build
         run: npm run build
         working-directory: src/Web-ChefBox
 
-      - name: Upload build artifacts
-        uses: actions/upload-artifact@v4
-        with:
-          name: web-build
-          path: src/Web-ChefBox/dist
-          retention-days: 1
-
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    environment: production
-    steps:
-      - name: Download build artifacts
-        uses: actions/download-artifact@v4
-        with:
-          name: web-build
-          path: dist
-
       - name: Deploy to Azure Static Web Apps
         uses: azure/static-web-apps-deploy@v1
         with:
           azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
           repo_token: ${{ secrets.GITHUB_TOKEN }}
-          app_location: "dist"
+          action: "upload"
+          app_location: "src/Web-ChefBox"
+          output_location: "dist"
           api_location: ""
-          output_location: ""

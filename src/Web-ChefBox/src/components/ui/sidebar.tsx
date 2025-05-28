@@ -4,9 +4,10 @@ import * as React from "react";
 import { Slot } from "@radix-ui/react-slot";
 import { VariantProps, cva } from "class-variance-authority";
 import { PanelLeftIcon } from "lucide-react";
-import MotoMenu from "@/assets/moto-menu.png";
+import { Images } from "@/assets/index";
 
 import { useIsMobile } from "@/hooks/use-mobile";
+import { Image } from "@/components/ui/image";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -179,7 +180,7 @@ function Sidebar({
         {children}
         <div className="mt-auto w-full flex justify-center pb-0 pt-2">
           <img
-            src={MotoMenu}
+            src={Images.motoMenu}
             alt="Entregador"
             className="w-40 md:w-52"
             style={{ objectFit: "contain" }}
@@ -212,7 +213,7 @@ function Sidebar({
             {children}
             <div className="mt-auto w-full flex justify-center pb-0 pt-2">
               <img
-                src={MotoMenu}
+                src={Images.motoMenu}
                 alt="Entregador"
                 className="w-40 md:w-52"
                 style={{ objectFit: "contain" }}
@@ -267,12 +268,7 @@ function Sidebar({
         >
           {children}
           <div className="mt-auto w-full flex justify-center pb-0 pt-2">
-            <img
-              src={MotoMenu}
-              alt="Entregador"
-              className="w-40 md:w-80"
-              style={{ objectFit: "contain" }}
-            />
+            <Image src={Images.motoMenu} alt="Entregador" className="w-40 md:w-80" />
           </div>
         </div>
       </div>

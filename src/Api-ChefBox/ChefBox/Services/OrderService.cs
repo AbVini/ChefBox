@@ -330,6 +330,28 @@ public class OrderService
         return new ServiceResult<Order>().SetSuccess(order);
     }
 
+    public async Task<ServiceResult<List<Order>>> GetOrdersByChef(string chefId, OrderStatus? status = null)
+    {
+        var result = new ServiceResult<List<Order>>();
+
+        var filterBuilder = Builders<Order>.Filter;
+        var filters = new List<FilterDefinition<Order>>
+    {
+        filterBuilder.Eq(o => o.ChefId, chefId)
+    };
+
+        if (status.HasValue)
+            filters.Add(filterBuilder.Eq(o => o.Status, status.Value));
+
+        var filter = filters.Count > 0 ? filterBuilder.And(filters) : filterBuilder.Empty;
+
+        var orders = await _ordersCollection.Find(filter).ToListAsync();
+        if (!orders.Any())
+            return result.SetError("Nenhum pedido encontrado para este chef.");
+
+        return result.SetSuccess(orders);
+    }
+
 }
 
 

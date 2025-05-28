@@ -1,16 +1,12 @@
-import React from "react";
-import { useRouter } from "expo-router";
-import { ScrollView, View, Text, StyleSheet, TouchableOpacity, Image } from "react-native";
-import { useTheme } from "react-native-paper";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { colors, fontFamily } from "@/constants/Styles";
 import AppText from "@/components/AppText";
-import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
+import { colors, fontFamily } from "@/constants/Styles";
+import MaterialCommunityIcons from "@expo/vector-icons/MaterialCommunityIcons";
+import { useRouter } from "expo-router";
+import React from "react";
+import { ScrollView, StyleSheet, TouchableOpacity, View } from "react-native";
 
 export default function Index() {
   const router = useRouter();
-  const { bottom } = useSafeAreaInsets();
-  const theme = useTheme();
 
   // Dados simulados dos chefs (baseados na imagem)
   const chefs = [
@@ -20,9 +16,10 @@ export default function Index() {
       initials: "LC",
       specialty: "Brasileira",
       dishOptions: 8,
-      description: "Chef especializado em culinária mineira contemporânea com mais de 15 anos de experiência. Formado pela Escola de Gastronomia...",
+      description:
+        "Chef especializado em culinária mineira contemporânea com mais de 15 anos de experiência. Formado pela Escola de Gastronomia...",
       location: "BELO HORIZONTE",
-      backgroundColor: "#36bfec"
+      backgroundColor: "#36bfec",
     },
     {
       id: 2,
@@ -30,9 +27,10 @@ export default function Index() {
       initials: "MS",
       specialty: "Saudável",
       dishOptions: 5,
-      description: "Chef especializada em culinária saudável e funcional. Apaixonada por criar pratos que combinam sabor e nutrição.",
+      description:
+        "Chef especializada em culinária saudável e funcional. Apaixonada por criar pratos que combinam sabor e nutrição.",
       location: "BELO HORIZONTE",
-      backgroundColor: "#f9a73e"
+      backgroundColor: "#f9a73e",
     },
     {
       id: 3,
@@ -40,10 +38,11 @@ export default function Index() {
       initials: "JC",
       specialty: "Italiana",
       dishOptions: 6,
-      description: "Trabalhou como chef auxiliar em uma renomada cozinha italiana...",
+      description:
+        "Trabalhou como chef auxiliar em uma renomada cozinha italiana...",
       location: "BELO HORIZONTE",
-      backgroundColor: "#8a43c9"
-    }
+      backgroundColor: "#8a43c9",
+    },
   ];
 
   return (
@@ -57,30 +56,43 @@ export default function Index() {
       </View>
 
       <ScrollView style={styles.scrollView}>
-        {chefs.map((chef) => (<TouchableOpacity
-          key={chef.id}
-          style={styles.chefCard}
-          onPress={() => router.push("/criarPedido")}
-        >
-          <View style={styles.chefHeader}>
-            <View style={[styles.chefAvatar, { backgroundColor: chef.backgroundColor }]}>
-              <AppText style={styles.chefInitials}>{chef.initials}</AppText>
-            </View>
+        {chefs.map((chef) => (
+          <React.Fragment key={chef.id}>
+            <TouchableOpacity
+              style={styles.chefCard}
+              onPress={() => router.replace("(tabs)/pedidos")}
+            >
+              <View style={styles.chefHeader}>
+                <View
+                  style={[
+                    styles.chefAvatar,
+                    { backgroundColor: chef.backgroundColor },
+                  ]}
+                >
+                  <AppText style={styles.chefInitials}>{chef.initials}</AppText>
+                </View>
 
-            <View style={styles.chefInfo}>
-              <AppText style={styles.chefName}>{chef.name}</AppText>
-              <View style={styles.specialtyContainer}>
-                <AppText style={styles.specialtyText}>{chef.specialty}</AppText>
+                <View style={styles.chefInfo}>
+                  <AppText style={styles.chefName}>{chef.name}</AppText>
+                  <View style={styles.specialtyContainer}>
+                    <AppText style={styles.specialtyText}>
+                      {chef.specialty}
+                    </AppText>
+                  </View>
+                  <AppText style={styles.dishOptions}>
+                    {chef.dishOptions} opções de pratos
+                  </AppText>
+                </View>
               </View>
-              <AppText style={styles.dishOptions}>{chef.dishOptions} opções de pratos</AppText>
-            </View>
-          </View>
 
-          <View style={styles.chefDescription}>
-            <AppText style={styles.descriptionText}>{chef.description}</AppText>
-            <AppText style={styles.locationText}>{chef.location}</AppText>
-          </View>
-        </TouchableOpacity>
+              <View style={styles.chefDescription}>
+                <AppText style={styles.descriptionText}>
+                  {chef.description}
+                </AppText>
+                <AppText style={styles.locationText}>{chef.location}</AppText>
+              </View>
+            </TouchableOpacity>
+          </React.Fragment>
         ))}
       </ScrollView>
     </View>
