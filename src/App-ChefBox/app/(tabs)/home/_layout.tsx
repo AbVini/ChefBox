@@ -55,32 +55,32 @@ export default function Index() {
           <AppText style={styles.filterBadgeText}>1</AppText>
         </View>
       </View>
-      
+
       <ScrollView style={styles.scrollView}>
-        {chefs.map((chef) => (          <TouchableOpacity 
-            key={chef.id}
-            style={styles.chefCard}
-            onPress={() => router.push("/(tabs)/pedidos")}
-          >
-            <View style={styles.chefHeader}>
-              <View style={[styles.chefAvatar, { backgroundColor: chef.backgroundColor }]}>
-                <AppText style={styles.chefInitials}>{chef.initials}</AppText>
-              </View>
-              
-              <View style={styles.chefInfo}>
-                <AppText style={styles.chefName}>{chef.name}</AppText>
-                <View style={styles.specialtyContainer}>
-                  <AppText style={styles.specialtyText}>{chef.specialty}</AppText>
-                </View>
-                <AppText style={styles.dishOptions}>{chef.dishOptions} opções de pratos</AppText>
-              </View>
+        {chefs.map((chef) => (<TouchableOpacity
+          key={chef.id}
+          style={styles.chefCard}
+          onPress={() => router.push("/criarPedido")}
+        >
+          <View style={styles.chefHeader}>
+            <View style={[styles.chefAvatar, { backgroundColor: chef.backgroundColor }]}>
+              <AppText style={styles.chefInitials}>{chef.initials}</AppText>
             </View>
-            
-            <View style={styles.chefDescription}>
-              <AppText style={styles.descriptionText}>{chef.description}</AppText>
-              <AppText style={styles.locationText}>{chef.location}</AppText>
+
+            <View style={styles.chefInfo}>
+              <AppText style={styles.chefName}>{chef.name}</AppText>
+              <View style={styles.specialtyContainer}>
+                <AppText style={styles.specialtyText}>{chef.specialty}</AppText>
+              </View>
+              <AppText style={styles.dishOptions}>{chef.dishOptions} opções de pratos</AppText>
             </View>
-          </TouchableOpacity>
+          </View>
+
+          <View style={styles.chefDescription}>
+            <AppText style={styles.descriptionText}>{chef.description}</AppText>
+            <AppText style={styles.locationText}>{chef.location}</AppText>
+          </View>
+        </TouchableOpacity>
         ))}
       </ScrollView>
     </View>
