@@ -9,8 +9,9 @@ import { Button, HelperText, TextInput } from "react-native-paper";
 import { useSession } from "../contexts/AuthContext";
 
 export default function SignIn() {
-  const { signIn, isLoading } = useSession();
+  const { signIn } = useSession();
   const router = useRouter();
+  const [isLoading, setIsLoading] = useState(false);
 
   const {
     control,
@@ -24,15 +25,17 @@ export default function SignIn() {
   });
 
   const [errorMessage, setErrorMessage] = useState("");
-
   const onSubmit = async (dto: { email: string; password: string }) => {
     setErrorMessage("");
+    setIsLoading(true);
 
     try {
       await signIn(dto);
       router.replace("/");
     } catch (err) {
       setErrorMessage(err as string);
+    } finally {
+      setIsLoading(false);
     }
   };
 
@@ -63,6 +66,7 @@ export default function SignIn() {
           Acessar
         </Text>
       </View>
+
       <Controller
         control={control}
         rules={{
@@ -81,13 +85,15 @@ export default function SignIn() {
             value={value}
           />
         )}
-        name="email"      />
+        name="email"
+      />
       {errors.email && (
         <HelperText type="error" visible={true}>
           {errors.email?.type === "required" && "E-mail é obrigatório."}
           {errors.email?.type === "pattern" && "Formato de e-mail inválido."}
         </HelperText>
       )}
+
       <Controller
         control={control}
         rules={{
@@ -105,7 +111,9 @@ export default function SignIn() {
             secureTextEntry={true}
           />
         )}
-        name="password"      />
+        name="password"
+      />
+
       {errors.password && (
         <HelperText type="error" visible={true}>
           {errors.password?.type === "required" && "Senha é obrigatória."}
@@ -113,9 +121,10 @@ export default function SignIn() {
             "Senha deve ter pelo menos 8 caracteres."}
           {errors.password?.type === "maxLength" &&
             "Senha deve ter no máximo 48 caracteres."}
-        </HelperText>      )}
-      
-      {errorMessage && !isLoading && (
+        </HelperText>
+      )}
+
+      {!!errorMessage && !isLoading && (
         <HelperText type="error" visible={true}>
           {errorMessage}
         </HelperText>
@@ -131,6 +140,17 @@ export default function SignIn() {
         }}
       >
         Entrar
+      </Button>
+
+      <Button
+        onPress={() => router.push("/sign-up")}
+        mode="text"
+        textColor={colors.primary}
+        style={{
+          marginTop: 8,
+        }}
+      >
+        Não tem uma conta? Cadastre-se
       </Button>
     </View>
   );

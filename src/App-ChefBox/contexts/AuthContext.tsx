@@ -1,17 +1,17 @@
-import { authService, LoginDto } from "@/services/auth";
-import { createContext, use, useState, type PropsWithChildren } from "react";
+import { authService, LoginDto, RegisterDto } from "@/services/auth";
+import { createContext, use, type PropsWithChildren } from "react";
 import { useStorageState } from "../utils/useStorageState";
 
 const AuthContext = createContext<{
   signIn: (dto: LoginDto) => Promise<boolean>;
+  signUp: (dto: RegisterDto) => Promise<boolean>;
   signOut: () => void;
   session?: string | null;
-  isLoading: boolean;
 }>({
   signIn: () => Promise.resolve(false),
+  signUp: () => Promise.resolve(false),
   signOut: () => null,
   session: null,
-  isLoading: false,
 });
 
 // This hook can be used to access the user info.
@@ -25,11 +25,8 @@ export function useSession() {
 }
 
 export function SessionProvider({ children }: PropsWithChildren) {
-  const [[isStorageLoading, session], setSession] = useStorageState("jwt");
-  const [isLoading, setIsLoading] = useState(false);
-
+  const [[, session], setSession] = useStorageState("jwt");
   const signIn = async (dto: LoginDto) => {
-    setIsLoading(true);
     try {
       const result = await authService().login(dto);
       setSession(result.data.token);
@@ -50,19 +47,38 @@ export function SessionProvider({ children }: PropsWithChildren) {
       } else {
         throw "Não foi possível acessar.";
       }
-    } finally {
-      setIsLoading(false);
     }
   };
-  return (
+  
+  const signUp = async (dto: RegisterDto) => {
+    try {
+      const result = await authService().register(dto);
+      setSession(result.data.token);
+
+      return true;
+    } catch (err) {
+      const e = err as {
+        status: number;
+        response: { data: { message: string } };
+      };
+
+      if (e.status === 400) {
+        throw "Dados inválidos. Verifique as informações inseridas.";
+      } else if (e.status === 409) {
+        throw "E-mail já está em uso.";
+      } else {
+        throw "Não foi possível criar a conta.";
+      }
+    }
+  };  return (
     <AuthContext
       value={{
         signIn,
+        signUp,
         signOut: () => {
           setSession(null);
         },
         session,
-        isLoading: isLoading || isStorageLoading,
       }}
     >
       {children}

@@ -29,7 +29,7 @@ export const authService = () => ({
     return api.post<LoginResult>("/auth/login", dto);
   },
   register: (dto: RegisterDto) => {
-    return api.post<LoginResult>("/user", dto);
+    return api.post<LoginResult>("/user/chef", dto);
   },
   updateUser: (dto: UpdateUserDto, id: string) => {
     return api.put(`/user/${id}`, dto);
