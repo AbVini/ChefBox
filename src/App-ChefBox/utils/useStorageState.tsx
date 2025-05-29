@@ -16,6 +16,27 @@ function useAsyncState<T>(
   ) as UseStateHook<T>;
 }
 
+export async function getStorageItemAsync(key: string): Promise<string | null> {
+  if (Platform.OS === "web") {
+    try {
+      if (typeof localStorage !== "undefined") {
+        return localStorage.getItem(key);
+      }
+      return null;
+    } catch (e) {
+      console.error("Local storage is unavailable:", e);
+      return null;
+    }
+  } else {
+    try {
+      return await SecureStore.getItemAsync(key);
+    } catch (e) {
+      console.error("SecureStore is unavailable:", e);
+      return null;
+    }
+  }
+}
+
 export async function setStorageItemAsync(key: string, value: string | null) {
   if (Platform.OS === "web") {
     try {
@@ -36,10 +57,27 @@ export async function setStorageItemAsync(key: string, value: string | null) {
   }
 }
 
+export async function deleteStorageItemAsync(key: string): Promise<void> {
+  if (Platform.OS === "web") {
+    try {
+      if (typeof localStorage !== "undefined") {
+        localStorage.removeItem(key);
+      }
+    } catch (e) {
+      console.error("Local storage is unavailable:", e);
+    }
+  } else {
+    try {
+      await SecureStore.deleteItemAsync(key);
+    } catch (e) {
+      console.error("SecureStore is unavailable:", e);
+    }
+  }
+}
+
 export function useStorageState(key: string): UseStateHook<string> {
   // Public
   const [state, setState] = useAsyncState<string>();
-
   // Get
   useEffect(() => {
     if (Platform.OS === "web") {
@@ -55,7 +93,7 @@ export function useStorageState(key: string): UseStateHook<string> {
         setState(value);
       });
     }
-  }, [key]);
+  }, [key, setState]);
 
   // Set
   const setValue = useCallback(
@@ -63,7 +101,7 @@ export function useStorageState(key: string): UseStateHook<string> {
       setState(value);
       setStorageItemAsync(key, value);
     },
-    [key]
+    [key, setState]
   );
 
   return [state, setValue];
