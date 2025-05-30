@@ -299,9 +299,9 @@ public class OrderService
         return result.SetSuccess(true);
     }
 
-    public async Task<ServiceResult<List<Order>>> GetAllOrders(string? customerId = null, OrderStatus? status = null)
+    public async Task<ServiceResult<List<CustomerOrderDto>>> GetAllOrders(string? customerId = null, OrderStatus? status = null)
     {
-        var result = new ServiceResult<List<Order>>();
+        var result = new ServiceResult<List<CustomerOrderDto>>();
 
         var filterBuilder = Builders<Order>.Filter;
         var filters = new List<FilterDefinition<Order>>();
@@ -318,7 +318,37 @@ public class OrderService
         if (!orders.Any())
             return result.SetError("Nenhum pedido encontrado.");
 
-        return result.SetSuccess(orders);
+        var chefIds = orders.Select(o => o.ChefId).Distinct().ToList();
+        
+        var chefs = await _userCollection.Find(u => chefIds.Contains(u.Id)).ToListAsync();
+        var chefDict = chefs.ToDictionary(c => c.Id, c => c);
+
+        var customerOrders = orders.Select(order => 
+        {
+            var chef = chefDict.GetValueOrDefault(order.ChefId);
+            
+            return new CustomerOrderDto
+            {
+                Id = order.Id,
+                OrderNumber = order.OrderNumber,
+                ChefId = order.ChefId,
+                ChefName = chef?.Name ?? "Chef não encontrado",
+                ChefInitials = chef?.Initials ?? string.Empty,
+                CustomerName = order.CustomerName,
+                Items = order.Items.Select(item => new OrderItemDto
+                {
+                    DishId = item.DishId,
+                    Quantity = item.Quantity,
+                    DishName = item.DishName
+                }).ToList(),
+                TotalPrice = order.TotalPrice,
+                Status = order.Status,
+                CreatedAt = order.CreatedAt,
+                UpdatedAt = order.UpdatedAt
+            };
+        }).ToList();
+
+        return result.SetSuccess(customerOrders);
     }
 
     private async Task<ServiceResult<Order>> GetValidatedOrder(string orderId)
