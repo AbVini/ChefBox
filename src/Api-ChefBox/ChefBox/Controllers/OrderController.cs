@@ -49,12 +49,11 @@ namespace ChefBox.Controllers
             return Ok(result.Data);
         }
 
-        [HttpGet("chef/reviews")]
-        public async Task<IActionResult> GetReviewsByChef()
+        [HttpGet("chef/reviews/{chefId}")]
+        public async Task<IActionResult> GetReviewsByChef([FromRoute]string chefId)
         {
-            var chefId = UserClaims.Id(User);
             if (string.IsNullOrEmpty(chefId))
-                return Unauthorized("Usuário não autenticado.");
+                return BadRequest("Usuário não pode ser nulo ou vazio.");
 
             var result = await _orderService.GetReviewsByChef(chefId);
             if (!result.Success)
