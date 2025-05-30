@@ -1,9 +1,27 @@
-import { View, Text, Button } from "react-native";
-import { useRouter } from "expo-router";
 import { fontFamily } from "@/constants/Styles";
+import { useChefMenuContext } from "@/contexts/MenuChefContext";
+import { useRouter } from "expo-router";
+import { Alert, Button, Text, View } from "react-native";
 
 export default function ExamplePage() {
   const router = useRouter();
+  const { fetchChefMenu,fetchReviews } = useChefMenuContext();
+
+  const handleGoToCreateOrder = async () => {
+    try {
+      // Navega primeiro
+      router.push("/criarPedido");
+      
+      // Depois busca os dados do chef
+      fetchChefMenu("68102a37060482cb0f7257dd");
+      fetchReviews("68102a37060482cb0f7257dd");
+      
+      console.log("Menu do chef carregado com sucesso!");
+    } catch (error) {
+      console.error("Erro ao carregar menu do chef:", error);
+      Alert.alert("Erro", "Não foi possível carregar o menu do chef");
+    }
+  };
 
   return (
     <View
@@ -18,8 +36,7 @@ export default function ExamplePage() {
         Esta é a Página de Exemplo!
       </Text>
       <Button title="Voltar para a Página Inicial" onPress={() => router.push("/(tabs)/home")} />
-      <Button title="ir para tela de pratos" onPress={() => router.push("/criarPedido/create")} />
-      
+      <Button title="ir para tela de pratos" onPress={handleGoToCreateOrder} />
     </View>
   );
 }
