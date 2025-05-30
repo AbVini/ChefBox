@@ -1,47 +1,23 @@
-import { useSession } from "@/contexts/AuthContext";
-import { useRouter } from "expo-router";
+import { Stack } from "expo-router";
 import React from "react";
-import { StyleSheet, View } from "react-native";
-import { Button, Text } from "react-native-paper";
 
 export default function PerfilLayout() {
-  const { signOut } = useSession();
-  const router = useRouter();
-
   return (
-    <View style={styles.container}>
-      <Text style={styles.title}>Perfil do Usuário</Text>
-      <Text style={styles.subtitle}>Bem-vindo ao seu perfil!</Text>
-      <Button
-        onPress={() => {
-          signOut();
-          router.replace("/");
+    <Stack>
+      <Stack.Screen
+        name="index"
+        options={{
+          title: "Perfil do Usuário",
+          headerShown: false,
         }}
-        mode="outlined"
-        style={{
-          marginTop: 10,
+      />
+      <Stack.Screen
+        name="editar"
+        options={{
+          title: "Editar Perfil",
+          presentation: "modal",
         }}
-      >
-        Sair do Perfil
-      </Button>
-    </View>
+      />
+    </Stack>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: "#fff",
-    padding: 24,
-    width: "100%",
-  },
-  title: {
-    fontSize: 28,
-    fontWeight: "bold",
-    marginBottom: 16,
-  },
-  subtitle: {
-    fontSize: 18,
-    marginBottom: 24,
-  },
-});

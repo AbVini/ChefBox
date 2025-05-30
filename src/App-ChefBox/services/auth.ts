@@ -20,6 +20,14 @@ export interface UpdateUserDto {
   address?: string;
 }
 
+export interface User {
+  id: string;
+  name: string;
+  email: string;
+  address?: string;
+  about?: string;
+}
+
 export interface LoginResult {
   token: string;
 }
@@ -33,5 +41,8 @@ export const authService = () => ({
   },
   updateUser: (dto: UpdateUserDto, id: string) => {
     return api.put(`/user/${id}`, dto);
+  },
+  getCurrentUser: () => {
+    return api.get<User>("/auth/myself");
   },
 });

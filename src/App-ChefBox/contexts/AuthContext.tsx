@@ -1,16 +1,22 @@
-import { authService, LoginDto, RegisterDto } from "@/services/auth";
-import { createContext, use, type PropsWithChildren } from "react";
+import { authService, LoginDto, RegisterDto, UpdateUserDto, User } from "@/services/auth";
+import { createContext, use, useCallback, useEffect, useState, type PropsWithChildren } from "react";
 import { useStorageState } from "../utils/useStorageState";
 
 const AuthContext = createContext<{
   signIn: (dto: LoginDto) => Promise<boolean>;
   signUp: (dto: RegisterDto) => Promise<boolean>;
   signOut: () => void;
+  updateProfile: (dto: UpdateUserDto) => Promise<boolean>;
+  currentUser: User | null;
+  loadingUser: boolean;
   session?: string | null;
 }>({
   signIn: () => Promise.resolve(false),
   signUp: () => Promise.resolve(false),
   signOut: () => null,
+  updateProfile: () => Promise.resolve(false),
+  currentUser: null,
+  loadingUser: false,
   session: null,
 });
 
@@ -26,6 +32,31 @@ export function useSession() {
 
 export function SessionProvider({ children }: PropsWithChildren) {
   const [[, session], setSession] = useStorageState("jwt");
+  const [currentUser, setCurrentUser] = useState<User | null>(null);
+  const [loadingUser, setLoadingUser] = useState<boolean>(false);
+  
+  const loadUserProfile = useCallback(async () => {
+    if (!session) return;
+    
+    setLoadingUser(true);
+    try {
+      const response = await authService().getCurrentUser();
+      setCurrentUser(response.data);
+    } catch (error) {
+      console.error("Failed to load user profile:", error);
+    } finally {
+      setLoadingUser(false);
+    }
+  }, [session]);
+    
+  useEffect(() => {
+    if (session) {
+      loadUserProfile();
+    } else {
+      setCurrentUser(null);
+    }
+  }, [session, loadUserProfile]);
+  
   const signIn = async (dto: LoginDto) => {
     try {
       const result = await authService().login(dto);
@@ -69,12 +100,29 @@ export function SessionProvider({ children }: PropsWithChildren) {
       } else {
         throw "Não foi possível criar a conta.";
       }
+    }  };
+  
+  const updateProfile = async (dto: UpdateUserDto) => {
+    if (!currentUser) return false;
+    
+    try {
+      await authService().updateUser(dto, currentUser.id);
+      await loadUserProfile(); // Recarregar os dados atualizados
+      return true;
+    } catch (error) {
+      console.error("Failed to update profile:", error);
+      return false;
     }
-  };  return (
+  };
+  
+  return (
     <AuthContext
       value={{
         signIn,
         signUp,
+        updateProfile,
+        currentUser,
+        loadingUser,
         signOut: () => {
           setSession(null);
         },

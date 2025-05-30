@@ -1,9 +1,6 @@
-import {
-  deleteStorageItemAsync,
-  getStorageItemAsync,
-} from "@/utils/useStorageState";
+import { deleteStorageItemAsync, getStorageItemAsync } from "@/utils/useStorageState";
+
 import axios from "axios";
-import { useRouter } from "expo-router";
 
 const api = axios.create({
   baseURL:
@@ -16,8 +13,8 @@ const api = axios.create({
 
 export default api;
 
-api.interceptors.request.use((config) => {
-  const jwt = getStorageItemAsync("jwt");
+api.interceptors.request.use(async (config) => {
+  const jwt = await getStorageItemAsync("jwt");
 
   if (jwt) {
     config.headers.Authorization = "Bearer " + jwt;
@@ -33,7 +30,6 @@ api.interceptors.response.use(
     if (error.response?.status === 401) {
       // Remove o token inválido
       deleteStorageItemAsync("jwt");
-      useRouter().replace("/sign-in"); // Use o roteador do Expo Router
     }
     return Promise.reject(error);
   }

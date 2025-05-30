@@ -31,7 +31,7 @@ export default function SignIn() {
 
     try {
       await signIn(dto);
-      router.replace("/");
+      router.push("/(app)/(tabs)");
     } catch (err) {
       setErrorMessage(err as string);
     } finally {

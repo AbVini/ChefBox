@@ -50,7 +50,7 @@ export default function SignUp() {
       });
       
       // Redirecionar para a tela principal
-      router.replace("/");
+      router.push("/(app)/(tabs)");
     } catch (err) {
       setErrorMessage(err as string);
     } finally {
