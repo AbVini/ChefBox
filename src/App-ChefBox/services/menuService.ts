@@ -1,27 +1,37 @@
-import { ChefMenuDto } from "@/interfaces/chefMenu";
-import axios from "axios";
+import { ChefMenuDto, ChefReviewDto } from "@/interfaces/chefMenu";
+import api from "./api";
 
 
 export async function GetChefMenu(chefId: string): Promise<ChefMenuDto> {
-    const API_BASE_URL = 'https://localhost:5000';
-    const response = await axios.get(`${API_BASE_URL}/api/menu/chef/${chefId}`);
+    const response = await api.get(`/api/menu/chef/${chefId}`);
     if (!response.status.toString().startsWith('2')) {
         throw new Error(`Error fetching menu for chef ${chefId}: ${response.statusText}`);
     }
-    const data = await response.data();
-    return {
+    const data = response.data;
+     return {
         chef: {
             id: data.chef.id,
             name: data.chef.name,
             email: data.chef.email,
             foodType: data.chef.foodType,
-            Address: data.chef.Address,
-            City: data.chef.City,
-            About: data.chef.About
+            address: data.chef.address,
+            city: data.chef.city,
+            about: data.chef.about,
+            initials: data.chef.initials
         },
         dishes: data.dishes,
         totalDishes: data.totalDishes
     } as ChefMenuDto;
 }
 
+
+export async function GetReviews(chefId: string): Promise<ChefReviewDto[]> {
+    const response = await api.get(`/api/order/chef/reviews/${chefId}`);
+    if (!response.status.toString().startsWith('2')) {
+        throw new Error(`Error fetching reviews for chef ${chefId}: ${response.statusText}`);
+    }
+    const data = response.data as ChefReviewDto[];
+
+    return data;
+}
 

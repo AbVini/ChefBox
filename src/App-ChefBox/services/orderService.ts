@@ -1,11 +1,9 @@
 import { CreateOrderDto, Order } from "@/interfaces/order";
-import axios from "axios";
-
-const API_BASE_URL = 'https://localhost:5000';
+import api from "./api";
 
 
 export async function CreateOrder(order: CreateOrderDto): Promise<Order> {
-    const result = await axios.post(`${API_BASE_URL}/api/orders`, order);
+    const result = await api.post(`/api/orders`, order);
     return {
         Id: result.data.id,
         OrderNumber: result.data.orderNumber,
