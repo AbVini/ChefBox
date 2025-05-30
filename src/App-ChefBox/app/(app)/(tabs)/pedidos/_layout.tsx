@@ -1,33 +1,13 @@
-import { fontFamily } from "@/constants/Styles";
-import { useRouter } from "expo-router";
-import { Button, Text, View } from "react-native";
+import { Stack } from "expo-router";
 
-export default function ExamplePage() {
-  const router = useRouter();
 
+export default function PedidosLayout() {
   return (
-    <View
-      style={{
-        flex: 1,
-        justifyContent: "center",
-        alignItems: "center",
-        backgroundColor: "#f0f0f0",
-      }}
-    >
-      <Text
-        style={{
-          fontFamily: fontFamily.regular,
-          fontSize: 20,
-          fontWeight: "bold",
-          marginBottom: 20,
-        }}
-      >
-        Esta é a Página de Exemplo!
-      </Text>
-      <Button
-        title="Voltar para a Página Inicial"
-        onPress={() => router.push("/(tabs)/home")}
+    <Stack>
+      <Stack.Screen
+        name="index"
+        options={{ headerShown: true }}
       />
-    </View>
+    </Stack>
   );
 }
