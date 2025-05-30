@@ -30,7 +30,6 @@ export const ChefMenuProvider: React.FC<{ children: React.ReactNode }> = ({ chil
         setIsLoading(true);
         try {
             const data: ChefMenuDto = await GetChefMenu(chefId);
-            console.log("Dados do menu do chef:", data);
             setChefMenuData(data);
         } catch {
             setChefMenuData(null);

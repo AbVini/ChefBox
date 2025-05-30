@@ -6,7 +6,6 @@ const BASE_URL = "/SpecialOffer";
 export const offerService = {
   async getAllSpecialOffers(): Promise<Dish[]> {
     const response = await api.get(`${BASE_URL}/all`);
-    console.log("Response from getAllSpecialOffers:", response.data);
     return response.data;
   },
 
