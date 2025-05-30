@@ -57,41 +57,42 @@ export default function Index() {
 
       <ScrollView style={styles.scrollView}>
         {chefs.map((chef) => (
-          <TouchableOpacity
-            key={chef.id}
-            style={styles.chefCard}
-            onPress={() => router.replace("(tabs)/pedidos")}
-          >
-            <View style={styles.chefHeader}>
-              <View
-                style={[
-                  styles.chefAvatar,
-                  { backgroundColor: chef.backgroundColor },
-                ]}
-              >
-                <AppText style={styles.chefInitials}>{chef.initials}</AppText>
-              </View>
+          <React.Fragment key={chef.id}>
+            <TouchableOpacity
+              style={styles.chefCard}
+              onPress={() => router.replace("(tabs)/pedidos")}
+            >
+              <View style={styles.chefHeader}>
+                <View
+                  style={[
+                    styles.chefAvatar,
+                    { backgroundColor: chef.backgroundColor },
+                  ]}
+                >
+                  <AppText style={styles.chefInitials}>{chef.initials}</AppText>
+                </View>
 
-              <View style={styles.chefInfo}>
-                <AppText style={styles.chefName}>{chef.name}</AppText>
-                <View style={styles.specialtyContainer}>
-                  <AppText style={styles.specialtyText}>
-                    {chef.specialty}
+                <View style={styles.chefInfo}>
+                  <AppText style={styles.chefName}>{chef.name}</AppText>
+                  <View style={styles.specialtyContainer}>
+                    <AppText style={styles.specialtyText}>
+                      {chef.specialty}
+                    </AppText>
+                  </View>
+                  <AppText style={styles.dishOptions}>
+                    {chef.dishOptions} opções de pratos
                   </AppText>
                 </View>
-                <AppText style={styles.dishOptions}>
-                  {chef.dishOptions} opções de pratos
-                </AppText>
               </View>
-            </View>
 
-            <View style={styles.chefDescription}>
-              <AppText style={styles.descriptionText}>
-                {chef.description}
-              </AppText>
-              <AppText style={styles.locationText}>{chef.location}</AppText>
-            </View>
-          </TouchableOpacity>
+              <View style={styles.chefDescription}>
+                <AppText style={styles.descriptionText}>
+                  {chef.description}
+                </AppText>
+                <AppText style={styles.locationText}>{chef.location}</AppText>
+              </View>
+            </TouchableOpacity>
+          </React.Fragment>
         ))}
       </ScrollView>
     </View>

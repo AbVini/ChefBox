@@ -1,3 +1,5 @@
+import { ChefMenuProvider } from "@/contexts/MenuChefContext";
+import { OrderProvider } from "@/contexts/OrderContext";
 import { Stack } from "expo-router";
 import { SplashScreenController } from "../components/SplashScreenController";
 import { SessionProvider, useSession } from "../contexts/AuthContext";
@@ -6,8 +8,12 @@ export default function Root() {
   // Set up the auth context and render our layout inside of it.
   return (
     <SessionProvider>
-      <SplashScreenController />
-      <RootNavigator />
+      <ChefMenuProvider>
+        <OrderProvider>
+          <SplashScreenController />
+          <RootNavigator />
+        </OrderProvider>
+      </ChefMenuProvider>
     </SessionProvider>
   );
 }
@@ -23,7 +29,8 @@ function RootNavigator() {
       </Stack.Protected>
 
       <Stack.Protected guard={!session}>
-        <Stack.Screen name="sign-in" options={{ headerShown: false }}/>
+        <Stack.Screen name="sign-in" options={{ headerShown: false }} />
+        <Stack.Screen name="sign-up" options={{ headerShown: false }} />
       </Stack.Protected>
     </Stack>
   );

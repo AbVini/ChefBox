@@ -57,12 +57,13 @@ public class UserService
 
         var userDb = _collection.Find(userFilter).FirstOrDefault();
 
+        var updateDefinitions = new List<UpdateDefinition<User>>();
+
+
         if (userDb == null)
         {
             return result.SetError("user_not_find");
         }
-
-        var updateDefinitions = new List<UpdateDefinition<User>>();
 
         // Dados complexos
 
@@ -90,6 +91,8 @@ public class UserService
         if (!string.IsNullOrEmpty(dto.Name))
         {
             updateDefinitions.Add(Builders<User>.Update.Set(u => u.Name, dto.Name));
+            var tempUser = new User { Name = dto.Name };
+            updateDefinitions.Add(Builders<User>.Update.Set(u => u.Initials, tempUser.Initials));
         }
 
         if (!string.IsNullOrEmpty(dto.About))

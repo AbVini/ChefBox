@@ -1,4 +1,5 @@
 using ChefBox.Models;
+using ChefBox.Utils;
 
 namespace ChefBox.Dtos;
 
@@ -12,5 +13,8 @@ public class UserMap(User user)
     public string Address { get; set; } = user.Address;
     public string City { get; set; } = user.City;
     public string About { get; set; } = user.About;
+    public string Initials { get; set; } = !string.IsNullOrEmpty(user.Initials)
+    ? user.Initials
+    : InitialsGenerator.Generate(user.Name);
 
 }
