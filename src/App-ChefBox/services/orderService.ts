@@ -20,4 +20,31 @@ export async function CreateOrder(order: CreateOrderDto): Promise<Order> {
     } as Order;
 }
 
+export async function GetAllOrders(status?: string): Promise<Order[]> {
+    try {
+        const result = await api.get(`/order${status ? `?status=${status}` : ''}`);
+        if (!result.data) {
+            throw new Error('Nenhum pedido encontrado!');
+        }
+        return result.data.map((order: any) => ({
+            Id: order.id,
+            OrderNumber: order.orderNumber,
+            CustomerId: order.customerId,
+            CustomerName: order.customerName,
+            CustomerAddress: order.customerAddress,
+            ChefId: order.chefId,
+            ChefName: order.chefName,
+            ChefInitials: order.chefInitials,
+            Items: order.items,
+            TotalPrice: order.totalPrice,
+            Status: order.status,
+            CreatedAt: new Date(order.createdAt),
+            UpdatedAt: new Date(order.updatedAt),
+        })) as Order[];
+    } catch (error: any) {
+        console.error('Error fetching orders:', error.response?.data || error.message);
+        throw error;
+    }
+}
+
 

@@ -5,6 +5,7 @@ export interface CreateOrderDto {
 export interface OrderItemDto {
     dishId: string;
     quantity: number;
+    dishName: string;
 }
 
 export interface Order {
@@ -14,11 +15,13 @@ export interface Order {
     CustomerName: string;
     CustomerAddress: string;
     ChefId: string;
+    ChefName: string;
+    ChefInitials: string;
     Items: OrderItemDto[];
     TotalPrice: number;
     Status: string; // e.g., "Pending", "InProgress", "Completed", "Cancelled"
     CreatedAt: Date;
-    UpdatedAt:  Date;
+    UpdatedAt: Date;
     // Reviews : Review[];
 }
 
