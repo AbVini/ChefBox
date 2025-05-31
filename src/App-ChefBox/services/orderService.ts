@@ -46,5 +46,3 @@ export async function GetAllOrders(status?: string): Promise<Order[]> {
         throw error;
     }
 }
-
-

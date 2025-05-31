@@ -7,10 +7,10 @@ export interface Dish {
     price: number;
     imageUrl: string;
     chefId: string; 
-    FoodType: FoodType;
-    SpecialOffer: SpecialOffer;
-    CreatedAt: Date;
-    UpdatedAt: Date;
+    foodType: FoodType;
+    specialOffer: SpecialOffer;
+    createdAt: Date;
+    updatedAt: Date;
 }
 
 export enum FoodType {
