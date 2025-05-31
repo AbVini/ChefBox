@@ -1,5 +1,6 @@
 import AppText from "@/components/AppText";
 import { colors, fontFamily } from "@/constants/Styles";
+import { useChefMenuContext } from "@/contexts/MenuChefContext";
 import MaterialCommunityIcons from "@expo/vector-icons/MaterialCommunityIcons";
 import { useRouter } from "expo-router";
 import React from "react";
@@ -7,11 +8,13 @@ import { ScrollView, StyleSheet, TouchableOpacity, View } from "react-native";
 
 export default function Index() {
   const router = useRouter();
+    const { fetchChefMenu,fetchReviews } = useChefMenuContext();
+  
 
   // Dados simulados dos chefs (baseados na imagem)
   const chefs = [
     {
-      id: 1,
+      id: "68102a37060482cb0f7257dd",
       name: "Leonardo Cardoso",
       initials: "LC",
       specialty: "Brasileira",
@@ -22,18 +25,18 @@ export default function Index() {
       backgroundColor: "#36bfec",
     },
     {
-      id: 2,
+      id: '68102a37060482cb0f7257de',
       name: "Mariana Santos",
       initials: "MS",
       specialty: "Saudável",
-      dishOptions: 5,
+      dishOptions: 5, 
       description:
         "Chef especializada em culinária saudável e funcional. Apaixonada por criar pratos que combinam sabor e nutrição.",
       location: "BELO HORIZONTE",
       backgroundColor: "#f9a73e",
     },
     {
-      id: 3,
+      id: '68102a37060482cb0f7257df',
       name: "Jorge Cavalcanti",
       initials: "JC",
       specialty: "Italiana",
@@ -60,7 +63,12 @@ export default function Index() {
           <React.Fragment key={chef.id}>
             <TouchableOpacity
               style={styles.chefCard}
-              onPress={() => router.replace("(tabs)/pedidos")}
+              onPress={() => {
+                router.replace("/criarPedido")
+                fetchChefMenu(chef.id);
+                fetchReviews(chef.id);
+              
+              }}
             >
               <View style={styles.chefHeader}>
                 <View

@@ -3,7 +3,7 @@ import api from "./api";
 
 
 export async function CreateOrder(order: CreateOrderDto): Promise<Order> {
-    const result = await api.post(`/api/order`, order);
+    const result = await api.post(`/order`, order);
     return {
         Id: result.data.id,
         OrderNumber: result.data.orderNumber,

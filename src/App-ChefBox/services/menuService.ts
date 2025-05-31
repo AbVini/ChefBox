@@ -3,7 +3,7 @@ import api from "./api";
 
 
 export async function GetChefMenu(chefId: string): Promise<ChefMenuDto> {
-    const response = await api.get(`/api/menu/chef/${chefId}`);
+    const response = await api.get(`/menu/chef/${chefId}`);
     if (!response.status.toString().startsWith('2')) {
         throw new Error(`Error fetching menu for chef ${chefId}: ${response.statusText}`);
     }
@@ -26,7 +26,7 @@ export async function GetChefMenu(chefId: string): Promise<ChefMenuDto> {
 
 
 export async function GetReviews(chefId: string): Promise<ChefReviewDto[]> {
-    const response = await api.get(`/api/order/chef/reviews/${chefId}`);
+    const response = await api.get(`/order/chef/reviews/${chefId}`);
     if (!response.status.toString().startsWith('2')) {
         throw new Error(`Error fetching reviews for chef ${chefId}: ${response.statusText}`);
     }
