@@ -162,21 +162,24 @@ namespace ChefBox.Controllers
             {
                 // Para CHEF: buscar pedidos onde chefId = userId
                 result = await _orderService.GetOrdersByChef(userId, status);
+                if (!result.Success)
+                    return NotFound(result.Message);
+
+                return Ok(result.Data);
             }
             else if (userRole == "CUSTOMER")
             {
                 // Para CUSTOMER: buscar pedidos onde customerId = userId
-                result = await _orderService.GetAllOrders(userId, status);
+                var customerOrdersResult = await _orderService.GetAllOrders(userId, status);
+                if (!customerOrdersResult.Success)
+                    return NotFound(customerOrdersResult.Message);
+
+                return Ok(customerOrdersResult.Data);
             }
             else
             {
                 return BadRequest("Role de usuário não reconhecido.");
             }
-
-            if (!result.Success)
-                return NotFound(result.Message);
-
-            return Ok(result.Data);
         }
     }
 }

@@ -3,13 +3,15 @@ import { Text, View } from "react-native";
 import { colors } from "@/constants/Styles";
 import { Image } from "expo-image";
 import { useRouter } from "expo-router";
+import { useState } from "react";
 import { Controller, useForm } from "react-hook-form";
-import { Button, TextInput } from "react-native-paper";
+import { Button, HelperText, TextInput } from "react-native-paper";
 import { useSession } from "../contexts/AuthContext";
 
 export default function SignIn() {
   const { signIn } = useSession();
   const router = useRouter();
+  const [isLoading, setIsLoading] = useState(false);
 
   const {
     control,
@@ -17,14 +19,24 @@ export default function SignIn() {
     formState: { errors },
   } = useForm({
     defaultValues: {
-      email: "",
-      password: "",
+      email: "carlos@usuario.com",
+      password: "12345678",
     },
   });
 
-  const onSubmit = () => {
-    signIn();
-    router.replace("/");
+  const [errorMessage, setErrorMessage] = useState("");
+  const onSubmit = async (dto: { email: string; password: string }) => {
+    setErrorMessage("");
+    setIsLoading(true);
+
+    try {
+      await signIn(dto);
+      router.push("/(app)/(tabs)");
+    } catch (err) {
+      setErrorMessage(err as string);
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   return (
@@ -43,7 +55,6 @@ export default function SignIn() {
         contentFit="contain"
         style={{ width: 190, height: 90, alignSelf: "center" }}
       />
-
       <View>
         <Text
           style={{
@@ -60,6 +71,10 @@ export default function SignIn() {
         control={control}
         rules={{
           required: true,
+          pattern: {
+            value: /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/,
+            message: "Invalid email address",
+          },
         }}
         render={({ field: { onChange, onBlur, value } }) => (
           <TextInput
@@ -72,12 +87,19 @@ export default function SignIn() {
         )}
         name="email"
       />
-      {errors.email && <Text>This is required.</Text>}
+      {errors.email && (
+        <HelperText type="error" visible={true}>
+          {errors.email?.type === "required" && "E-mail é obrigatório."}
+          {errors.email?.type === "pattern" && "Formato de e-mail inválido."}
+        </HelperText>
+      )}
 
       <Controller
         control={control}
         rules={{
-          maxLength: 100,
+          required: true,
+          maxLength: 48,
+          minLength: 8,
         }}
         render={({ field: { onChange, onBlur, value } }) => (
           <TextInput
@@ -92,17 +114,43 @@ export default function SignIn() {
         name="password"
       />
 
-      {errors.password && <Text>This is required.</Text>}
+      {errors.password && (
+        <HelperText type="error" visible={true}>
+          {errors.password?.type === "required" && "Senha é obrigatória."}
+          {errors.password?.type === "minLength" &&
+            "Senha deve ter pelo menos 8 caracteres."}
+          {errors.password?.type === "maxLength" &&
+            "Senha deve ter no máximo 48 caracteres."}
+        </HelperText>
+      )}
+
+      {!!errorMessage && !isLoading && (
+        <HelperText type="error" visible={true}>
+          {errorMessage}
+        </HelperText>
+      )}
 
       <Button
         onPress={handleSubmit(onSubmit)}
         mode="contained"
         buttonColor={colors.primary}
+        loading={isLoading}
         style={{
           marginTop: 10,
         }}
       >
         Entrar
+      </Button>
+
+      <Button
+        onPress={() => router.push("/sign-up")}
+        mode="text"
+        textColor={colors.primary}
+        style={{
+          marginTop: 8,
+        }}
+      >
+        Não tem uma conta? Cadastre-se
       </Button>
     </View>
   );
