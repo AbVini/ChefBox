@@ -4,7 +4,7 @@ import axios from "axios";
 
 const api = axios.create({
   baseURL:
-    "https://chefbox-api-dotnet-hgekdketbqdrevbg.eastus-01.azurewebsites.net/api", // URL base do backend local
+    "https://localhost:7286", // URL base do backend local
   timeout: 5000, // Tempo limite para requisições (opcional)
   headers: {
     "Content-Type": "application/json",

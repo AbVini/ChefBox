@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { useLocalSearchParams } from "expo-router";
 import {
   FlatList,
   ListRenderItem,
@@ -8,49 +9,104 @@ import {
   TouchableOpacity,
   View,
 } from "react-native";
-
-interface OrderItem {
-  id: string;
-  name: string;
-  quantity: number;
-}
+import { useOrderContext } from "@/contexts/OrderContext";
+import { OrderItemDto } from "@/interfaces/order";
+import { Rating } from "@/interfaces/orderReview";
+import { orderReviewService } from "@/services/orderReviewService/orderReviewService";
+import Toast from "react-native-toast-message";
 
 const OrderReview = () => {
   const [rating, setRating] = useState<number>(0);
   const [comment, setComment] = useState<string>("");
+  const { orderId } = useLocalSearchParams();
+  const { order } = useOrderContext();
 
-  const mockOrderItems: OrderItem[] = [
-    { id: "1", name: "Chicken with Okra", quantity: 3 },
-    { id: "2", name: "Fish Stew", quantity: 1 },
+  const mockOrderItems: OrderItemDto[] = [
+    { dishId: "1", dishName: "Chicken with Okra", quantity: 3 },
+    { dishId: "2", dishName: "Fish Stew", quantity: 1 },
   ];
 
   const handleRatingChange = (value: number): void => {
     setRating(value);
   };
 
-  const handleSubmit = (): void => {
-    console.log("Submitted review:", {
-      rating,
-      comment,
-    });
+  // const handleSubmit = (): void => {
+  //   console.log("Submitted review:", {
+  //     orderId,
+  //     rating,
+  //     comment,
+  //   });
+  // };
+
+  const handleSubmit = async (): Promise<void> => {
+    if (!orderId || typeof orderId !== "string") return;
+
+    const ratingMap: { [key: number]: Rating } = {
+      1: "ONE",
+      2: "TWO",
+      3: "THREE",
+      4: "FOUR",
+      5: "FIVE",
+    };
+
+    if (rating === 0) {
+      Toast.show({
+        type: "info",
+        text1: "Selecione uma avaliação de 1 a 5 estrelas",
+      });
+      return;
+    }
+
+    try {
+      await orderReviewService.addReview(orderId, {
+        rating: ratingMap[rating],
+        comment,
+        createdAt: new Date().toISOString(),
+      });
+
+      Toast.show({
+        type: "success",
+        text1: "Avaliação enviada com sucesso!",
+      });
+
+      setRating(0);
+      setComment("");
+    } catch (error: any) {
+      Toast.show({
+        type: "error",
+        text1: "Erro ao enviar avaliação",
+        text2: error.message,
+      });
+    }
   };
 
-  const renderOrderItem: ListRenderItem<OrderItem> = ({ item }) => (
+  const renderOrderItem: ListRenderItem<OrderItemDto> = ({ item }) => (
     <View style={styles.itemContainer}>
       {/* <Image source={{ uri: item.imageUrl }} style={styles.itemImage} /> */}
       <Text style={styles.itemName}>
-        {item.quantity}x {item.name}
+        {item.quantity}x {item.dishName}
       </Text>
     </View>
   );
+
+  if (!order) {
+    return (
+      <View style={styles.container}>
+        <Text style={{ textAlign: "center", marginTop: 20 }}>
+          Pedido não encontrado.
+        </Text>
+      </View>
+    );
+  }
 
   return (
     <View style={styles.container}>
       <Text style={styles.title}>AVALIAÇÃO DO PEDIDO</Text>
       <Text style={styles.sectionTitle}>Detalhes do pedido</Text>
       <FlatList
-        data={mockOrderItems}
-        keyExtractor={(item) => item.id}
+        // data={mockOrderItems}
+        data={order?.Items}
+        keyExtractor={(item) => item.dishId}
         renderItem={renderOrderItem}
       />
       <View style={{ alignItems: "center" }}>

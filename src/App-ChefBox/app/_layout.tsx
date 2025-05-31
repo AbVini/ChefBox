@@ -1,7 +1,8 @@
 import { ChefMenuProvider } from "@/contexts/MenuChefContext";
 import { OrderProvider } from "@/contexts/OrderContext";
 import { Stack } from "expo-router";
-import { PaperProvider } from 'react-native-paper';
+import { PaperProvider } from "react-native-paper";
+import Toast from 'react-native-toast-message';
 import { SplashScreenController } from "../components/SplashScreenController";
 import { SessionProvider, useSession } from "../contexts/AuthContext";
 
@@ -14,6 +15,7 @@ export default function Root() {
           <OrderProvider>
             <SplashScreenController />
             <RootNavigator />
+            <Toast />
           </OrderProvider>
         </ChefMenuProvider>
       </SessionProvider>
