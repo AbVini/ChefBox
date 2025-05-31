@@ -1,31 +1,23 @@
 import AppText from '@/components/AppText';
 import LoadingSpinner from '@/components/LoadingSpinner';
+import StatusModal from '@/components/StatusModal';
 import { useChefMenuContext } from '@/contexts/MenuChefContext';
-import { getInitialsBackgroundColor } from '@/utils/generateProfileColor';
+import { useStatusModal } from '@/hooks/useStatusModal';
+import { CreateOrder } from '@/services/orderService';
 import { Image } from 'expo-image';
-import { router } from 'expo-router';
 import React from 'react';
-import { useForm } from "react-hook-form";
 import { ScrollView, View } from 'react-native';
 import { Button } from 'react-native-paper';
 import Animated, { SlideInRight } from 'react-native-reanimated';
 import ChefHeader from './components/ChefHeader';
+import OrderConfirmationModal from './components/OrderConfirmationModal';
 import { styles } from './components/styles';
 
 
 export default function Create() {
-    const { notaMediaDoChef, quantidadeAvaliacoes, chefMenuData, isLoading } = useChefMenuContext();
-    const chef = chefMenuData?.chef;
+    const { chefMenuData, isLoading } = useChefMenuContext();
+    const { modalState, hideModal, showError, showSuccess, showWarning } = useStatusModal();
     const dishes = chefMenuData?.dishes || [];
-    const chefIconColor = getInitialsBackgroundColor(chef?.initials ?? "");
-
-    const { control, handleSubmit, setValue, watch } = useForm({
-        defaultValues: {
-            quantidade: 0,
-        },
-    });
-
-    const quantidade = watch("quantidade");
 
 
 
@@ -42,7 +34,7 @@ export default function Create() {
             ...dish,
             hasOffer: false,
             originalPrice: dish.price,
-            price: dish.price  // Mantém o preço original
+            price: dish.price  
         };
 
     });
@@ -50,6 +42,12 @@ export default function Create() {
 
     // Estado para controlar quantidade de cada prato
     const [quantities, setQuantities] = React.useState<{ [key: string]: number }>({});
+
+    // Estado para controlar o modal de confirmação
+    const [modalVisible, setModalVisible] = React.useState(false);
+    const [isCreatingOrder, setIsCreatingOrder] = React.useState(false);
+
+
 
     // Função para atualizar quantidade de um prato específico
     const updateQuantity = (dishId: string, newQuantity: number) => {
@@ -64,8 +62,8 @@ export default function Create() {
             const quantity = quantities[dish.id] || 0;
             return total + (dish.price * quantity);
         }, 0);
-    };
-
+    }; 
+    
     const handleCreateOrder = () => {
         const selectedItems = dishesWithOffer
             .filter(dish => (quantities[dish.id] || 0) > 0)
@@ -73,29 +71,68 @@ export default function Create() {
                 dishId: dish.id,
                 quantity: quantities[dish.id],
                 price: dish.price,
-                name: dish.name
-            }));
-
-        if (selectedItems.length === 0) {
-            alert('Selecione pelo menos um prato!');
+                name: dish.name,
+                imageUrl: dish.imageUrl
+            }));        if (selectedItems.length === 0) {
+            showWarning('Atenção', 'Selecione pelo menos um prato!');
             return;
         }
 
-        // Aqui você pode navegar para a próxima tela ou criar o pedido
-        console.log('Itens selecionados:', selectedItems);
-        console.log('Total:', calculateTotal());
-
-        // router.push("/confirmarPedido", { items: selectedItems, total: calculateTotal() });
+        setModalVisible(true);
     };
 
+    const handleConfirmOrder = async () => {
+        setIsCreatingOrder(true);
 
-    const onSubmit = (data: any) => {
-        router.push("/app/chefBox/pedido");
+        try {
+            // Preparar itens para API (apenas dishId e quantity)
+            const selectedItemsForAPI = dishesWithOffer
+                .filter(dish => (quantities[dish.id] || 0) > 0)
+                .map(dish => ({
+                    dishId: dish.id,
+                    quantity: quantities[dish.id]
+                }));
+
+            const orderData = {
+                Items: selectedItemsForAPI
+            };
+
+            console.log('Dados enviados para API:', orderData);
+
+            const createdOrder = await CreateOrder(orderData);
+
+            setModalVisible(false);
+            setIsCreatingOrder(false);            
+            showSuccess(
+                'Sucesso!',
+                `Pedido criado com sucesso!\nNúmero: ${createdOrder.OrderNumber}`,
+                {
+                    onPrimaryPress: () => {
+                        // Reset quantities after successful order
+                        setQuantities({});
+                        hideModal();
+                    }
+                }
+            );        } catch (error) {
+            console.error('Erro ao criar pedido:', error);
+            setIsCreatingOrder(false);
+            showError(
+                'Erro',
+                'Não foi possível criar o pedido. Tente novamente.'
+            );
+        }
     };
-    const getDiscountPercentage = (originalPrice: number, newPrice: number) => {
-        if (!originalPrice || !newPrice || originalPrice <= 0) return 0;
-        const discount = ((originalPrice - newPrice) / originalPrice) * 100;
-        return Math.round(discount);
+
+    const getSelectedItems = () => {
+        return dishesWithOffer
+            .filter(dish => (quantities[dish.id] || 0) > 0)
+            .map(dish => ({
+                dishId: dish.id,
+                quantity: quantities[dish.id],
+                price: dish.price,
+                name: dish.name,
+                imageUrl: dish.imageUrl
+            }));
     };
 
 
@@ -108,7 +145,7 @@ export default function Create() {
     return (
         <Animated.View style={{ flex: 1 }} entering={SlideInRight.duration(400)}>
             <View style={styles.container}>
-                <ChefHeader/>
+                <ChefHeader />
                 <AppText style={styles.pratoTitle}>Pratos</AppText>
                 <ScrollView style={{ width: "100%", padding: 0, margin: 0 }}>
                     {dishesWithOffer.map((dish, index) => (
@@ -196,7 +233,30 @@ export default function Create() {
                 >
                     <AppText style={styles.TotalTextButton}>Realizar Pedido</AppText>
                 </Button>
-            </View>
+            </View>            
+            <OrderConfirmationModal
+                visible={modalVisible}
+                onDismiss={() => setModalVisible(false)}
+                items={getSelectedItems()}
+                total={calculateTotal()}
+                onConfirmOrder={handleConfirmOrder}
+                isLoading={isCreatingOrder}
+            />
+
+            <StatusModal
+                visible={modalState.visible}
+                onDismiss={hideModal}
+                type={modalState.type}
+                title={modalState.title}
+                message={modalState.message}
+                primaryButtonText={modalState.primaryButtonText}
+                secondaryButtonText={modalState.secondaryButtonText}
+                onPrimaryPress={modalState.onPrimaryPress}
+                onSecondaryPress={modalState.onSecondaryPress}
+                showSecondaryButton={modalState.showSecondaryButton}
+                autoClose={modalState.autoClose}
+                autoCloseDelay={modalState.autoCloseDelay}
+            />
         </Animated.View>
     );
 };
