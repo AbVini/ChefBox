@@ -3,8 +3,8 @@ import { GetChefMenu, GetReviews } from "@/services/menuService";
 import React, { createContext } from "react";
 
 interface ChefMenuContextType {
-    fetchChefMenu: (chefId: string) => void;
-    fetchReviews: (chefId: string) => void;
+    fetchChefMenu: (chefId: string) => Promise<void>;
+    fetchReviews: (chefId: string) => Promise<void>;
     chefMenuData: ChefMenuDto | null;
     quantidadeAvaliacoes: number;
     notaMediaDoChef: number;

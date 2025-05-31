@@ -1,20 +1,23 @@
 import { ChefMenuProvider } from "@/contexts/MenuChefContext";
 import { OrderProvider } from "@/contexts/OrderContext";
 import { Stack } from "expo-router";
+import { PaperProvider } from 'react-native-paper';
 import { SplashScreenController } from "../components/SplashScreenController";
 import { SessionProvider, useSession } from "../contexts/AuthContext";
 
 export default function Root() {
   // Set up the auth context and render our layout inside of it.
   return (
-    <SessionProvider>
-      <ChefMenuProvider>
-        <OrderProvider>
-          <SplashScreenController />
-          <RootNavigator />
-        </OrderProvider>
-      </ChefMenuProvider>
-    </SessionProvider>
+    <PaperProvider>
+      <SessionProvider>
+        <ChefMenuProvider>
+          <OrderProvider>
+            <SplashScreenController />
+            <RootNavigator />
+          </OrderProvider>
+        </ChefMenuProvider>
+      </SessionProvider>
+    </PaperProvider>
   );
 }
 
