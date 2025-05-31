@@ -18,7 +18,7 @@ export default function ChefHeader() {
     return (
         <View style={styles.itemContainer}>
             <View style={styles.headerChef}>
-                <TouchableOpacity onPress={() => router.back()}>
+                <TouchableOpacity onPress={() => router.push("/(app)/(tabs)/pedidos")}>
                     <IconBack size={24} color="#E53935" />
                 </TouchableOpacity>
                 <AppText style={[
