@@ -4,7 +4,7 @@ import axios from "axios";
 
 const api = axios.create({
   baseURL:
-    "https://localhost:7286", // URL base do backend local
+    "http://localhost:5237", // URL base do backend local
   timeout: 5000, // Tempo limite para requisições (opcional)
   headers: {
     "Content-Type": "application/json",
