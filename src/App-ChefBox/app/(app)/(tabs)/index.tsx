@@ -21,7 +21,7 @@ export default function Index() {
   // Dados simulados dos chefs (baseados na imagem)
   const chefs = [
     {
-      id: 1,
+      id: "68102a37060482cb0f7257dd",
       name: "Leonardo Cardoso",
       initials: "LC",
       specialty: "Brasileira",
@@ -32,18 +32,18 @@ export default function Index() {
       backgroundColor: "#36bfec",
     },
     {
-      id: 2,
+      id: '68102a37060482cb0f7257de',
       name: "Mariana Santos",
       initials: "MS",
       specialty: "Saudável",
-      dishOptions: 5,
+      dishOptions: 5, 
       description:
         "Chef especializada em culinária saudável e funcional. Apaixonada por criar pratos que combinam sabor e nutrição.",
       location: "BELO HORIZONTE",
       backgroundColor: "#f9a73e",
     },
     {
-      id: 3,
+      id: '68102a37060482cb0f7257df',
       name: "Jorge Cavalcanti",
       initials: "JC",
       specialty: "Italiana",
