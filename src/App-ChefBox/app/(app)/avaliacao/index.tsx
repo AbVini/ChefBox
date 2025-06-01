@@ -1,6 +1,8 @@
 import { useOrderContext } from "@/contexts/OrderContext";
 import { OrderItemDto } from "@/interfaces/order";
-import { useLocalSearchParams, useRouter } from "expo-router";
+import { Rating } from "@/interfaces/orderReview";
+import { orderReviewService } from "@/services/orderReviewService/orderReviewService";
+import { useRouter } from "expo-router";
 import React, { useState } from "react";
 import {
   FlatList,
@@ -16,79 +18,77 @@ import Toast from "react-native-toast-message";
 const OrderReview = () => {
   const [rating, setRating] = useState<number>(0);
   const [comment, setComment] = useState<string>("");
-  const { orderId } = useLocalSearchParams();
   const { order } = useOrderContext();
   const router = useRouter();
 
-  const mockOrderItems: OrderItemDto[] = [
-    { dishId: "1", dishName: "Feijoada", quantity: 3 },
-    { dishId: "2", dishName: "Arroz", quantity: 1 },
-    { dishId: "3", dishName: "Salada", quantity: 3 },
-    { dishId: "4", dishName: "Suco de laranja", quantity: 1 },
-  ];
+  // const mockOrderItems: OrderItemDto[] = [
+  //   { dishId: "1", dishName: "Feijoada", quantity: 3 },
+  //   { dishId: "2", dishName: "Arroz", quantity: 1 },
+  //   { dishId: "3", dishName: "Salada", quantity: 3 },
+  //   { dishId: "4", dishName: "Suco de laranja", quantity: 1 },
+  // ];
 
   const handleRatingChange = (value: number): void => {
     setRating(value);
   };
-  const params = useLocalSearchParams();
-  console.log("orderId recebido:", params.orderId);
 
-  const handleSubmit = (): void => {
-    console.log("Submitted review:", {
-      orderId,
-      rating,
-      comment,
-    });
-    Toast.show({
-      type: "success",
-      text1: "Avaliação enviada com sucesso!",
-    });
-    setRating(0);
-    setComment("");
-    router.back();
-  };
-
-  // const handleSubmit = async (): Promise<void> => {
-  //   if (!orderId || typeof orderId !== "string") return;
-
-  //   const ratingMap: { [key: number]: Rating } = {
-  //     1: "ONE",
-  //     2: "TWO",
-  //     3: "THREE",
-  //     4: "FOUR",
-  //     5: "FIVE",
-  //   };
-
-  //   if (rating === 0) {
-  //     Toast.show({
-  //       type: "info",
-  //       text1: "Selecione uma avaliação de 1 a 5 estrelas",
-  //     });
-  //     return;
-  //   }
-
-  //   try {
-  //     await orderReviewService.addReview(orderId, {
-  //       rating: ratingMap[rating],
-  //       comment,
-  //       createdAt: new Date().toISOString(),
-  //     });
-
-  //     Toast.show({
-  //       type: "success",
-  //       text1: "Avaliação enviada com sucesso!",
-  //     });
-
-  //     setRating(0);
-  //     setComment("");
-  //   } catch (error: any) {
-  //     Toast.show({
-  //       type: "error",
-  //       text1: "Erro ao enviar avaliação",
-  //       text2: error.message,
-  //     });
-  //   }
+  // const handleSubmit = (): void => {
+  //   console.log("Submitted review:", {
+  //     orderId: order?.Id,
+  //     rating,
+  //     comment,
+  //   });
+  //   Toast.show({
+  //     type: "success",
+  //     text1: "Avaliação enviada com sucesso!",
+  //   });
+  //   setRating(0);
+  //   setComment("");
+  //   router.back();
   // };
+
+  const handleSubmit = async (): Promise<void> => {
+    if (!order?.Id) return;
+
+    const ratingMap: { [key: number]: Rating } = {
+      1: "ONE",
+      2: "TWO",
+      3: "THREE",
+      4: "FOUR",
+      5: "FIVE",
+    };
+
+    if (rating === 0) {
+      Toast.show({
+        type: "info",
+        text1: "Selecione uma avaliação de 1 a 5 estrelas",
+      });
+      return;
+    }
+
+    try {
+      await orderReviewService.addReview(order?.Id, {
+        rating: ratingMap[rating],
+        comment,
+        createdAt: new Date().toISOString(),
+      });
+
+      Toast.show({
+        type: "success",
+        text1: "Avaliação enviada com sucesso!",
+      });
+
+      setRating(0);
+      setComment("");
+      router.back();
+    } catch (error: any) {
+      Toast.show({
+        type: "error",
+        text1: "Erro ao enviar avaliação",
+        text2: error.message,
+      });
+    }
+  };
 
   const renderOrderItem: ListRenderItem<OrderItemDto> = ({ item }) => (
     <View style={styles.itemContainer}>
@@ -103,15 +103,16 @@ const OrderReview = () => {
     </View>
   );
 
-  // if (!order) {
-  //   return (
-  //     <View style={styles.container}>
-  //       <Text style={{ textAlign: "center", marginTop: 20 }}>
-  //         Pedido não encontrado.
-  //       </Text>
-  //     </View>
-  //   );
-  // }
+  if (!order) {
+    return (
+      <View style={styles.container}>
+        <Text style={{ textAlign: "center", marginTop: 20 }}>
+          Pedido não encontrado.
+        </Text>
+      </View>
+    );
+  }
+
   // console.log("TODO: Valores para adicionar ali no que está mockado",
   //   order?.ChefInitials,
   //   order?.ChefName - order?.OrderNumber,
@@ -137,8 +138,8 @@ const OrderReview = () => {
       <View></View>
       <Text style={styles.sectionDetails}>Detalhes do pedido</Text>
       <FlatList
-        data={mockOrderItems}
-        // data={order?.Items}
+        // data={mockOrderItems}
+        data={order?.Items}
         keyExtractor={(item) => item.dishId}
         renderItem={renderOrderItem}
         style={styles.sectionDetails}
