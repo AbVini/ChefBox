@@ -1,7 +1,6 @@
 import AppText from "@/components/AppText";
 import FilterModal from "@/components/FilterModal";
 import { colors, fontFamily } from "@/constants/Styles";
-import { FoodType, FoodTypeLabels } from "@/constants/FoodTypes";
 import MaterialCommunityIcons from "@expo/vector-icons/MaterialCommunityIcons";
 import { useRouter } from "expo-router";
 import React, { useState, useMemo } from "react";
@@ -41,8 +40,7 @@ export default function Index() {
         "Chef especializada em culinária saudável e funcional. Apaixonada por criar pratos que combinam sabor e nutrição.",
       location: "BELO HORIZONTE",
       backgroundColor: "#f9a73e",
-    },
-    {
+    },    {
       id: '68102a37060482cb0f7257df',
       name: "Jorge Cavalcanti",
       initials: "JC",
@@ -50,8 +48,30 @@ export default function Index() {
       dishOptions: 6,
       description:
         "Trabalhou como chef auxiliar em uma renomada cozinha italiana...",
-      location: "BELO HORIZONTE",
+      location: "CONTAGEM",
       backgroundColor: "#8a43c9",
+    },
+    {
+      id: '68102a37060482cb0f7257e0',
+      name: "Fernanda Silva",
+      initials: "FS",
+      specialty: "Mexicana",
+      dishOptions: 9,
+      description:
+        "Chef especializada em culinária mexicana autêntica. Apaixonada por especiarias e sabores intensos, combina tradição mexicana com toques brasileiros.",
+      location: "BELO HORIZONTE",
+      backgroundColor: "#e74c3c",
+    },
+    {
+      id: '68102a37060482cb0f7257e1',
+      name: "Carlos Yamamoto",
+      initials: "CY",
+      specialty: "Japonesa",
+      dishOptions: 7,
+      description:
+        "Chef brasileiro descendente de japoneses, especialista em culinária tradicional japonesa. Mestre em técnicas de preparo de peixes e frutos do mar.",
+      location: "BELO HORIZONTE",
+      backgroundColor: "#2c3e50",
     },
   ];
 
