@@ -11,6 +11,8 @@ O projeto está dividido em etapas, com prazos, tarefas e responsáveis definido
 
 </div>
 
+---
+
 ## Etapa 1: Levantamento
 
 ### Objetivo
@@ -50,20 +52,20 @@ Desenvolver a lógica de negócio e os serviços de backend do projeto.
 
 ### Tarefas Realizadas
 
-| ID    | Descrição do Requisito                                                | Prioridade | Responsável |
-| :---- | :-------------------------------------------------------------------- | :--------- | :---------- |
-| RF-01 | Permitir cadastro e login de usuários (clientes e chefs)              | Alta       | Carlos      |
-| RF-02 | Permitir edição de perfis de clientes e chefs                         | Média      | Carlos      |
-| RF-03 | Permitir que chefs cadastrem, editem e removam marmitas               | Alta       | Thiago      |
-| RF-04 | Exibir cardápios dos chefs para os clientes                           | Alta       | Thiago      |
-| RF-05 | Permitir busca e uso de filtros para localizar chefs e marmitas       | Média      | Guilherme   |
-| RF-06 | Permitir que o cliente faça pedidos com múltiplos itens e quantidades | Alta       | Abraão      |
-| RF-07 | Exibir informações de pagamento após pedido                           | Média      | Rodolfo     |
-| RF-08 | Gerenciar horário de funcionamento dos chefs                          | Baixa      | Laura       |
-| RF-09 | Manter histórico e permitir avaliações de pedidos                     | Alta       | Laura       |
-| RF-10 | Permitir que o chef aceite ou recuse pedidos                          | Alta       | Guilherme   |
-| RF-11 | Cadastro de ofertas de tempo limitado                                 | Baixa      | Abraão      |
-| RF-12 | Notificações em tempo real de atualizações dos pedidos                | Alta       | Rodolfo     |
+| Tarefa                                                                     | Responsável |
+| :------------------------------------------------------------------------- | :---------- |
+| Permitir cadastro e login de usuários (clientes e chefs)                  | Carlos      |
+| Permitir edição de perfis de clientes e chefs                             | Carlos      |
+| Permitir que chefs cadastrem, editem e removam marmitas                   | Thiago      |
+| Exibir cardápios dos chefs para os clientes                               | Thiago      |
+| Permitir busca e uso de filtros para localizar chefs e marmitas           | Guilherme   |
+| Permitir que o cliente faça pedidos com múltiplos itens e quantidades     | Abraão      |
+| Exibir informações de pagamento após pedido                               | Rodolfo     |
+| Gerenciar horário de funcionamento dos chefs                              | Laura       |
+| Manter histórico e permitir avaliações de pedidos                         | Laura       |
+| Permitir que o chef aceite ou recuse pedidos                              | Guilherme   |
+| Cadastro de ofertas de tempo limitado                                     | Abraão      |
+| Notificações em tempo real de atualizações dos pedidos                    | Rodolfo     |
 
 ### Outras Atividades Técnicas
 
@@ -87,26 +89,32 @@ Desenvolver a lógica de negócio e os serviços de backend do projeto.
 
 Desenvolver a interface web do projeto, garantindo uma experiência de usuário eficaz e responsiva.
 
-### Tarefas
+### Tarefas Realizadas
 
-- **Desenvolvimento Frontend**: Criar a interface de usuário utilizando as tecnologias web escolhidas (React, Tailwind CSS, shadcn/ui, Axios).
-- **Integração com Backend**: Integrar o frontend com as APIs desenvolvidas na etapa anterior.
-- **Testes de Interface**: Realizar testes de usabilidade e interface com Jest para assegurar a qualidade da aplicação web.
+| Tarefa                                                             | Responsável |
+| :----------------------------------------------------------------- | :---------- |
+| Tela de pedidos e ofertas especiais                                | Abraão      |
+| Formulários de login e registro, e lógica de autenticação          | Carlos      |
+| Tela de detalhes de pedidos                                        | Guilherme   |
+| Tela de reviews do chef e tela de cronograma                       | Laura       |
+| Notificações em tempo real com SignalR e tela de dashboard         | Rodolfo     |
+| Tela de pratos e criação do wireframe                              | Thiago      |
 
-### Responsáveis
+### Outras Atividades Técnicas
 
-- **Desenvolvedor Frontend**:
-  - **Abraão**: _Tela de pedidos_ e _ofertas especiais_
-  - **Carlos**: Formulários de _login_ e _registro_, e lógica de autenticação
-  - **Guilherme**: _Tela de detalhes de pedidos_
-  - **Laura**: Tela de _reviews_ do chef e tela de _cronograma_
-  - **Rodolfo**: Notificações em tempo real com SignalR e _tela de dashboard_
-  - **Thiago**: _Tela de pratos_ e criação do _wireframe_
-- **Designer UI/UX**: Thiago
+| Atividade Técnica       | Responsável |
+| :---------------------- | :---------- |
+| Design UI/UX do projeto | Thiago      |
+
+### Tecnologias Utilizadas
+
+- **Frontend**: React, Tailwind CSS, shadcn/ui
+- **Comunicação com APIs**: Axios
+- **Testes de Interface**: Jest
 
 ### Prazo
 
-- **Data de conclusão**: 2024-05-11
+- **Data de Conclusão**: `11-05-2024`
 
 ---
 
@@ -116,20 +124,20 @@ Desenvolver a interface web do projeto, garantindo uma experiência de usuário 
 
 Desenvolver a aplicação mobile do projeto, adaptando as funcionalidades para dispositivos móveis.
 
-### Tarefas
+### Tarefas Realizadas
 
-- **Desenvolvimento Mobile**: Implementar a versão mobile do projeto para Android e iOS.
-- **Integração com Backend**: Garantir que a aplicação mobile se comunique corretamente com o backend.
-- **Testes em Dispositivos**: Realizar testes em diferentes dispositivos móveis para assegurar compatibilidade e desempenho.
-
-### Responsáveis
-
-- **Desenvolvedor Mobile**: Nome do desenvolvedor
-- **QA Mobile**: Nome do engenheiro de qualidade
+| Tarefa                                                   | Responsável |
+| :-------------------------------------------------------- | :---------- |
+| Estruturação da base do React Native e tela de pedidos   | Abraão      |
+| Tela de login, logout e registro                         | Carlos      |
+| Página inicial e filtros                                 | Guilherme   |
+| Página de detalhes dos pedidos (histórico)               | Rodolfo     |
+| Tela de avaliação de pedidos                             | Laura       |
+| Estruturação de CI/CD do projeto geral                   | Thiago      |
 
 ### Prazo
 
-- **Data de conclusão**: YYYY-MM-DD
+- **Data de Conclusão**: `01-06-2025`
 
 ---
 
