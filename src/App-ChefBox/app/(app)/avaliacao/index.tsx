@@ -1,6 +1,6 @@
 import { useOrderContext } from "@/contexts/OrderContext";
 import { OrderItemDto } from "@/interfaces/order";
-import { useLocalSearchParams } from "expo-router";
+import { useLocalSearchParams, useRouter } from "expo-router";
 import React, { useState } from "react";
 import {
   FlatList,
@@ -11,12 +11,14 @@ import {
   TouchableOpacity,
   View,
 } from "react-native";
+import Toast from "react-native-toast-message";
 
 const OrderReview = () => {
   const [rating, setRating] = useState<number>(0);
   const [comment, setComment] = useState<string>("");
   const { orderId } = useLocalSearchParams();
   const { order } = useOrderContext();
+  const router = useRouter();
 
   const mockOrderItems: OrderItemDto[] = [
     { dishId: "1", dishName: "Feijoada", quantity: 3 },
@@ -28,6 +30,8 @@ const OrderReview = () => {
   const handleRatingChange = (value: number): void => {
     setRating(value);
   };
+  const params = useLocalSearchParams();
+  console.log("orderId recebido:", params.orderId);
 
   const handleSubmit = (): void => {
     console.log("Submitted review:", {
@@ -35,8 +39,13 @@ const OrderReview = () => {
       rating,
       comment,
     });
+    Toast.show({
+      type: "success",
+      text1: "Avaliação enviada com sucesso!",
+    });
     setRating(0);
     setComment("");
+    router.back();
   };
 
   // const handleSubmit = async (): Promise<void> => {

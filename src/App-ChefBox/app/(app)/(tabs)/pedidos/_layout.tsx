@@ -35,10 +35,7 @@ export default function PedidosPage() {
 
   const handleReviewOrder = (order: Order) => {
     setOrder(order);
-    router.push({
-      pathname: "/(app)/(tabs)/pedidos/orders-review/[orderId]",
-      params: { orderId: order.Id },
-    });
+    router.push("/(app)/avaliacao");
   };
 
   if (loading || loadingUser) {
