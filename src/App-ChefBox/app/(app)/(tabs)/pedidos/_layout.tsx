@@ -1,12 +1,18 @@
 import { fontFamily } from "@/constants/Styles";
 import { useSession } from "@/contexts/AuthContext";
 import { useOrderContext } from "@/contexts/OrderContext";
+import { Order } from "@/interfaces/order";
 import { useRouter } from "expo-router";
 import { useEffect } from "react";
 import { ActivityIndicator, ScrollView, StyleSheet, View } from "react-native";
 import { Button, Card, Text } from "react-native-paper";
 
-type OrderStatus = "PENDING" | "ACCEPTED" | "REJECTED" | "OUT_FOR_DELIVERY" | "DELIVERED";
+type OrderStatus =
+  | "PENDING"
+  | "ACCEPTED"
+  | "REJECTED"
+  | "OUT_FOR_DELIVERY"
+  | "DELIVERED";
 
 const statusMap: Record<OrderStatus, { color: string; label: string }> = {
   PENDING: { color: "#FFC107", label: "Pendente" },
@@ -18,7 +24,7 @@ const statusMap: Record<OrderStatus, { color: string; label: string }> = {
 
 export default function PedidosPage() {
   const { currentUser, signOut, loadingUser } = useSession();
-  const { orders, getAllOrders, loading, error } = useOrderContext();
+  const { orders, getAllOrders, setOrder, loading, error } = useOrderContext();
   const router = useRouter();
 
   useEffect(() => {
@@ -27,8 +33,9 @@ export default function PedidosPage() {
     }
   }, [currentUser]);
 
-  const handleReviewOrder = (orderId: string) => {
-    //redirect to review
+  const handleReviewOrder = (order: Order) => {
+    setOrder(order);
+    router.push("/(app)/avaliacao");
   };
 
   if (loading || loadingUser) {
@@ -49,14 +56,30 @@ export default function PedidosPage() {
 
   return (
     <View style={styles.container}>
-      <Text variant="headlineMedium" style={styles.headerBold}>MEUS PEDIDOS</Text>
+      <Text variant="headlineMedium" style={styles.headerBold}>
+        MEUS PEDIDOS
+      </Text>
       <ScrollView style={styles.scrollView}>
         {orders.map((order) => (
           <Card key={order.Id} style={styles.card}>
             <Card.Content>
               <View style={styles.statusRow}>
-                <View style={[styles.statusCircle, { backgroundColor: statusMap[order.Status as OrderStatus].color }]} />
-                <Text variant="titleMedium" style={[styles.statusLabel, { color: statusMap[order.Status as OrderStatus].color }]}>
+                <View
+                  style={[
+                    styles.statusCircle,
+                    {
+                      backgroundColor:
+                        statusMap[order.Status as OrderStatus].color,
+                    },
+                  ]}
+                />
+                <Text
+                  variant="titleMedium"
+                  style={[
+                    styles.statusLabel,
+                    { color: statusMap[order.Status as OrderStatus].color },
+                  ]}
+                >
                   {statusMap[order.Status as OrderStatus].label}
                 </Text>
               </View>
@@ -80,7 +103,7 @@ export default function PedidosPage() {
 
               <View style={styles.totalRow}>
                 <Text variant="titleMedium" style={styles.totalTextBold}>
-                  Total: R$ {order.TotalPrice.toFixed(2).replace('.', ',')}
+                  Total: R$ {order.TotalPrice.toFixed(2).replace(".", ",")}
                 </Text>
                 {order.Status === "PENDING" && (
                   <Button
@@ -95,7 +118,7 @@ export default function PedidosPage() {
                 {order.Status === "DELIVERED" && (
                   <Button
                     mode="contained"
-                    onPress={() => handleReviewOrder(order.Id)}
+                    onPress={() => handleReviewOrder(order)}
                     style={styles.actionButton}
                     textColor="#fff"
                   >

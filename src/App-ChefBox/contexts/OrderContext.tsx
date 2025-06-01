@@ -8,6 +8,7 @@ interface OrderContextType {
   order: Order | undefined; // Lista de pedidos
   createOrder: (order: CreateOrderDto) => Promise<Order>; // Função para criar pedido
   getAllOrders: (status?: string) => Promise<Order[]>;
+  setOrder: (order: Order) => void;
   loading: boolean; // Estado de carregamento
   error: string | null; // Estado de erro
 }
@@ -16,7 +17,9 @@ interface OrderContextType {
 const OrderContext = createContext<OrderContextType | undefined>(undefined);
 
 // Provider do contexto
-export const OrderProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
+export const OrderProvider: React.FC<{ children: ReactNode }> = ({
+  children,
+}) => {
   const [orders, setOrders] = useState<Order[]>([]);
   const [order, setOrder] = useState<Order>();
   const [loading, setLoading] = useState(false);
@@ -53,7 +56,17 @@ export const OrderProvider: React.FC<{ children: ReactNode }> = ({ children }) =
   };
 
   return (
-    <OrderContext.Provider value={{ orders, order, createOrder, getAllOrders, loading, error }}>
+    <OrderContext.Provider
+      value={{
+        orders,
+        order,
+        createOrder,
+        getAllOrders,
+        setOrder,
+        loading,
+        error,
+      }}
+    >
       {children}
     </OrderContext.Provider>
   );
@@ -63,7 +76,9 @@ export const OrderProvider: React.FC<{ children: ReactNode }> = ({ children }) =
 export const useOrderContext = (): OrderContextType => {
   const context = useContext(OrderContext);
   if (!context) {
-    throw new Error("useOrderContext deve ser usado dentro de um OrderProvider");
+    throw new Error(
+      "useOrderContext deve ser usado dentro de um OrderProvider"
+    );
   }
   return context;
 };

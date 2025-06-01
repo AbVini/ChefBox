@@ -1,4 +1,5 @@
-import { orderReviewService, Rating } from "@/services/orderReviewService/orderReviewService";
+import { Rating } from "@/interfaces/orderReview";
+import { orderReviewService } from "@/services/orderReviewService/orderReviewService";
 import { useState } from "react";
 
 export function useOrderReview(orderId: string) {
