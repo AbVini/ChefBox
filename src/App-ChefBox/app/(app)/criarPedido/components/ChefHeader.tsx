@@ -2,8 +2,9 @@ import IconBack from '@/assets/IconBack';
 import StarIcon from '@/assets/StarIcon';
 import AppText from '@/components/AppText';
 import { useChefMenuContext } from '@/contexts/MenuChefContext';
+import { useRouter } from 'expo-router';
 import React from 'react';
-import { View } from 'react-native';
+import { TouchableOpacity, View } from 'react-native';
 
 // Função utilitária para gerar cor baseada no nome
 function getColorFromName(name: string) {
@@ -29,15 +30,16 @@ function getInitials(name: string) {
 export default function ChefHeader() {
     const { notaMediaDoChef, quantidadeAvaliacoes, chefMenuData } = useChefMenuContext();
     const chef = chefMenuData?.chef;
+    const router = useRouter();
     if (!chef) return null;
     const chefIconColor = getColorFromName(chef.name);
 
     return (
         <View style={{ alignItems: "flex-start", marginBottom: 12, width: "100%", paddingTop: 32 }}>
             <View style={{ flexDirection: "row", alignItems: "center", gap: 10, marginBottom: 4 }}>
-                <View style={{ marginRight: 6 }}>
+                <TouchableOpacity style={{ marginRight: 6 }} onPress={() => router.back()} accessibilityRole="button" accessibilityLabel="Voltar">
                     <IconBack size={22} color="#E53935" />
-                </View>
+                </TouchableOpacity>
                 <View style={{ width: 40, height: 40, borderRadius: 20, backgroundColor: chefIconColor, justifyContent: "center", alignItems: "center" }}>
                     <AppText style={{ color: "#fff", fontWeight: "bold", fontSize: 18 }}>{getInitials(chef.name)}</AppText>
                 </View>

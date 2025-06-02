@@ -1,3 +1,4 @@
+import { useSession } from "@/contexts/AuthContext";
 import { useOrderContext } from "@/contexts/OrderContext";
 import { OrderItemDto } from "@/interfaces/order";
 import { Rating } from "@/interfaces/orderReview";
@@ -5,13 +6,13 @@ import { orderReviewService } from "@/services/orderReviewService/orderReviewSer
 import { useRouter } from "expo-router";
 import React, { useState } from "react";
 import {
-  FlatList,
-  ListRenderItem,
-  StyleSheet,
-  Text,
-  TextInput,
-  TouchableOpacity,
-  View,
+    FlatList,
+    ListRenderItem,
+    StyleSheet,
+    Text,
+    TextInput,
+    TouchableOpacity,
+    View,
 } from "react-native";
 import Toast from "react-native-toast-message";
 
@@ -19,6 +20,7 @@ const OrderReview = () => {
   const [rating, setRating] = useState<number>(0);
   const [comment, setComment] = useState<string>("");
   const { order } = useOrderContext();
+  const { currentUser } = useSession();
   const router = useRouter();
 
   // const mockOrderItems: OrderItemDto[] = [
@@ -48,7 +50,9 @@ const OrderReview = () => {
   // };
 
   const handleSubmit = async (): Promise<void> => {
-    if (!order?.Id) return;
+    if (!order?.Id || !currentUser?.id) return;
+    console.log('order:', order);
+    console.log('currentUser:', currentUser);
 
     const ratingMap: { [key: number]: Rating } = {
       1: "ONE",
@@ -71,6 +75,7 @@ const OrderReview = () => {
         rating: ratingMap[rating],
         comment,
         createdAt: new Date().toISOString(),
+        customerId: currentUser.id,
       });
 
       Toast.show({

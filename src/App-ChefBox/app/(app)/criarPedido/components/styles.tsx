@@ -234,6 +234,8 @@ export const styles = StyleSheet.create({
         margin: 20,
         borderRadius: 16,
         maxHeight: '80%',
+        maxWidth: '95%',
+        width: '95%',
     },
     modalHeader: {
         padding: 20,
@@ -332,12 +334,22 @@ export const styles = StyleSheet.create({
     modalButtons: {
         flexDirection: 'row',
         gap: 12,
+        marginTop: 8,
     },
     modalCancelButton: {
         flex: 1,
         borderColor: '#E53935',
+        borderWidth: 1,
+        backgroundColor: '#fff',
+        minHeight: 44,
+        justifyContent: 'center',
+        alignItems: 'center',
     },
     modalConfirmButton: {
         flex: 1,
+        backgroundColor: '#E53935',
+        minHeight: 44,
+        justifyContent: 'center',
+        alignItems: 'center',
     },
 });
