@@ -17,11 +17,15 @@ import { styles } from './components/styles';
 
 export default function Create() {
     const { chefId } = useLocalSearchParams();
-    const { chefMenuData, isLoading } = useChefMenuContext();
+    const { chefMenuData, isLoading, fetchChefMenu } = useChefMenuContext();
     const { modalState, hideModal, showError, showSuccess, showWarning } = useStatusModal();
     const dishes = chefMenuData?.dishes || [];
 
-
+    React.useEffect(() => {
+        if (chefId) {
+            fetchChefMenu(chefId as string);
+        }
+    }, [chefId]);
 
     const dishesWithOffer = dishes.map((dish, index) => {
         if (dish.specialOffer && dish.specialOffer.newPrice) {
@@ -232,6 +236,7 @@ export default function Create() {
                     rippleColor="#ffffffb3"
                     mode="contained"
                     onPress={handleCreateOrder}
+                    
                 >
                     <AppText style={styles.TotalTextButton}>Realizar Pedido</AppText>
                 </Button>

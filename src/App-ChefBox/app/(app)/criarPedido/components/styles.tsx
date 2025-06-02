@@ -13,7 +13,8 @@ export const styles = StyleSheet.create({
     text: {
         fontSize: 24,
         color: '#333',
-    },    itemContainer: {
+    },
+    itemContainer: {
         backgroundColor: "#fff",
         borderRadius: 8,
         margin: 10,
@@ -55,58 +56,153 @@ export const styles = StyleSheet.create({
         paddingVertical: 2,
         textAlign: "center",
         alignSelf: "flex-start",
-    },    itemDescription: {
+    },
+    itemDescription: {
         fontSize: 14,
         color: "#666",
-        marginTop: 10,
+        marginTop: 8,
         flexShrink: 1,
+        lineHeight: 20,
     },
     pratoTitle: {
         fontWeight: "bold",
         alignSelf: "flex-start",
-        fontSize: 20,
+        fontSize: 17,
         color: "#434343",
-    },    pratoQtd: {
+        flex: 1,
+        marginRight: 8,
+    },
+    pratoQtd: {
         flexDirection: "row",
+        alignItems: "center",
         justifyContent: "space-between",
-        alignItems: "center",
-    },    pratoNumber: {
+        marginTop: 12,
+        paddingHorizontal: 4,
+    },
+    quantitySection: {
         flexDirection: "row",
         alignItems: "center",
+        gap: 8,
+    },
+    quantityLabel: {
+        fontSize: 14,
+        color: "#666",
+        fontWeight: "500",
+    },
+    pratoNumber: {
+        flexDirection: "row",
+        alignItems: "center",
+        backgroundColor: "transparent",
+        borderRadius: 20,
+        paddingHorizontal: 0,
+        paddingVertical: 0,
+        minWidth: 0,
+        justifyContent: "center",
+        gap: 8,
     },
     qtdeTextButton: {
         color: "#E53935",
-        fontSize: 20,
+        fontSize: 18,
         fontWeight: "bold",
+        textAlign: "center",
+        padding: 0,
+        margin: 0,
+        lineHeight: 18,
     },
     qtdeButton: {
+        width: 36,
+        height: 36,
+        borderRadius: 18,
+        justifyContent: "center",
+        alignItems: "center",
+        marginHorizontal: 0,
+        backgroundColor: "#fff",
+        elevation: 2,
+        shadowColor: "#000",
+        shadowOffset: { width: 0, height: 1 },
+        shadowOpacity: 0.1,
+        shadowRadius: 2,
+        padding: 0,
         borderWidth: 1,
-        borderColor: "#e9e9e9",
-        width: 30,
-        height: 40,
+        borderColor: "#e0e0e0",
+        minHeight: 36,
+        minWidth: 36,
     },
     qtdeText: {
         fontSize: 18,
         fontWeight: "bold",
-        marginHorizontal: 10,
-    },    presentationContainer: {
+        marginHorizontal: 0,
+        minWidth: 22,
+        textAlign: "center",
+        backgroundColor: "transparent",
+        color: "#222",
+        marginLeft: 4,
+        marginRight: 4,
+    },
+    priceSection: {
+        alignItems: "flex-end",
+        justifyContent: "center",
+        minWidth: 80,
+    },
+    originalPrice: {
+        fontSize: 12,
+        color: "#999",
+        textDecorationLine: "line-through",
+        marginBottom: 2,
+    },
+    offerPrice: {
+        fontSize: 16,
+        fontWeight: "bold",
+        color: "#12c902c1",
+    },
+    regularPrice: {
+        fontSize: 16,
+        fontWeight: "bold",
+        color: "#333",
+    },
+    precoContainer: {
+        alignItems: "flex-end",
+        justifyContent: "center",
+        minWidth: 80,
+    },
+    presentationContainer: {
         flexDirection: "row",
         alignItems: "flex-start",
-        gap: 10,
+        gap: 12,
         flex: 1,
+    },
+    titleSection: {
+        flexDirection: "row",
+        alignItems: "flex-start",
+        justifyContent: "space-between",
+        marginBottom: 4,
+        width: "100%",
     },
     imagemContainer: {
         width: 70,
         height: 70,
-        borderRadius: 50,
+        borderRadius: 35,
+        backgroundColor: "#f0f0f0",
+    },
+    ofertaLabel: {
         backgroundColor: "#E53935",
+        borderRadius: 6,
+        paddingHorizontal: 8,
+        paddingVertical: 4,
+        alignSelf: 'flex-start',
+    },
+    ofertaText: {
+        color: "#fff",
+        fontSize: 10,
+        fontWeight: "bold",
+        textAlign: "center",
     },
     TotalPagar: {
         fontWeight: "bold",
-        fontSize: 22,
+        fontSize: 16,
     },
     TotalPreco: {
-        fontSize: 24,
+        fontSize: 20,
         fontWeight: "bold",
     },
     TotalContainer: {
@@ -116,16 +212,26 @@ export const styles = StyleSheet.create({
         borderTopColor: "#e0e0e0",
         flexDirection: "row",
         justifyContent: "space-between",
-    },    TotalTextButton: {
-        color: "#fff"
+        alignItems: "center",
+    },
+    TotalTextButton: {
+        color: "#fff",
+        fontSize: 15,
+        fontWeight: "bold",
+        textAlign: "center",
+        minWidth: 80,
     },
     TotalButton: {
         borderRadius: 10,
         justifyContent: "center",
         alignItems: "center",
+        paddingHorizontal: 18,
+        paddingVertical: 8,
+        minWidth: 120,
+        height: 40,
+        width: "auto",
+        backgroundColor: "#E53935",
     },
-    
-    // Modal Styles
     modalContainer: {
         backgroundColor: '#fff',
         margin: 20,
@@ -229,12 +335,12 @@ export const styles = StyleSheet.create({
     modalButtons: {
         flexDirection: 'row',
         gap: 12,
-    },    modalCancelButton: {
+    },
+    modalCancelButton: {
         flex: 1,
         borderColor: '#E53935',
     },
     modalConfirmButton: {
         flex: 1,
     },
-
 });
