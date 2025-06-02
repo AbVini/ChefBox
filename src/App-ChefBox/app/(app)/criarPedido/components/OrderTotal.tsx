@@ -25,7 +25,7 @@ export default function OrderTotal({ total, onCreateOrder }: OrderTotalProps) {
                 mode="contained"
                 onPress={onCreateOrder}
             >
-                <AppText style={styles.TotalTextButton}>Realizar Pedido</AppText>
+                Realizar Pedido
             </Button>
         </View>
     );

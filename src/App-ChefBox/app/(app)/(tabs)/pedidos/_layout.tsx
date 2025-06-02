@@ -3,8 +3,8 @@ import { useSession } from "@/contexts/AuthContext";
 import { useOrderContext } from "@/contexts/OrderContext";
 import { Order } from "@/interfaces/order";
 import { useRouter } from "expo-router";
-import { useEffect } from "react";
-import { ActivityIndicator, ScrollView, StyleSheet, View } from "react-native";
+import { useCallback, useEffect, useState } from "react";
+import { ActivityIndicator, RefreshControl, ScrollView, StyleSheet, View } from "react-native";
 import { Button, Card, Text } from "react-native-paper";
 
 type OrderStatus =
@@ -26,12 +26,19 @@ export default function PedidosPage() {
   const { currentUser, signOut, loadingUser } = useSession();
   const { orders, getAllOrders, setOrder, loading, error } = useOrderContext();
   const router = useRouter();
+  const [refreshing, setRefreshing] = useState(false);
 
   useEffect(() => {
     if (currentUser) {
       getAllOrders();
     }
   }, [currentUser]);
+
+  const onRefresh = useCallback(async () => {
+    setRefreshing(true);
+    await getAllOrders();
+    setRefreshing(false);
+  }, [getAllOrders]);
 
   const handleReviewOrder = (order: Order) => {
     setOrder(order);
@@ -59,7 +66,12 @@ export default function PedidosPage() {
       <Text variant="headlineMedium" style={styles.headerBold}>
         MEUS PEDIDOS
       </Text>
-      <ScrollView style={styles.scrollView}>
+      <ScrollView
+        style={styles.scrollView}
+        refreshControl={
+          <RefreshControl refreshing={refreshing} onRefresh={onRefresh} colors={["#36bfec"]} />
+        }
+      >
         {orders.map((order) => (
           <Card key={order.Id} style={styles.card}>
             <Card.Content>
@@ -85,11 +97,8 @@ export default function PedidosPage() {
               </View>
 
               <View style={styles.chefRow}>
-                <View style={[styles.avatar, { backgroundColor: "#36bfec" }]}>
-                  <Text style={styles.avatarText}>{order.ChefInitials}</Text>
-                </View>
                 <Text variant="titleMedium" style={styles.chefNameBold}>
-                  {order.ChefName} - Nº {order.OrderNumber}
+                  {order.ChefName} <Text style={{fontWeight: 'normal', color: '#333'}}>Pedido Nº: {order.OrderNumber}</Text>
                 </Text>
               </View>
 
@@ -162,9 +171,11 @@ const styles = StyleSheet.create({
   },
   headerBold: {
     fontFamily: fontFamily.bold,
-    textAlign: "center",
-    marginVertical: 18,
+    textAlign: "left",
+    marginVertical: 12,
     color: "#333",
+    fontSize: 18,
+    marginLeft: 16,
   },
   card: {
     marginHorizontal: 14,
@@ -175,6 +186,7 @@ const styles = StyleSheet.create({
     shadowRadius: 2,
     elevation: 2,
     borderRadius: 8,
+    backgroundColor: "#fff",
   },
   statusRow: {
     flexDirection: "row",
@@ -182,9 +194,9 @@ const styles = StyleSheet.create({
     marginBottom: 6,
   },
   statusCircle: {
-    width: 12,
-    height: 12,
-    borderRadius: 6,
+    width: 8,
+    height: 8,
+    borderRadius: 4,
     marginRight: 6,
   },
   statusLabel: {

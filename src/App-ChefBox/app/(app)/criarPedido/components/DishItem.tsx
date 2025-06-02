@@ -28,13 +28,13 @@ export default function DishItem({ dish, quantity, onUpdateQuantity }: DishItemP
                     style={styles.imagemContainer}
                 />
                 <View style={{ flex: 1 }}>
-                    <View style={{ flexDirection: "row", alignItems: "center", gap: 10 }}>
+                    <View style={styles.titleSection}>
                         <AppText style={styles.pratoTitle}>
                             {dish.name}
                         </AppText>
                         {dish.hasOffer && (
-                            <View style={{ position: "relative", right: 50, bottom: 35, backgroundColor: "#E53935", borderRadius: 8, paddingHorizontal: 6, paddingVertical: 6 }}>
-                                <AppText style={{ color: "#fff", fontSize: 10, fontWeight: "bold" }}>
+                            <View style={styles.ofertaLabel}>
+                                <AppText style={styles.ofertaText}>
                                     🔥 OFERTA
                                 </AppText>
                             </View>
@@ -45,9 +45,12 @@ export default function DishItem({ dish, quantity, onUpdateQuantity }: DishItemP
                     </AppText>
                 </View>
             </View>
+            
+            {/* Row com Quantidade e Preço */}
             <View style={styles.pratoQtd}>
-                <View style={{ flexDirection: "row", alignItems: "center", gap: 10 }}>
-                    <AppText>Qtde:</AppText>
+                {/* Seção da Quantidade - Esquerda */}
+                <View style={styles.quantitySection}>
+                    <AppText style={styles.quantityLabel}>Qtde:</AppText>
                     <View style={styles.pratoNumber}>
                         <Button
                             style={styles.qtdeButton}
@@ -56,9 +59,7 @@ export default function DishItem({ dish, quantity, onUpdateQuantity }: DishItemP
                         >
                             <AppText style={styles.qtdeTextButton}>-</AppText>
                         </Button>
-                        <AppText style={styles.qtdeText}>
-                            {quantity}
-                        </AppText>
+                        <AppText style={styles.qtdeText}>{quantity}</AppText>
                         <Button
                             style={styles.qtdeButton}
                             onPress={() => onUpdateQuantity(dish.id, quantity + 1)}
@@ -68,18 +69,20 @@ export default function DishItem({ dish, quantity, onUpdateQuantity }: DishItemP
                         </Button>
                     </View>
                 </View>
-                <View>
+
+                {/* Seção do Preço - Direita */}
+                <View style={styles.priceSection}>
                     {dish.hasOffer ? (
                         <>
-                            <AppText style={{ fontSize: 12, color: "#999", textDecorationLine: "line-through" }}>
+                            <AppText style={styles.originalPrice}>
                                 R$ {dish.originalPrice.toFixed(2).replace(".", ",")}
                             </AppText>
-                            <AppText style={{ fontSize: 16, fontWeight: "bold", color: "#12c902c1" }}>
+                            <AppText style={styles.offerPrice}>
                                 R$ {dish.price.toFixed(2).replace(".", ",")}
                             </AppText>
                         </>
                     ) : (
-                        <AppText style={{ fontSize: 16, fontWeight: "bold" }}>
+                        <AppText style={styles.regularPrice}>
                             R$ {dish.price.toFixed(2).replace(".", ",")}
                         </AppText>
                     )}
