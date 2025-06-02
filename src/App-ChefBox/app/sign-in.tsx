@@ -83,6 +83,9 @@ export default function SignIn() {
             onBlur={onBlur}
             onChangeText={onChange}
             value={value}
+            style={{ backgroundColor: '#fff', color: '#222' }}
+            theme={{ colors: { text: '#222', primary: '#222', placeholder: '#888' } }}
+            textColor="#222"
           />
         )}
         name="email"
@@ -109,6 +112,9 @@ export default function SignIn() {
             onChangeText={onChange}
             value={value}
             secureTextEntry={true}
+            style={{ backgroundColor: '#fff', color: '#222' }}
+            theme={{ colors: { text: '#222', primary: '#222', placeholder: '#888' } }}
+            textColor="#222"
           />
         )}
         name="password"
@@ -137,7 +143,13 @@ export default function SignIn() {
         loading={isLoading}
         style={{
           marginTop: 10,
+          borderRadius: 12,
+          minHeight: 48,
+          justifyContent: 'center',
+          alignItems: 'center',
+          paddingVertical: 0,
         }}
+        labelStyle={{ color: '#fff', fontWeight: 'bold', fontSize: 16, textAlignVertical: 'center', textAlign: 'center', lineHeight: 22 }}
       >
         Entrar
       </Button>
