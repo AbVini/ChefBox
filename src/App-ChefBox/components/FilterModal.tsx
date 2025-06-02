@@ -1,17 +1,17 @@
+import { colors, fontFamily } from "@/constants/Styles";
+import MaterialCommunityIcons from "@expo/vector-icons/MaterialCommunityIcons";
 import React, { useEffect, useRef } from "react";
 import {
+  Animated,
+  Dimensions,
   Modal,
-  View,
   StyleSheet,
   TouchableOpacity,
   TouchableWithoutFeedback,
-  Animated,
-  Dimensions,
+  View,
 } from "react-native";
-import { TextInput, Button } from "react-native-paper";
+import { TextInput } from "react-native-paper";
 import AppText from "./AppText";
-import { colors, fontFamily } from "@/constants/Styles";
-import MaterialCommunityIcons from "@expo/vector-icons/MaterialCommunityIcons";
 
 interface FilterModalProps {
   visible: boolean;
@@ -151,23 +151,20 @@ export default function FilterModal({
               </View>
 
               <View style={styles.buttonContainer}>
-                <Button
-                  mode="outlined"
+                <TouchableOpacity
                   onPress={handleClear}
                   style={[styles.button, styles.clearButton]}
-                  labelStyle={styles.clearButtonText}
+                  activeOpacity={0.8}
                 >
-                  Limpar
-                </Button>
-                <Button
-                  mode="contained"
+                  <AppText style={{ color: '#444', fontWeight: 'bold', fontSize: 16, textAlign: 'center' }}>Limpar</AppText>
+                </TouchableOpacity>
+                <TouchableOpacity
                   onPress={handleApply}
                   style={[styles.button, styles.applyButton]}
-                  labelStyle={styles.applyButtonText}
-                  buttonColor={colors.primary}
+                  activeOpacity={0.8}
                 >
-                  Aplicar
-                </Button>
+                  <AppText style={{ color: '#fff', fontWeight: 'bold', fontSize: 16, textAlign: 'center' }}>Aplicar</AppText>
+                </TouchableOpacity>
               </View>
             </Animated.View>
           </TouchableWithoutFeedback>
@@ -231,22 +228,23 @@ const styles = StyleSheet.create({
   buttonContainer: {
     flexDirection: "row",
     gap: 12,
+    marginTop: 24,
   },
   button: {
     flex: 1,
-    paddingVertical: 6,
-  },  clearButton: {
-    borderColor: "#ccc",
+    paddingVertical: 14,
+    borderRadius: 12,
+    justifyContent: 'center',
+    alignItems: 'center',
+    minHeight: 48,
   },
-  clearButtonText: {
-    color: "#444",
-    fontFamily: fontFamily.medium,
+  clearButton: {
+    borderColor: "#ccc",
+    backgroundColor: "#fff",
+    borderWidth: 1,
   },
   applyButton: {
     elevation: 0,
-  },
-  applyButtonText: {
-    color: "#fff",
-    fontFamily: fontFamily.medium,
+    backgroundColor: colors.primary,
   },
 });
