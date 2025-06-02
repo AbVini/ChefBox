@@ -27,28 +27,26 @@ export default function Profile() {
             <Avatar.Icon size={80} icon="account" />
           </View>
 
-          <Text style={styles.name}>{currentUser?.name || "Usuário"}</Text>
+          <Text style={[styles.name, { color: "#222" }]}>{currentUser?.name || "Usuário"}</Text>
 
           <View style={styles.infoContainer}>
-            <Text style={styles.label}>Email:</Text>
-            <Text style={styles.value}>{currentUser?.email || "-"}</Text>
+            <Text style={[styles.label, { color: "#222" }]}>Email:</Text>
+            <Text style={[styles.value, { color: "#222" }]}>{currentUser?.email || "-"}</Text>
           </View>
 
           <Divider style={styles.divider} />
 
           <View style={styles.infoContainer}>
-            <Text style={styles.label}>Endereço:</Text>
-            <Text style={styles.value}>
-              {currentUser?.address || "Não informado"}
-            </Text>
+            <Text style={[styles.label, { color: "#222" }]}>Endereço:</Text>
+            <Text style={[styles.value, { color: "#222" }]}> {currentUser?.address || "Não informado"}</Text>
           </View>
 
           {currentUser?.about && (
             <>
               <Divider style={styles.divider} />
               <View style={styles.infoContainer}>
-                <Text style={styles.label}>Sobre:</Text>
-                <Text style={styles.value}>{currentUser.about}</Text>
+                <Text style={[styles.label, { color: "#222" }]}>Sobre:</Text>
+                <Text style={[styles.value, { color: "#222" }]}>{currentUser.about}</Text>
               </View>
             </>
           )}
@@ -60,6 +58,7 @@ export default function Profile() {
         onPress={() => router.push("/perfil/editar")}
         buttonColor={colors.primary}
         style={styles.button}
+        textColor="#fff"
       >
         Editar Perfil
       </Button>
@@ -71,6 +70,7 @@ export default function Profile() {
           router.replace("/sign-in");
         }}
         style={styles.button}
+        textColor="#222"
       >
         Sair do Aplicativo
       </Button>
@@ -90,6 +90,8 @@ const styles = StyleSheet.create({
   card: {
     marginBottom: 16,
     elevation: 2,
+    backgroundColor: "#fff",
+    borderRadius: 8,
   },
   cardContent: {
     alignItems: "center",

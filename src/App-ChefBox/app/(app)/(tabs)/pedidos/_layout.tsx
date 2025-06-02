@@ -175,6 +175,7 @@ const styles = StyleSheet.create({
     shadowRadius: 2,
     elevation: 2,
     borderRadius: 8,
+    backgroundColor: "#fff",
   },
   statusRow: {
     flexDirection: "row",

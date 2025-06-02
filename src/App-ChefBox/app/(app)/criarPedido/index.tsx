@@ -5,6 +5,7 @@ import { useChefMenuContext } from '@/contexts/MenuChefContext';
 import { useStatusModal } from '@/hooks/useStatusModal';
 import { CreateOrder } from '@/services/orderService';
 import { Image } from 'expo-image';
+import { useLocalSearchParams } from "expo-router";
 import React from 'react';
 import { ScrollView, View } from 'react-native';
 import { Button } from 'react-native-paper';
@@ -15,6 +16,7 @@ import { styles } from './components/styles';
 
 
 export default function Create() {
+    const { chefId } = useLocalSearchParams();
     const { chefMenuData, isLoading } = useChefMenuContext();
     const { modalState, hideModal, showError, showSuccess, showWarning } = useStatusModal();
     const dishes = chefMenuData?.dishes || [];

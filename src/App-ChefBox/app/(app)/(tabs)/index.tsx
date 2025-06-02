@@ -1,10 +1,54 @@
 import AppText from "@/components/AppText";
 import FilterModal from "@/components/FilterModal";
 import { colors, fontFamily } from "@/constants/Styles";
+import api from "@/services/api";
+import { translateFoodType } from "@/utils/translations";
 import MaterialCommunityIcons from "@expo/vector-icons/MaterialCommunityIcons";
 import { useRouter } from "expo-router";
-import React, { useState, useMemo } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { ScrollView, StyleSheet, TouchableOpacity, View } from "react-native";
+
+// Definir o tipo para Chef
+type Chef = {
+  id: string;
+  name: string;
+  initials: string;
+  email: string;
+  password?: string;
+  type?: string;
+  foodType?: string | null;
+  address?: string;
+  city?: string;
+  about?: string;
+  createdAt?: string;
+  updatedAt?: string;
+  isOpen?: boolean;
+  operatingHours?: any[];
+  paymentInfo?: any[];
+  dishOptions?: number;
+  dishes?: any[];
+};
+
+// Função utilitária para gerar cor baseada no nome
+function getColorFromName(name: string) {
+  const colors = ["#36bfec", "#f9a73e", "#8a43c9", "#e74c3c", "#2c3e50", "#27ae60", "#e67e22", "#e84393", "#00b894", "#fdcb6e"];
+  let hash = 0;
+  for (let i = 0; i < name.length; i++) {
+    hash = name.charCodeAt(i) + ((hash << 5) - hash);
+  }
+  const index = Math.abs(hash) % colors.length;
+  return colors[index];
+}
+
+// Função para pegar as iniciais
+function getInitials(name: string) {
+  if (!name) return "--";
+  const parts = name.trim().split(" ");
+  if (parts.length === 1) {
+    return parts[0].substring(0, 2).toUpperCase();
+  }
+  return (parts[0][0] + parts[1][0]).toUpperCase();
+}
 
 export default function Index() {
   const router = useRouter();
@@ -17,63 +61,25 @@ export default function Index() {
     foodType: "",
   });
 
-  // Dados simulados dos chefs (baseados na imagem)
-  const chefs = [
-    {
-      id: "68102a37060482cb0f7257dd",
-      name: "Leonardo Cardoso",
-      initials: "LC",
-      specialty: "Brasileira",
-      dishOptions: 8,
-      description:
-        "Chef especializado em culinária mineira contemporânea com mais de 15 anos de experiência. Formado pela Escola de Gastronomia...",
-      location: "BELO HORIZONTE",
-      backgroundColor: "#36bfec",
-    },
-    {
-      id: '68102a37060482cb0f7257de',
-      name: "Mariana Santos",
-      initials: "MS",
-      specialty: "Saudável",
-      dishOptions: 5, 
-      description:
-        "Chef especializada em culinária saudável e funcional. Apaixonada por criar pratos que combinam sabor e nutrição.",
-      location: "BELO HORIZONTE",
-      backgroundColor: "#f9a73e",
-    },    {
-      id: '68102a37060482cb0f7257df',
-      name: "Jorge Cavalcanti",
-      initials: "JC",
-      specialty: "Italiana",
-      dishOptions: 6,
-      description:
-        "Trabalhou como chef auxiliar em uma renomada cozinha italiana...",
-      location: "CONTAGEM",
-      backgroundColor: "#8a43c9",
-    },
-    {
-      id: '68102a37060482cb0f7257e0',
-      name: "Fernanda Silva",
-      initials: "FS",
-      specialty: "Mexicana",
-      dishOptions: 9,
-      description:
-        "Chef especializada em culinária mexicana autêntica. Apaixonada por especiarias e sabores intensos, combina tradição mexicana com toques brasileiros.",
-      location: "BELO HORIZONTE",
-      backgroundColor: "#e74c3c",
-    },
-    {
-      id: '68102a37060482cb0f7257e1',
-      name: "Carlos Yamamoto",
-      initials: "CY",
-      specialty: "Japonesa",
-      dishOptions: 7,
-      description:
-        "Chef brasileiro descendente de japoneses, especialista em culinária tradicional japonesa. Mestre em técnicas de preparo de peixes e frutos do mar.",
-      location: "BELO HORIZONTE",
-      backgroundColor: "#2c3e50",
-    },
-  ];
+  const [chefs, setChefs] = useState<Chef[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    async function fetchChefs() {
+      setLoading(true);
+      setError("");
+      try {
+        const response = await api.get("/chef");
+        setChefs(response.data);
+      } catch (err) {
+        setError("Erro ao buscar chefs");
+      } finally {
+        setLoading(false);
+      }
+    }
+    fetchChefs();
+  }, []);
 
   // Filtrar chefs com base nos filtros aplicados
   const filteredChefs = useMemo(() => {
@@ -82,12 +88,11 @@ export default function Index() {
         ? chef.name.toLowerCase().includes(filters.name.toLowerCase())
         : true;
       const matchesCity = filters.city
-        ? chef.location.toLowerCase().includes(filters.city.toLowerCase())
+        ? (chef.city || "").toLowerCase().includes(filters.city.toLowerCase())
         : true;
       const matchesFoodType = filters.foodType
-        ? chef.specialty.toLowerCase().includes(filters.foodType.toLowerCase())
+        ? (chef.foodType || "").toLowerCase().includes(filters.foodType.toLowerCase())
         : true;
-
       return matchesName && matchesCity && matchesFoodType;
     });
   }, [chefs, filters]);
@@ -139,46 +144,54 @@ export default function Index() {
       </TouchableOpacity>
 
       <ScrollView style={styles.scrollView}>
-        {filteredChefs.map((chef) => (
+        {loading && (
+          <View style={styles.emptyState}>
+            <AppText style={styles.emptyStateText}>Carregando chefs...</AppText>
+          </View>
+        )}
+        {error && (
+          <View style={styles.emptyState}>
+            <AppText style={styles.emptyStateText}>{error}</AppText>
+          </View>
+        )}
+        {!loading && !error && filteredChefs.map((chef) => (
           <React.Fragment key={chef.id}>
             <TouchableOpacity
               style={styles.chefCard}
-              onPress={() => router.push("/pedidos")}
+              onPress={() => router.push({ pathname: "/criarPedido", params: { chefId: chef.id } })}
             >
               <View style={styles.chefHeader}>
                 <View
                   style={[
                     styles.chefAvatar,
-                    { backgroundColor: chef.backgroundColor },
+                    { backgroundColor: getColorFromName(chef.name) },
                   ]}
                 >
-                  <AppText style={styles.chefInitials}>{chef.initials}</AppText>
+                  <AppText style={styles.chefInitials}>{getInitials(chef.name)}</AppText>
                 </View>
 
                 <View style={styles.chefInfo}>
                   <AppText style={styles.chefName}>{chef.name}</AppText>
-                  <View style={styles.specialtyContainer}>
-                    <AppText style={styles.specialtyText}>
-                      {chef.specialty}
-                    </AppText>
+                  <View style={{ flexDirection: "row", alignItems: "center" }}>
+                    <View style={styles.specialtyContainer}>
+                      <AppText style={styles.specialtyText}>
+                        {chef.foodType ? translateFoodType(chef.foodType) : "-"}
+                      </AppText>
+                    </View>
                   </View>
-                  <AppText style={styles.dishOptions}>
-                    {chef.dishOptions} opções de pratos
-                  </AppText>
                 </View>
               </View>
 
               <View style={styles.chefDescription}>
                 <AppText style={styles.descriptionText}>
-                  {chef.description}
+                  {chef.about}
                 </AppText>
-                <AppText style={styles.locationText}>{chef.location}</AppText>
+                <AppText style={styles.locationText}>{chef.city || ""}</AppText>
               </View>
             </TouchableOpacity>
           </React.Fragment>
         ))}
-        
-        {filteredChefs.length === 0 && (
+        {!loading && !error && filteredChefs.length === 0 && (
           <View style={styles.emptyState}>
             <MaterialCommunityIcons 
               name="chef-hat" 
