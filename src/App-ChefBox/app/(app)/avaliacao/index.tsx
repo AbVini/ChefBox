@@ -22,6 +22,15 @@ const OrderReview = () => {
   const { order } = useOrderContext();
   const { currentUser } = useSession();
   const router = useRouter();
+  const formatDate = order?.CreatedAt
+    ? `${order.CreatedAt.toLocaleDateString("pt-BR", {
+        day: "2-digit",
+        month: "2-digit",
+      })} às ${order.CreatedAt.toLocaleTimeString("pt-BR", {
+        hour: "2-digit",
+        minute: "2-digit",
+      })}`
+    : "";
 
   // const mockOrderItems: OrderItemDto[] = [
   //   { dishId: "1", dishName: "Feijoada", quantity: 3 },
@@ -118,25 +127,20 @@ const OrderReview = () => {
     );
   }
 
-  // console.log("TODO: Valores para adicionar ali no que está mockado",
-  //   order?.ChefInitials,
-  //   order?.ChefName - order?.OrderNumber,
-  //   order?.CreatedAt
-  // );
-
   return (
     <View style={styles.container}>
       <Text style={styles.title}>AVALIAÇÃO DO PEDIDO</Text>
       <View style={styles.chefCard}>
         <View style={styles.avatar}>
-          <Text style={styles.avatarText}>LC</Text>
+          <Text style={styles.avatarText}>{order?.ChefInitials}</Text>
         </View>
         <View style={{ flex: 1 }}>
           <Text style={styles.chefName}>
-            <Text style={{ fontWeight: "bold" }}>Leonardo Cardoso</Text> - Nº
-            1236
+            <Text style={{ fontWeight: "bold" }}>{order?.ChefName}</Text>
+            <Text> — Nº {order?.OrderNumber}</Text>
           </Text>
-          <Text style={styles.orderDate}>17/05 às 17:53</Text>
+
+          <Text style={styles.orderDate}>{formatDate}</Text>
         </View>
         <Text style={styles.arrow}>{">"}</Text>
       </View>
