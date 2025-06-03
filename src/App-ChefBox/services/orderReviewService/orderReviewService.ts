@@ -2,7 +2,7 @@ import { ReviewRequest } from "@/interfaces/orderReview";
 import api from "../api";
 
 export const orderReviewService = {
-    async addReview(orderId: string, review: ReviewRequest & { customerId: string }): Promise<void> {
+    async addReview(orderId: string, review: ReviewRequest): Promise<void> {
         try {
             console.log('Enviando avaliação para API:', { orderId, ...review });
             await api.post(`/order/${orderId}/review`, review);
