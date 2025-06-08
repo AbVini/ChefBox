@@ -10,14 +10,14 @@ Chefbox
 
 ## Identidade Visual (Marca, Design)
 
-!(https://github.com/user-attachments/assets/38ee816a-a3e5-48a8-aaa9-c4d172913bda)
+https://github.com/user-attachments/assets/38ee816a-a3e5-48a8-aaa9-c4d172913bda
 
-!(https://github.com/user-attachments/assets/2e59a204-7239-4734-b0f8-1904d6d9236c)
+https://github.com/user-attachments/assets/2e59a204-7239-4734-b0f8-1904d6d9236c
 
 
 ## Conjunto de Slides (Estrutura)
 
-(https://www.canva.com/design/DAGpgBwxYfY/dXzJgKuw0rNptpxT_8MUwA/edit?utm_content=DAGpgBwxYfY&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton)
+https://www.canva.com/design/DAGpgBwxYfY/dXzJgKuw0rNptpxT_8MUwA/edit?utm_content=DAGpgBwxYfY&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton
 
 ## Apresentação
 
