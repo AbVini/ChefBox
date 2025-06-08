@@ -42,21 +42,30 @@ public class OrderService
 
     public async Task<ServiceResult<Order>> AddReview(string orderId, string customerId, Review review)
     {
-        var order = await _ordersCollection.Find(o => o.Id.ToString().Equals(orderId) && o.CustomerId.ToString().Trim().Equals(customerId)).FirstOrDefaultAsync();
-        if (order == null)
-            return new ServiceResult<Order>().SetError("Pedido não encontrado");
+        if (!ObjectId.TryParse(orderId, out ObjectId parsedOrderId))
+            return new ServiceResult<Order>().SetError("Formato de ID do pedido inválido");
 
-        if (order.Status != OrderStatus.DELIVERED) // Uso do enum corrigido
+        if (!ObjectId.TryParse(customerId, out ObjectId parsedCustomerId))
+            return new ServiceResult<Order>().SetError("Formato de ID do cliente inválido");
+
+        var order = await _ordersCollection.Find(o => o.Id.ToString() == orderId).FirstOrDefaultAsync();
+
+        if (order == null)
+            return new ServiceResult<Order>().SetError($"Pedido não encontrado");
+
+        if (order.CustomerId != customerId)
+            return new ServiceResult<Order>().SetError("Este pedido não pertence ao cliente informado");
+
+        if (order.Status != OrderStatus.DELIVERED)
             return new ServiceResult<Order>().SetError("Pedido não entregue");
 
         review.CustomerId = customerId;
         order.Reviews.Add(review);
 
         var update = Builders<Order>.Update.Set(o => o.Reviews, order.Reviews);
-        await _ordersCollection.UpdateOneAsync(o => o.Id == orderId, update);
+        await _ordersCollection.UpdateOneAsync(o => o.Id.ToString() == orderId, update);
 
         return new ServiceResult<Order>(order);
-
     }
 
     public async Task<ServiceResult<List<object>>> GetReviewsByChef(string chefId)
@@ -319,14 +328,14 @@ public class OrderService
             return result.SetError("Nenhum pedido encontrado.");
 
         var chefIds = orders.Select(o => o.ChefId).Distinct().ToList();
-        
+
         var chefs = await _userCollection.Find(u => chefIds.Contains(u.Id)).ToListAsync();
         var chefDict = chefs.ToDictionary(c => c.Id, c => c);
 
-        var customerOrders = orders.Select(order => 
+        var customerOrders = orders.Select(order =>
         {
             var chef = chefDict.GetValueOrDefault(order.ChefId);
-            
+
             return new CustomerOrderDto
             {
                 Id = order.Id,

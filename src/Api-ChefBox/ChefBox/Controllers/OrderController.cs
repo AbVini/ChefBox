@@ -50,7 +50,7 @@ namespace ChefBox.Controllers
         }
 
         [HttpGet("chef/reviews/{chefId}")]
-        public async Task<IActionResult> GetReviewsByChef([FromRoute]string chefId)
+        public async Task<IActionResult> GetReviewsByChef([FromRoute] string chefId)
         {
             if (string.IsNullOrEmpty(chefId))
                 return BadRequest("Usuário não pode ser nulo ou vazio.");

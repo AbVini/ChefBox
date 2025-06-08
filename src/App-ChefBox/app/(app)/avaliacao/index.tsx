@@ -1,26 +1,24 @@
-import { useSession } from "@/contexts/AuthContext";
+import React, { useState } from "react";
+import {
+  FlatList,
+  ListRenderItem,
+  StyleSheet,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  View,
+} from "react-native";
+import Toast from "react-native-toast-message";
+import { useRouter } from "expo-router";
 import { useOrderContext } from "@/contexts/OrderContext";
 import { OrderItemDto } from "@/interfaces/order";
 import { Rating } from "@/interfaces/orderReview";
 import { orderReviewService } from "@/services/orderReviewService/orderReviewService";
-import { useRouter } from "expo-router";
-import React, { useState } from "react";
-import {
-    FlatList,
-    ListRenderItem,
-    StyleSheet,
-    Text,
-    TextInput,
-    TouchableOpacity,
-    View,
-} from "react-native";
-import Toast from "react-native-toast-message";
 
 const OrderReview = () => {
   const [rating, setRating] = useState<number>(0);
   const [comment, setComment] = useState<string>("");
   const { order } = useOrderContext();
-  const { currentUser } = useSession();
   const router = useRouter();
   const formatDate = order?.CreatedAt
     ? `${order.CreatedAt.toLocaleDateString("pt-BR", {
@@ -32,36 +30,22 @@ const OrderReview = () => {
       })}`
     : "";
 
-  // const mockOrderItems: OrderItemDto[] = [
-  //   { dishId: "1", dishName: "Feijoada", quantity: 3 },
-  //   { dishId: "2", dishName: "Arroz", quantity: 1 },
-  //   { dishId: "3", dishName: "Salada", quantity: 3 },
-  //   { dishId: "4", dishName: "Suco de laranja", quantity: 1 },
-  // ];
-
   const handleRatingChange = (value: number): void => {
     setRating(value);
   };
 
-  // const handleSubmit = (): void => {
-  //   console.log("Submitted review:", {
-  //     orderId: order?.Id,
-  //     rating,
-  //     comment,
-  //   });
-  //   Toast.show({
-  //     type: "success",
-  //     text1: "Avaliação enviada com sucesso!",
-  //   });
-  //   setRating(0);
-  //   setComment("");
-  //   router.back();
-  // };
-
   const handleSubmit = async (): Promise<void> => {
-    if (!order?.Id || !currentUser?.id) return;
-    console.log('order:', order);
-    console.log('currentUser:', currentUser);
+    if (!order?.Id) return;
+    console.log("order:", order);
+
+    if (order.Status !== "DELIVERED") {
+      Toast.show({
+        type: "error",
+        text1: "Não é possível avaliar",
+        text2: "O pedido precisa estar entregue para ser avaliado",
+      });
+      return;
+    }
 
     const ratingMap: { [key: number]: Rating } = {
       1: "ONE",
@@ -84,7 +68,6 @@ const OrderReview = () => {
         rating: ratingMap[rating],
         comment,
         createdAt: new Date().toISOString(),
-        customerId: currentUser.id,
       });
 
       Toast.show({
@@ -99,7 +82,7 @@ const OrderReview = () => {
       Toast.show({
         type: "error",
         text1: "Erro ao enviar avaliação",
-        text2: error.message,
+        text2: error.message || "Ocorreu um erro ao enviar sua avaliação",
       });
     }
   };
@@ -126,6 +109,8 @@ const OrderReview = () => {
       </View>
     );
   }
+
+  console.log(order);
 
   return (
     <View style={styles.container}>
