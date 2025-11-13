@@ -2,6 +2,14 @@
 
 echo "=== Configuração do MongoDB com Replica Set ==="
 
+if [ -z "${MONGO_INITDB_ROOT_USERNAME}" ] || [ -z "${MONGO_INITDB_ROOT_PASSWORD}" ]; then
+  echo "Erro: defina as variáveis de ambiente MONGO_INITDB_ROOT_USERNAME e MONGO_INITDB_ROOT_PASSWORD antes de executar este script."
+  exit 1
+fi
+
+MONGO_USER="${MONGO_INITDB_ROOT_USERNAME}"
+MONGO_PASS="${MONGO_INITDB_ROOT_PASSWORD}"
+
 # Para contêineres existentes
 echo "Parando contêineres existentes..."
 docker-compose -f docker-compose.mongo.yml down
@@ -16,7 +24,7 @@ max_retries=30
 retry_count=0
 
 while [ $retry_count -lt $max_retries ]; do
-  if docker exec -i mongodb mongosh admin -u mongoLocalUser -p mongoLocalPassword --quiet --eval "db.adminCommand('ping').ok" 2>/dev/null | grep -q 1; then
+  if docker exec -i mongodb mongosh admin -u "$MONGO_USER" -p "$MONGO_PASS" --quiet --eval "db.adminCommand('ping').ok" 2>/dev/null | grep -q 1; then
     echo "MongoDB está pronto!"
     break
   else
@@ -37,7 +45,7 @@ sleep 5
 
 # Tenta configurar o Replica Set apenas se ainda não estiver inicializado
 echo "Verificando/Configurando Replica Set..."
-docker exec -i mongodb mongosh admin -u mongoLocalUser -p mongoLocalPassword --eval "
+docker exec -i mongodb mongosh admin -u "$MONGO_USER" -p "$MONGO_PASS" --eval "
 try {
   rs.status();
   print('Replica Set já está inicializado.');
@@ -56,7 +64,7 @@ max_rs_retries=10
 rs_retry_count=0
 
 while [ $rs_retry_count -lt $max_rs_retries ]; do
-  if docker exec -i mongodb mongosh admin -u mongoLocalUser -p mongoLocalPassword --quiet --eval "rs.status().ok" 2>/dev/null | grep -q 1; then
+  if docker exec -i mongodb mongosh admin -u "$MONGO_USER" -p "$MONGO_PASS" --quiet --eval "rs.status().ok" 2>/dev/null | grep -q 1; then
     echo "Replica Set está pronto!"
     break
   else
@@ -72,8 +80,8 @@ done
 
 # Verifica status do Replica Set
 echo "Verificando status do Replica Set..."
-docker exec -i mongodb mongosh admin -u mongoLocalUser -p mongoLocalPassword --eval "rs.status();"
+docker exec -i mongodb mongosh admin -u "$MONGO_USER" -p "$MONGO_PASS" --eval "rs.status();"
 
 echo -e "\n=== MongoDB configurado com sucesso! ==="
 echo "String de conexão para sua aplicação:"
-echo "mongodb://mongoLocalUser:mongoLocalPassword@localhost:27017/?authSource=admin&replicaSet=rs0"
+echo "mongodb://$MONGO_USER:$MONGO_PASS@localhost:27017/?authSource=admin&replicaSet=rs0"

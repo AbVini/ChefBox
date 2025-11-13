@@ -9,8 +9,8 @@ services:
     ports:
       - "27017:27017"
     environment:
-      MONGO_INITDB_ROOT_USERNAME: mongoLocalUser
-      MONGO_INITDB_ROOT_PASSWORD: mongoLocalPassword
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_INITDB_ROOT_USERNAME}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_INITDB_ROOT_PASSWORD}
     volumes:
       - mongo_data:/data/db
       - mongo_keys:/opt/keyfile
@@ -26,7 +26,7 @@ services:
         exec docker-entrypoint.sh mongod --replSet rs0 --bind_ip_all --keyFile /opt/keyfile/mongo-keyfile
       "
     healthcheck:
-      test: mongosh admin -u mongoLocalUser -p mongoLocalPassword --quiet --eval "db.adminCommand('ping').ok"
+      test: ["CMD-SHELL", "mongosh admin -u \"$${MONGO_INITDB_ROOT_USERNAME}\" -p \"$${MONGO_INITDB_ROOT_PASSWORD}\" --quiet --eval \"db.adminCommand('ping').ok\""]
       interval: 10s
       timeout: 5s
       retries: 3

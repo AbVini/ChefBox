@@ -15,7 +15,7 @@ public class AuthServicesTests
     {
         var jwtService = new JwtService(new JwtSettings
         {
-            Secret = "1df1a038-f110-489e-acca-6084a956eec0",
+            Secret = "test-secret-key-for-jwt",
             ExpiresAt = 1
         });
 
